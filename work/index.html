@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Inkwell 作品集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&family=Long+Cang&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* layout: index = paper ledger with grouped cover grid; case view = coloured rail on the left (intro, then dotted concepts) + vertical stack of pages on the right, current one large, neighbours small */
+:root{
+  color-scheme: light;
+  --paper:#FAF8F6; --desk:#F5F0E9; --ink:#2A1519; --ink-2:#5A4A4D; --ink-3:#8A7C80; --line:#E4DCD3;
+  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-title:"ZCOOL XiaoWei","Songti SC","Noto Serif SC",serif;
+  --f-hand:"Long Cang","Kaiti SC","STKaiti",cursive;
+  --f-mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --c:#7A2E3B; --c-ink:#FFF8F2;   /* per-case colour, set by script */
+}
+html,body{height:100%}
+html[lang="en"]{--f-hand:"Caveat","Long Cang",cursive}
+html[lang="en"] .dot .t{font-size:28px}
+html[lang="en"] .dot.on .t{font-size:38px}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- index ---------- */
+.index{max-width:1240px;margin:0 auto;padding-block:56px 96px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:14px}
+.top h1{font-family:var(--f-title);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:0;letter-spacing:.06em}
+.top p{margin:0;color:var(--ink-2);max-width:34em}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.lang{display:inline-flex;border:1.5px solid currentColor;border-radius:99px;overflow:hidden;font-family:var(--f-mono);font-size:12px}
+.lang button{padding:3px 12px;opacity:.6}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper);opacity:1}
+.railtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang-r button[aria-pressed="true"]{background:var(--c-ink);color:var(--c)}
+.group{margin-top:56px}
+.group>h2{font-family:var(--f-title);font-weight:400;font-size:28px;margin:0 0 4px;letter-spacing:.04em}
+.group>.sub{color:var(--ink-3);font-size:14px;margin:0 0 20px}
+.ind{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px dashed var(--line)}
+.ind:first-of-type{border-top:0}
+.ind h3{font-family:var(--f-hand);font-weight:400;font-size:28px;line-height:1.1;margin:6px 0 0;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left}
+.card .cover{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(42,21,25,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card .cover img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.card .cover::after{content:"";position:absolute;inset:0;border-top:6px solid var(--cc)}
+.card:hover .cover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 1px 0 var(--line),0 18px 30px -16px rgba(42,21,25,.45)}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .nm{font-family:var(--f-title);font-size:24px;line-height:1.2}
+.card .kd{color:var(--ink-2);font-size:14px}
+.card .st{font-family:var(--f-hand);font-size:20px;color:var(--cc);border:1.5px solid var(--cc);border-radius:4px;padding:0 8px;line-height:1.3;transform:rotate(-4deg);white-space:nowrap}
+
+/* ---------- case view ---------- */
+.case{position:fixed;inset:0;display:grid;grid-template-columns:minmax(300px,32vw) minmax(0,1fr);background:var(--paper);z-index:20;opacity:0;pointer-events:none;transition:opacity .35s}
+.case.on{opacity:1;pointer-events:auto}
+.rail{position:relative;background:var(--c);color:var(--c-ink);overflow:hidden;padding:calc(36px + env(safe-area-inset-top,0px)) 36px calc(36px + env(safe-area-inset-bottom,0px)) max(36px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px;transition:background .5s}
+.back{align-self:flex-start;font-size:14px;opacity:.8;display:inline-flex;gap:6px;align-items:center}
+.back:hover{opacity:1}
+.head .kd{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.head h2{font-family:var(--f-title);font-weight:400;font-size:clamp(34px,3.4vw,52px);line-height:1.05;margin:6px 0 0;letter-spacing:.03em}
+.intro{max-height:40vh;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:1}
+.intro p{margin:0;font-size:16px;line-height:1.75;max-width:30em;opacity:.92}
+.intro .hint{font-family:var(--f-hand);font-size:22px;margin-top:14px;opacity:.85}
+.case[data-p]:not([data-p="0"]) .intro{max-height:0;opacity:0}
+
+.dots{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-around;padding-left:4px;min-height:0}
+.dots::before{content:"";position:absolute;left:21px;top:8px;bottom:-60px;width:5px;border-radius:3px;background:var(--c-ink);opacity:.9}
+.dot{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:16px;text-align:left;z-index:1}
+.dot .o{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.dot .o i{width:30px;height:30px;border-radius:50%;background:var(--c-ink);transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+.dot .o svg{position:absolute;inset:-14px;width:72px;height:72px;overflow:visible;opacity:0}
+.dot .o svg path{fill:none;stroke:var(--c-ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.dot .t{font-family:var(--f-hand);font-size:24px;line-height:1.15;opacity:.55;transition:opacity .3s,font-size .4s}
+.dot .d{display:block;font-family:var(--f-body);font-size:14px;line-height:1.6;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .4s,margin .4s}
+.dot .u{display:block;width:min(240px,100%);height:14px;margin-top:2px;opacity:0}
+.dot .u path{fill:none;stroke:var(--c-ink);stroke-width:3;stroke-linecap:round}
+.dot.on .o i{transform:scale(1.25)}
+.dot.on .o svg{opacity:1}
+.dot.on .o svg path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw .7s .05s cubic-bezier(.4,0,.2,1) forwards}
+.dot.on .t{opacity:1;font-size:34px}
+.dot.on .u{opacity:1}
+.dot.on .u path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw .5s .35s ease-out forwards}
+.dot.on .d{max-height:8em;opacity:.9;margin-top:6px}
+.spark{position:absolute;left:30px;top:-18px;width:34px;height:26px;opacity:0}
+.spark path{fill:none;stroke:var(--c-ink);stroke-width:3;stroke-linecap:round}
+.dot.on .spark{opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.stage{position:relative;overflow:hidden;background:color-mix(in srgb,var(--c) 6%,var(--paper));touch-action:none}
+.pg{position:absolute;left:50%;top:50%;width:min(80%,calc(70vh * 1.6));aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#fff;
+  box-shadow:0 2px 0 rgba(42,21,25,.06),0 30px 60px -30px rgba(42,21,25,.45);transition:transform .75s cubic-bezier(.22,.8,.2,1),opacity .6s,filter .6s;will-change:transform}
+.pg img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;user-select:none;-webkit-user-drag:none}
+.pg.tall{background:color-mix(in srgb,var(--c) 14%,#fff)}
+.pg.tall img{object-fit:contain;object-position:center;padding:4% 0}
+.pg .num{position:absolute;right:14px;bottom:10px;font-family:var(--f-mono);font-size:12px;color:#fff;background:rgba(42,21,25,.55);padding:2px 8px;border-radius:99px;opacity:0;transition:opacity .4s}
+.pg.cur .num{opacity:1}
+.pg:not(.cur){cursor:pointer}
+.counter{position:absolute;z-index:30;background:var(--paper);padding:4px 10px;border-radius:99px;right:max(28px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));font-family:var(--f-mono);font-size:13px;color:var(--ink-2)}
+.nextcase{position:absolute;z-index:30;left:24px;bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:14px;color:var(--ink-2);display:inline-flex;gap:8px;align-items:center;background:var(--paper);padding:6px 14px;border-radius:99px;box-shadow:0 4px 14px -6px rgba(42,21,25,.3)}
+.nextcase b{font-family:var(--f-title);font-weight:400;font-size:18px;color:var(--ink)}
+.nextcase:hover b{text-decoration:underline}
+
+/* ---------- phone ---------- */
+@media (max-width:820px){
+  .ind{grid-template-columns:minmax(0,1fr);gap:8px}
+  .case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .rail{padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));gap:10px}
+  .head h2{font-size:30px}
+  .intro{max-height:30vh}
+  .intro p{font-size:14px}
+  .intro .hint{font-size:18px;margin-top:6px}
+  .dots{flex:none;flex-direction:row;justify-content:space-between;padding:6px 6px 0}
+  .dots::before{left:22px;right:22px;top:27px;bottom:auto;height:4px;width:auto}
+  .dot{grid-template-columns:44px;justify-items:center;gap:4px}
+  .dot .t,.dot .u,.dot .d{display:none}
+  .mlabel{display:block !important}
+  .spark{display:none}
+  .pg{width:86%}
+  .nextcase{left:16px}
+}
+.mlabel{display:none;min-height:3.4em}
+.mlabel .t{font-family:var(--f-hand);font-size:26px;line-height:1.1}
+.mlabel .d{font-size:13px;opacity:.9;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}.dot.on .o svg path,.dot.on .u path{stroke-dashoffset:0}}
+</style>
+
+<div class="index" id="index">
+  <header class="top">
+    <h1 data-ui="title">作品集</h1>
+    <div class="tr"><p data-ui="lead">每个系统都只为一家公司设计。点开一份，往下滑看设计理念。画面里都是示例资料。</p>
+    <div class="lang" role="group" aria-label="语言 Language"><button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button></div></div>
+  </header>
+  <div id="groups"></div>
+</div>
+
+<div class="case" id="case" aria-hidden="true">
+  <aside class="rail">
+    <div class="railtop"><button class="back" id="back" type="button"></button><div class="lang lang-r" role="group" aria-label="语言 Language"><button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button></div></div>
+    <div class="head"><div class="kd" id="ckind"></div><h2 id="cname"></h2></div>
+    <div class="intro"><p id="cintro"></p><div class="hint" data-ui="hint"></div></div>
+    <div class="dots" id="dots"></div>
+    <div class="mlabel" id="mlabel"><div class="t"></div><div class="d"></div></div>
+  </aside>
+  <section class="stage" id="stage" aria-label="作品画面">
+    <div class="counter" id="counter"></div>
+    <button class="nextcase" id="nextcase" type="button"></button>
+  </section>
+</div>
+
+<script>
+const CASES = [
+  { id:"flown", group:"design", name:"FLOWN", c:"#B9776A",
+    kind:["香水品牌网站","Perfume brand website"], stamp:["概念","Concept"],
+    intro:["虚拟香水品牌 FLOWN 的官网。我们想让人一打开就像闻到味道：满版花田、逆光，花瓣在空中飘。",
+           "A website for FLOWN, an imagined perfume house. The aim: you should almost smell it on arrival. A full-bleed flower field, backlit, with petals drifting past."],
+    pages:[
+      ["一打开就在花田里","首屏满版花田，鸡蛋花形的瓶子放在正中，标题像被风吹进来。","Open straight into the field","The first screen is all flowers, the bottle sits dead centre, and the headline drifts in like it came on the wind."],
+      ["瓶子就是花","01 Frangipani 的瓶子做成鸡蛋花，磨砂玻璃中心晕开粉色，名字就是形状。","The bottle is the flower","No. 01 Frangipani is shaped like the bloom itself: frosted glass with a blush of pink at the centre."],
+      ["一款香水一个世界","往下滑一次换一款，背景跟着换，转场像风从左往右扫过。","One scent, one world","Each scroll brings the next scent and its own scene, with a gust sweeping left to right between them."],
+      ["只有花会动","背景完全静止，只有前景的花和空中的花瓣在动，看久了也不晕。","Only the flowers move","The backdrop stays perfectly still. Only the foreground flowers and floating petals move, so it never gets tiring."]]},
+  { id:"cw", group:"admin", ind:["营销 / 内容公司","Marketing and content"], name:"Cream Works", c:"#9A6332",
+    kind:["拍摄和社媒公司后台","Back office for a shoot and social studio"], stamp:["已交付","Delivered"],
+    intro:["Cream Works 做拍摄和社交媒体。一个后台让团队和每个客户一起管拍摄、贴文和批准。公司的名字变成了设计：一座小小的奶油工厂。",
+           "Cream Works shoots photo and video and runs social accounts. One portal lets the team and every client manage shoots, posts and approvals. The studio’s name became the design: a little cream factory."],
+    pages:[
+      ["每个客户一眼看完","奶油填满的管子代表套餐做了多少，不看数字也知道进度。","Every client at a glance","Cream-filled tubes show how much of each package is done, so progress reads without numbers."],
+      ["撞期没人会错过","只有一组拍摄人员，同一天排了两场，那一天整格变红。","Clashes nobody can miss","There is one crew, so two shoots on the same day turn that date red."],
+      ["批准只要一下","客户用印章批准，用红笔要求修改，跟改纸本一样直觉。","Approve in one stamp","Clients stamp to approve or reach for the red pen to ask for changes, just like marking up paper."],
+      ["拍摄空档用手机看","老板在两场拍摄之间看提醒，客户在哪里都能批准。","Between shoots, on the phone","The owner checks alerts between shoots, and clients approve from wherever they are."]]},
+  { id:"mm", group:"admin", ind:["美发院","Hair salons"], name:"MM Creative", c:"#3B2A20",
+    kind:["理发店预约后台","Salon booking back office"], stamp:["在用","In use"],
+    intro:["MM Creative 是新山 Holiday Plaza 的理发店，客人多半跟着自己的发型师来。后台从预约开始，让店里一眼知道今天谁要来。",
+           "MM Creative is a salon in Holiday Plaza, Johor Bahru, where most clients follow their own stylist. The back office starts with bookings, so the shop always knows who is coming in."],
+    pages:[
+      ["一周排得清清楚楚","日、周、月三种日历，哪个时段有人一看就知道。","The week, laid out","Day, week and month views show at a glance which slots are taken."],
+      ["哪天满、哪天空","月视图看完整个月的预约，不接客的日子整格划掉。","Full days, free days","The month view shows every booking, and days the shop is closed are struck through."],
+      ["记住每一位客人","客人档案和到店记录，下次来就知道上次做了什么。","Remember every client","Client notes and visit history, so the stylist knows what was done last time."],
+      ["人不在店也能管","老板用手机看今天的预约，随时封掉不接客的时段。","Run it from anywhere","The owner checks today’s bookings on the phone and can block off a slot at any time."]]},
+  { id:"inred", group:"admin", ind:["美发院","Hair salons"], name:"In-Red", c:"#B3122C",
+    kind:["多间分店的美发院后台","Back office for a salon chain"], stamp:["示范","Demo"],
+    intro:["In-Red 在新山有多间分店。后台给老板、店长、员工三种人用：老板看全部分店，店长只看自己那间，员工只看自己的预约。",
+           "In-Red runs several salons in Johor Bahru. The back office serves three roles: the owner sees every branch, a manager sees one, and staff see only their own bookings."],
+    pages:[
+      ["今天谁到了一眼看到","今日看板分成预计到店、到店、服务中、完成，按一下就移到下一格。","Today, at a glance","Today’s board runs expected, arrived, in the chair, done. One tap moves a client along."],
+      ["分店放在一起比","老板的总览把每间店的营业额、预约和评分并排放。","Branches side by side","The owner’s overview puts each branch’s revenue, bookings and ratings next to each other."],
+      ["一张日历看两间店","日历按分店分栏，哪里撞期一看就知道。","One calendar, every branch","The calendar splits into a column per branch, so clashes stand out."],
+      ["员工只看自己的","员工用手机登入，只看到自己的预约，看不到客人电话。","Staff see only their own","Staff sign in on their phones and see their own bookings, never clients’ phone numbers."]]},
+  { id:"ink", group:"admin", ind:["接案 / 顾问工作室","Studios and consultancies"], name:"Inkwell 后台", nameEn:"Inkwell Admin", c:"#7A2E3B",
+    kind:["我们自己的接案后台","Our own client intake back office"], stamp:["在用","In use"],
+    intro:["Inkwell 自己每天用的后台。从面谈填接案表、AI 判断技术清单到报价，整条线放在一个地方，跟官网一样是手绘风。",
+           "The back office Inkwell uses every day. From the intake form at the first meeting, to AI checking the tech list, to the quote: one place for the whole line, hand-drawn like our website."],
+    pages:[
+      ["每个客户卡在哪一步","六格进度：接案、报价、签约、开发、验收、上线，下一步写在最右边。","Where each client is stuck","Six steps from intake to launch, with the next action written at the end of each row."],
+      ["漏掉的题目会跳出来","18 题必填有明显记号，没填完就不能确认这份接案表。","Missing answers stand out","The 18 required questions are clearly marked, and the form can’t be confirmed until they’re done."],
+      ["AI 只谈这份接案表","没有聊天框，只有固定按钮：判断、这项为什么、重新想这项。","AI that sticks to the brief","No chat box. Just fixed buttons: assess, why this item, rethink this item."],
+      ["坐在客人对面填","面谈时用手机填，断网也先存着，有网络再自动同步。","Fill it in across the table","Fill it on a phone during the meeting. It saves offline and syncs when the network is back."]]},
+  { id:"selat", group:"admin", ind:["批发贸易","Wholesale trade"], name:"Selat Pack", c:"#1E2D4F",
+    kind:["餐饮包装批发后台","Food packaging wholesale back office"], stamp:["示范","Demo"],
+    intro:["Selat Pack 卖餐饮包装耗材给餐厅和便当店。后台把报价、订单、出货、收款连成一条线，老板、业务、仓库、会计各看各的。",
+           "Selat Pack sells food packaging to restaurants and lunch-box kitchens. The back office links quotes, orders, deliveries and payments, and the owner, sales, warehouse and accounts each see their part."],
+    pages:[
+      ["今天要处理什么","首页只列要人处理的事：超过信用额度、报价快过期、出了货还没开单。","What needs doing today","The home page lists only what needs a person: credit limits hit, quotes expiring, deliveries not yet billed."],
+      ["一份单据走到底","报价一键转成订单、出货单和发票，不用重打一次。","One document, start to finish","A quote becomes an order, a delivery order and an invoice in one click, with nothing retyped."],
+      ["库存不够先提醒","低于安全量的货品标红，采购知道该补什么。","Low stock, flagged early","Items below their safety level turn red, so purchasing knows what to reorder."],
+      ["数字自己算好","报表按客户和货品算好营业额和欠款。","Numbers that add themselves","Reports total revenue and money owed by customer and by product."]]},
+  { id:"tepian", group:"admin", ind:["民宿管理","Short-stay rentals"], name:"Tepian Stays", c:"#15433E",
+    kind:["民宿代管平台","Holiday-home management platform"], stamp:["示范","Demo"],
+    intro:["Tepian Stays 帮屋主代管新山的民宿。后台管订房、清洁、住客收据和每月给屋主的报告。",
+           "Tepian Stays manages holiday homes in Johor Bahru for their owners. The back office handles bookings, cleaning, guest receipts and each owner’s monthly report."],
+    pages:[
+      ["今天每间房什么状况","入住、退房、当天换房，一格一间看清楚。","Every unit, today","Check-ins, check-outs and same-day turnovers, one card per unit."],
+      ["同一晚不会订两次","各平台的订单放在同一张日历，重复订房直接挡下。","No night booked twice","Bookings from every platform share one calendar, and a double booking is refused."],
+      ["屋主每月一份报告","租金、佣金、入住率自动算好，可以导出给屋主。","A report for every owner","Rent, commission and occupancy are worked out each month, ready to send to the owner."],
+      ["清洁跟着退房走","退房后排进清洁清单，阿姨知道先去哪一间。","Cleaning follows check-out","Each check-out goes onto the cleaning list, so the cleaners know which unit comes first."]]},
+];
+CASES.splice(0, CASES.length, ...CASES.filter((c) => ["flown", "cw", "ink", "inred"].includes(c.id)));
+const TALL = new Set(["cw-4","mm-4","inred-4","ink-4"]);   // phone screenshots
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const img = (id, i) => `img/${id}-${i}.webp`;
+let L = "zh";
+try { if (localStorage.getItem("iw-pf-lang") === "en") L = "en"; } catch (e) {}
+const UI = {
+  title:["作品集","Work"], lead:["每个系统都只为一家公司设计。点开一份，往下滑看设计理念。画面里都是示例资料。","Every system here was designed for one business. Open one and scroll to see the thinking behind each screen. All screens show sample data."],
+  design:["设计","Design"], designSub:["品牌网站，每个作品 4 页","Brand websites, four pages each"],
+  admin:["后台","Back offices"], adminSub:["按行业分。每个后台都从那一行最常做、最不能出错的那件事开始","Grouped by industry. Each one starts from the job that business does most and can least afford to get wrong"],
+  back:["← 作品集","← Work"], hint:["往下滑，看设计理念 ↓","Scroll for the design thinking ↓"], next:["下一个作品","Next"], cover:["的主画面","main screen"], stage:["作品画面","Screens"], page:["第 {n} 页","Page {n}"],
+};
+const t = (a) => a[L === "zh" ? 0 : 1];
+const nm = (c) => (L === "en" && c.nameEn) || c.name;
+const pt = (pg) => (L === "zh" ? [pg[0], pg[1]] : [pg[2], pg[3]]);
+
+/* ---------- index ---------- */
+function card(c){
+  return `<button class="card" type="button" data-open="${c.id}" style="--cc:${c.c}">
+    <div class="cover"><img src="${img(c.id,1)}" alt="${esc(nm(c))} ${esc(t(UI.cover))}" loading="lazy"></div>
+    <div class="meta"><span class="nm">${esc(nm(c))}</span><span class="st">${esc(t(c.stamp))}</span></div>
+    <span class="kd">${esc(t(c.kind))}</span></button>`;
+}
+function buildIndex(){
+  const design = CASES.filter((c) => c.group === "design");
+  const admin = CASES.filter((c) => c.group === "admin");
+  const inds = [...new Set(admin.map((c) => c.ind[0]))];
+  $("#groups").innerHTML =
+    `<section class="group"><h2>${t(UI.design)}</h2><p class="sub">${t(UI.designSub)}</p><div class="cards">${design.map(card).join("")}</div></section>` +
+    `<section class="group"><h2>${t(UI.admin)}</h2><p class="sub">${t(UI.adminSub)}</p>` +
+    inds.map((ind) => { const cs = admin.filter((c) => c.ind[0] === ind); return `<div class="ind"><h3>${esc(t(cs[0].ind))}</h3><div class="cards">${cs.map(card).join("")}</div></div>`; }).join("") +
+    `</section>`;
+}
+function applyLang(){
+  document.documentElement.lang = L === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-ui]").forEach((el) => (el.textContent = t(UI[el.dataset.ui])));
+  $("#back").textContent = t(UI.back);
+  $("#stage").setAttribute("aria-label", t(UI.stage));
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === L)));
+  buildIndex();
+  if (cur) fillCase(cur, p);
+}
+
+
+/* ---------- case view ---------- */
+const SCRIBBLE = "M36 8c-17-2-30 10-29 26 1 17 17 29 33 26 17-3 26-19 22-34C58 11 44 4 31 9 18 14 12 30 18 43c6 12 22 16 33 9";
+const UNDER = "M4 9c40-5 80-6 120-4s80 3 112-2";
+const SPARK = "M6 22L2 8M16 18l2-15M25 20l8-11";
+let cur = null, p = 0, lock = false;
+
+function fillCase(c, keep){
+  $("#ckind").textContent = t(c.kind) + " · " + t(c.stamp);
+  $("#cname").textContent = nm(c);
+  $("#cintro").textContent = t(c.intro);
+  $("#dots").innerHTML = c.pages.map((pg, i) => { const [a, b] = pt(pg); return `<button class="dot" type="button" data-go="${i}" aria-label="${esc(t(UI.page).replace("{n}", i + 1))}: ${esc(a)}">
+      <span class="o"><i></i><svg viewBox="0 0 72 72" aria-hidden="true"><path d="${SCRIBBLE}"/></svg></span>
+      <span><svg class="spark" viewBox="0 0 36 26" aria-hidden="true"><path d="${SPARK}"/></svg><span class="t">${esc(a)}</span>
+      <svg class="u" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="${UNDER}"/></svg><span class="d">${esc(b)}</span></span></button>`; }).join("");
+  $("#stage").querySelectorAll(".pg img").forEach((im, i) => (im.alt = nm(c) + ": " + pt(c.pages[i])[0]));
+  const nx = CASES[(CASES.indexOf(c) + 1) % CASES.length];
+  $("#nextcase").innerHTML = `${t(UI.next)} <b>${esc(nm(nx))}</b> →`;
+  $("#nextcase").dataset.open = nx.id;
+  if (keep !== undefined) layout();
+}
+function openCase(id, push = true){
+  const c = CASES.find((x) => x.id === id); if (!c) return;
+  cur = c; p = 0;
+  const box = $("#case");
+  box.style.setProperty("--c", c.c);
+  const stage = $("#stage");
+  stage.querySelectorAll(".pg").forEach((e) => e.remove());
+  c.pages.forEach((pg, i) => {
+    const el = document.createElement("div");
+    el.className = "pg" + (TALL.has(`${c.id}-${i+1}`) ? " tall" : "");
+    el.dataset.i = i;
+    el.innerHTML = `<img src="${img(c.id, i+1)}" alt="" draggable="false"><span class="num">${i+1} / ${c.pages.length}</span>`;
+    stage.insertBefore(el, $("#counter"));
+  });
+  fillCase(c);
+  box.classList.add("on"); box.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  if (push) history.replaceState(null, "", "#" + c.id);
+  layout();
+  setTimeout(() => $("#back").focus({ preventScroll: true }), 50);
+}
+function closeCase(){
+  $("#case").classList.remove("on"); $("#case").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = ""; cur = null;
+  history.replaceState(null, "", location.pathname + location.search);
+}
+function layout(){
+  if (!cur) return;
+  const box = $("#case"); box.dataset.p = p;
+  const phone = matchMedia("(max-width:820px)").matches;
+  const stageH = $("#stage").clientHeight;
+  $("#stage").querySelectorAll(".pg").forEach((el) => {
+    const d = +el.dataset.i - p, a = Math.abs(d);
+    const h = el.offsetHeight;
+    const s = a === 0 ? 1 : a === 1 ? 0.46 : 0.3;
+    // neighbours tuck above / below the current page, like the sketch: smaller further away
+    const gap = phone ? 14 : 22;
+    let y = 0;
+    if (a >= 1) y = Math.sign(d) * (h / 2 + gap + (h * 0.46) / 2);
+    if (a >= 2) y += Math.sign(d) * ((h * 0.46) / 2 + gap * 0.7 + (h * 0.3) / 2);
+    if (a >= 3) y += Math.sign(d) * stageH;
+    el.style.transform = `translate(-50%,-50%) translateY(${y}px) scale(${s})`;
+    el.style.opacity = a === 0 ? 1 : a === 1 ? 0.7 : a === 2 ? 0.4 : 0;
+    el.style.filter = a === 0 ? "none" : "saturate(.7)";
+    el.style.zIndex = 10 - a;
+    el.classList.toggle("cur", a === 0);
+    el.setAttribute("aria-hidden", a === 0 ? "false" : "true");
+  });
+  $("#dots").querySelectorAll(".dot").forEach((el, i) => {
+    el.classList.toggle("on", i === p);
+    el.setAttribute("aria-current", i === p ? "step" : "false");
+  });
+  const [pa, pb] = pt(cur.pages[p]);
+  $("#mlabel .t").textContent = p === 0 ? "" : pa;
+  $("#mlabel .d").textContent = p === 0 ? "" : pb;
+  $("#counter").textContent = `${String(p+1).padStart(2,"0")} / ${String(cur.pages.length).padStart(2,"0")}`;
+}
+function go(n){
+  if (!cur) return;
+  const q = Math.max(0, Math.min(cur.pages.length - 1, n));
+  if (q === p) return;
+  p = q; layout();
+}
+function step(d){ if (lock) return; lock = true; go(p + d); setTimeout(() => (lock = false), 760); }
+
+/* ---------- input: one gesture = one page ---------- */
+// A gesture ends when wheel events pause for 200 ms; a trackpad flick's inertia keeps firing,
+// so each gesture (inertia included) turns at most one page.
+let acc = 0, last = 0, used = false;
+$("#case").addEventListener("wheel", (e) => {
+  if (!cur) return; e.preventDefault();
+  const now = performance.now();
+  if (now - last > 200){ acc = 0; used = false; }
+  last = now;
+  if (used) return;
+  acc += e.deltaY;
+  if (Math.abs(acc) > 30){ used = true; step(acc > 0 ? 1 : -1); }
+}, { passive: false });
+
+let ty = null, tx = null;
+$("#stage").addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; }, { passive: true });
+$("#stage").addEventListener("touchend", (e) => {
+  if (ty === null) return;
+  const dy = ty - e.changedTouches[0].clientY, dx = tx - e.changedTouches[0].clientX; ty = null;
+  if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) step(dy > 0 ? 1 : -1);
+});
+document.addEventListener("keydown", (e) => {
+  if (!cur) return;
+  if (["ArrowDown","PageDown"," "].includes(e.key)){ e.preventDefault(); step(1); }
+  else if (["ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); step(-1); }
+  else if (e.key === "Escape") closeCase();
+});
+document.addEventListener("click", (e) => {
+  const o = e.target.closest("[data-open]"); if (o){ openCase(o.dataset.open); return; }
+  const g = e.target.closest("[data-go]"); if (g){ go(+g.dataset.go); return; }
+  const lg = e.target.closest("[data-lang]"); if (lg){ L = lg.dataset.lang; try { localStorage.setItem("iw-pf-lang", L); } catch (err) {} applyLang(); return; }
+  const pg = e.target.closest(".pg"); if (pg && !pg.classList.contains("cur")){ go(+pg.dataset.i); return; }
+});
+$("#back").addEventListener("click", closeCase);
+addEventListener("resize", layout);
+applyLang();
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && CASES.some((c) => c.id === id)) openCase(id, false); else if (cur) closeCase(); });
+const start = location.hash.slice(1); if (start && CASES.some((c) => c.id === start)) openCase(start, false);
+</script>

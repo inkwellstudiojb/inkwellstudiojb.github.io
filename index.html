@@ -203,6 +203,20 @@ body.dark .brand, body.dark .clock, body.dark .cap, body.dark .skip, body.dark .
 #hand .si .kd { display: block; color: var(--ink-2); margin-top: 4px; }
 #hand .stamp { flex: none; transform: rotate(6deg); font-weight: 700; letter-spacing: .1em; padding: 2px 8px; border: 2px solid currentColor; border-radius: 6px; background: rgba(250, 248, 246, .92); color: var(--ink-2); font-size: 12px; }
 #hand .shots { position: relative; flex: 1 1 auto; min-height: 0; }
+#hand .wl { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; align-content: start; padding: 4px 6px 8px 2px; }
+#hand .wk { position: relative; display: flex; flex-direction: column; gap: 3px; color: var(--ink); text-decoration: none; pointer-events: auto; transition: translate .2s; }
+#hand .wk:hover { translate: 0 -3px; }
+#hand .wk .th { display: block; aspect-ratio: 16 / 10; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; box-shadow: 4px 4px 0 var(--och); margin-bottom: 6px;
+  background: repeating-linear-gradient(135deg, #ECE6E0 0 8px, #F7F4F0 8px 16px); }
+#hand .wk .th img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+#hand .wk .wn { font-family: var(--f-title); font-size: 19px; line-height: 1.15; letter-spacing: .03em; padding-right: 64px; }
+#hand .wk .wd { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
+#hand .wk .stamp { position: absolute; right: -6px; top: -8px; font-size: 11px; padding: 1px 6px; }
+#hand .si.mob .wl { grid-template-columns: 1fr; gap: 16px; }   /* phones: one row per work, picture left */
+#hand .si.mob .wk { display: grid; grid-template-columns: 46% 1fr; column-gap: 12px; align-items: start; }
+#hand .si.mob .wk .th { grid-row: 1 / span 3; margin-bottom: 0; }
+#hand .si.mob .wk .wn { font-size: 17px; padding-right: 0; margin-top: 14px; }
+#hand .si.mob .wk .stamp { right: auto; left: calc(46% + 10px); top: -6px; }
 #hand .shot { position: absolute; border: 2px solid var(--ink); background: repeating-linear-gradient(135deg, #ECE6E0 0 8px, #F7F4F0 8px 16px); box-shadow: 4px 4px 0 var(--och); }
 #hand .shot { padding: 0; cursor: zoom-in; pointer-events: auto; transition: translate .2s; }
 #hand .shot:hover { translate: 0 -3px; }
@@ -853,8 +867,8 @@ const MOB = matchMedia("(max-width: 760px), (orientation: portrait) and (max-wid
 /* words: h_* keys go into STR, so T() and the language switch work as everywhere else (SPEC section 13) */
 const H_STR = {
   h_close: ["放回桌上", "Put it back"], h_zoom: ["点击放大", "View larger"], h_zoom_close: ["关闭预览", "Close preview"], h_sample: ["示意", "Sample"], h_back: ["返回", "Back"], h_home: ["回到主画面", "Back to the home screen"],
-  h_work_title: ["作品集", "Work"], h_tabs_aria: ["案例", "Case studies"], h_prev: ["上一份", "Previous"], h_next: ["下一份", "Next"], h_count: ["{i} / {n}", "{i} / {n}"],
-  h_soon: ["进行中", "In progress"], 
+  h_work_title: ["作品集", "Work"], h_tabs_aria: ["作品分类", "Kinds of work"], h_prev: ["上一份", "Previous"], h_next: ["下一份", "Next"], h_count: ["{i} / {n}", "{i} / {n}"],
+  h_soon: ["有成绩后放上来", "Coming once we have results to show"], 
   h_about_title: ["关于我们", "About"], h_note_hi: ["嗨，我们是 Studio Inkwell。", "Hi, we're Studio Inkwell."],
   h_note_p1: ["来自新山的小工作室，帮助企业客制化属于你们的系统。", "A small studio from Johor Bahru, building systems made for your business."],
   h_note_p2: ["欢迎告诉我们你的痛点，让我们来帮助你。", "Tell us what's slowing you down, and let us help."],
@@ -883,18 +897,24 @@ const H_STR = {
   h_q4: ["这是你的方案，分 {n} 个阶段，一个用顺了才做下一个。", "Here's your plan: {n} stages, each one running smoothly before the next begins."],
   h_q_wa: ["用 WhatsApp 发给我们", "Send it to us on WhatsApp"], h_q_mail: ["用 Email 发给我们", "Send it to us by email"], h_q_restart: ["清空，重新拼一张", "Clear and start over"],
   h_q_s1: ["方案写好了", "Plan written"], h_q_from: ["（来自 Studio Inkwell 网站 · Quotation）", "(from the Studio Inkwell website · Quotation)"],
+  "cats.backstage.name": ["后台", "Backstage"], "cats.backstage.sub": ["每个后台都从那一行最常做、最不能出错的那件事开始", "Each one starts from the job that business does most and can least afford to get wrong"],
+  "cats.web.name": ["网站", "Website"], "cats.web.sub": ["品牌网站，点进去看每一页的设计理念", "Brand websites. Open one to see the thinking behind each page"],
+  "cats.mkt.name": ["营销", "Marketing"], h_open_case: ["看这个作品", "Open this work"],
   "works.cw.kind": ["营销公司后台", "Marketing agency back office"], "works.cw.stamp": ["已交付", "Delivered"],
   "works.ink.name": ["Inkwell 后台", "Inkwell Admin"], "works.ink.kind": ["我们自己的接案后台", "Our own client intake back office"], "works.ink.stamp": ["在用", "In use"],
   "works.flown.kind": ["香水品牌网站", "Perfume brand website"], "works.flown.stamp": ["概念", "Concept"],
-  "works.inred.name": ["In-Red", "In-Red"]
+  "works.inred.kind": ["多间分店的美发院后台", "Back office for a salon chain"], "works.inred.stamp": ["进行中", "In progress"]
 };
 Object.entries(H_STR).forEach(([k, [zh, en]]) => { STR.zh[k] = zh; STR.en[k] = en; });
 const Tf = (k, v = {}) => T(k).replace(/\{(\w+)\}/g, (m, x) => v[x]);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const tt = (s) => esc(s).replace(/回/g, '<span class="nz">回</span>');   // for text set in ZCOOL XiaoWei (SPEC section 11)
 const listJoin = (a) => (LANG === "en" ? (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]) : a.join("、"));
-const CASES = [{ id: "cw", name: "CreamWorks" }, { id: "ink" }, { id: "flown", name: "FLOWN", concept: true }, { id: "inred", soon: true }];  // top of the stack first
-const caseName = (c) => (c.name || T(`works.${c.id}.name`));
+/* the folder's tabs are categories (12/08): each sheet lists its works; a work opens the full case view in work/ (portfolio-v2) */
+const CASES = [{ id: "backstage", works: ["cw", "ink", "inred"] }, { id: "web", works: ["flown"] }, { id: "mkt", soon: true }];  // top of the stack first
+const WORKS = { cw: { name: "CreamWorks" }, ink: {}, inred: { name: "In-Red" }, flown: { name: "FLOWN" } };
+const caseName = (c) => T(`cats.${c.id}.name`);
+const workName = (id) => (WORKS[id].name || T(`works.${id}.name`));
 
 /* Quotation: the quote desk's rules and words, copied from quote-page/index.html (CONTENT / STR / PRICES / msg) */
 const PRICES = { core: null, staff: null, client: null, marketing: null, account: null, boss: null, auto: null };   // RM per ring; null = 待报价
@@ -1098,14 +1118,15 @@ function buildFolder(g, obj) {
   folderText();
   sheetPose(H.g, HS.folder.active, H.mode === "open" ? 1 : 0, H.mode === "open" ? 1 : 0);
 }
-function sheetBody(c, mob) {   // the work speaks: name, what it is, and a desktop + phone screenshot (img/work/)
-  const id = c.id, d = mob ? { pad: "16px 16px 14px", fn: 23, fk: 12.5, gap: 12 } : { pad: "28px 28px 24px", fn: 30, fk: 14, gap: 18 };
-  const lab = esc(caseName(c) + " · " + T(`works.${id}.kind`)), zl = esc(T("h_zoom"));
-  const pic = (cls, f) => `<button type="button" class="shot ${cls}" data-zoom="img/work/${f}.webp" data-alt="${lab}" aria-label="${zl}：${lab}">${cls === "d" ? CLIP : ""}<img src="img/work/${f}.webp" alt="" loading="lazy" onerror="this.remove()"></button>`;
-  return `<div class="si" style="padding:${d.pad};gap:${d.gap}px">
-    <div class="hd"><div><h3 class="nm" style="font-size:${d.fn}px">${tt(caseName(c))}</h3><span class="kd" style="font-size:${d.fk}px">${esc(T(`works.${id}.kind`))}</span></div>
-      <span class="stamp">${esc(T(`works.${id}.stamp`))}</span></div>
-    <div class="shots">${pic("d", id)}${pic("m", id + "_m")}</div></div>`;
+function sheetBody(c, mob) {   // a category: its name, one line, then a card per work (cover from work/img/<id>-1.webp)
+  const d = mob ? { pad: "16px 16px 14px", fn: 23, fk: 12.5, gap: 12 } : { pad: "28px 28px 24px", fn: 30, fk: 14, gap: 18 };
+  const tgt = IN_FRAME ? ' target="_blank" rel="noopener"' : "";
+  const card = (id) => `<a class="wk" href="work/#${id}"${tgt} aria-label="${esc(T("h_open_case") + "：" + workName(id))}">
+      <span class="th"><img src="work/img/${id}-1.webp" alt="" loading="lazy" onerror="this.remove()"></span>
+      <span class="wn">${tt(workName(id))}</span><span class="wd">${esc(T(`works.${id}.kind`))}</span><span class="stamp">${esc(T(`works.${id}.stamp`))}</span></a>`;
+  return `<div class="si${mob ? " mob" : ""}" style="padding:${d.pad};gap:${d.gap}px">
+    <div class="hd"><div><h3 class="nm" style="font-size:${d.fn}px">${tt(caseName(c))}</h3><span class="kd" style="font-size:${d.fk}px">${esc(T(`cats.${c.id}.sub`))}</span></div></div>
+    <div class="wl">${c.works.map(card).join("")}</div></div>`;
 }
 function folderText() {   // (re)write every word on the folder, for the current language
   const obj = H.el.obj, a = HS.folder.active;
@@ -1124,7 +1145,7 @@ function folderText() {   // (re)write every word on the folder, for the current
   if (nav) {
     nav.querySelector('[data-act="prev"]').innerHTML = L_ARROW; nav.querySelector('[data-act="prev"]').setAttribute("aria-label", T("h_prev"));
     nav.querySelector('[data-act="next"]').innerHTML = R_ARROW; nav.querySelector('[data-act="next"]').setAttribute("aria-label", T("h_next"));
-    nav.querySelector(".cnt").textContent = Tf("h_count", { i: a + 1, n: 3 });
+    nav.querySelector(".cnt").textContent = Tf("h_count", { i: realCases().indexOf(a) + 1, n: realCases().length });
   }
 }
 /* where each sheet sits: the active one pulled out by `ext` (0..1), the rest stacked */
