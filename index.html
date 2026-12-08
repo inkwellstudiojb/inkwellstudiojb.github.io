@@ -899,6 +899,14 @@ const H_STR = {
   h_q_s1: ["方案写好了", "Plan written"], h_q_from: ["（来自 Studio Inkwell 网站 · Quotation）", "(from the Studio Inkwell website · Quotation)"],
   "cats.backstage.name": ["后台", "Backstage"], "cats.backstage.sub": ["每个后台都从那一行最常做、最不能出错的那件事开始", "Each one starts from the job that business does most and can least afford to get wrong"],
   "cats.web.name": ["网站", "Website"], "cats.web.sub": ["品牌网站，点进去看每一页的设计理念", "Brand websites. Open one to see the thinking behind each page"],
+  "cats.ui.name": ["UI 设计", "UI Design"], "cats.ui.sub": ["好用，藏在细节里。41 个小交互，每一个都可以亲手点、拖、输入", "Good UX lives in the details. 41 small interactions you can tap, drag and type into"],
+  "works.ui-btn.name": ["按钮", "Buttons"], "works.ui-btn.kind": ["11 个 · 回弹、长按、两步确认", "11 · bounce, hold, two-step confirm"],
+  "works.ui-swipe.name": ["滑动手势", "Swipe & gestures"], "works.ui-swipe.kind": ["4 个 · 滑动确认、下拉刷新", "4 · slide to confirm, pull to refresh"],
+  "works.ui-form.name": ["表单", "Forms"], "works.ui-form.kind": ["13 个 · 日期、验证码、校验报错", "13 · dates, codes, validation"],
+  "works.ui-fold.name": ["展开收起", "Expand & collapse"], "works.ui-fold.kind": ["4 个 · 头像组、手风琴、托盘", "4 · avatars, accordion, tray"],
+  "works.ui-load.name": ["加载等待", "Loading"], "works.ui-load.kind": ["5 个 · 骨架屏、进度、空状态", "5 · skeletons, progress, empty states"],
+  "works.ui-mouse.name": ["鼠标", "Mouse"], "works.ui-mouse.kind": ["3 个 · 眼睛跟随、圆形透镜", "3 · following eyes, lens"],
+  "works.ui-show.name": ["页面展示", "Showcase"], "works.ui-show.kind": ["1 个 · 一款一色", "1 · one flavour, one colour"],
   "cats.mkt.name": ["营销", "Marketing"], h_open_case: ["看这个作品", "Open this work"],
   "works.cw.kind": ["营销公司后台", "Marketing agency back office"], "works.cw.stamp": ["真实案例", "Real project"],
   "works.ink.name": ["Inkwell 后台", "Inkwell Admin"], "works.ink.kind": ["我们自己的接案后台", "Our own client intake back office"], "works.ink.stamp": ["真实案例", "Real project"],
@@ -914,8 +922,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const tt = (s) => esc(s).replace(/回/g, '<span class="nz">回</span>');   // for text set in ZCOOL XiaoWei (SPEC section 11)
 const listJoin = (a) => (LANG === "en" ? (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]) : a.join("、"));
 /* the folder's tabs are categories (12/08): each sheet lists its works; a work opens the full case view in work/ (portfolio-v2) */
-const CASES = [{ id: "backstage", works: ["cw", "ink", "inred", "selat", "tepian"] }, { id: "web", works: ["flown", "relic"] }, { id: "mkt", soon: true }];  // top of the stack first
-const WORKS = { cw: { name: "CreamWorks" }, ink: {}, inred: { name: "In-Red" }, selat: {}, tepian: {}, flown: { name: "FLOWN" }, relic: { name: "relic" } };   // made-up businesses: industry only, no brand, no stamp
+const CASES = [{ id: "backstage", works: ["cw", "ink", "inred", "selat", "tepian"] }, { id: "web", works: ["flown", "relic"] }, { id: "ui", page: "ui/", works: ["ui-btn", "ui-swipe", "ui-form", "ui-fold", "ui-load", "ui-mouse", "ui-show"] }, { id: "mkt", soon: true }];  // top of the stack first
+const WORKS = { cw: { name: "CreamWorks" }, ink: {}, inred: { name: "In-Red" }, selat: {}, tepian: {}, flown: { name: "FLOWN" }, relic: { name: "relic" }, "ui-btn": {}, "ui-swipe": {}, "ui-form": {}, "ui-fold": {}, "ui-load": {}, "ui-mouse": {}, "ui-show": {} };   // made-up businesses: industry only, no brand, no stamp
 const caseName = (c) => T(`cats.${c.id}.name`);
 const workName = (id) => (WORKS[id].name || T(`works.${id}.name`));
 
@@ -1124,8 +1132,8 @@ function buildFolder(g, obj) {
 function sheetBody(c, mob) {   // a category: its name, one line, then a card per work (cover from work/img/<id>-1.webp)
   const d = mob ? { pad: "16px 16px 14px", fn: 23, fk: 12.5, gap: 12 } : { pad: "28px 28px 24px", fn: 30, fk: 14, gap: 18 };
   const tgt = IN_FRAME ? ' target="_blank" rel="noopener"' : "";
-  const card = (id) => `<a class="wk" href="work/#${id}"${tgt} aria-label="${esc(T("h_open_case") + "：" + workName(id))}">
-      <span class="th"><img src="work/img/${id}-1.webp" alt="" loading="lazy" onerror="this.remove()"></span>
+  const card = (id) => `<a class="wk" href="${c.page ? c.page + "#" + id.slice(3) : "work/#" + id}"${tgt} aria-label="${esc(T("h_open_case") + "：" + workName(id))}">
+      <span class="th"><img src="${c.page ? c.page + "img/" + id : "work/img/" + id + "-1"}.webp" alt="" loading="lazy" onerror="this.remove()"></span>
       <span class="wn">${tt(workName(id))}</span><span class="wd">${esc(T(`works.${id}.kind`))}</span>${STR.zh[`works.${id}.stamp`] ? `<span class="stamp">${esc(T(`works.${id}.stamp`))}</span>` : ""}</a>`;
   return `<div class="si${mob ? " mob" : ""}" style="padding:${d.pad};gap:${d.gap}px">
     <div class="hd"><div><h3 class="nm" style="font-size:${d.fn}px">${tt(caseName(c))}</h3><span class="kd" style="font-size:${d.fk}px">${esc(T(`cats.${c.id}.sub`))}</span></div></div>
