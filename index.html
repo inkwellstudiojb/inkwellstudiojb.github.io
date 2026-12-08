@@ -900,10 +900,12 @@ const H_STR = {
   "cats.backstage.name": ["后台", "Backstage"], "cats.backstage.sub": ["每个后台都从那一行最常做、最不能出错的那件事开始", "Each one starts from the job that business does most and can least afford to get wrong"],
   "cats.web.name": ["网站", "Website"], "cats.web.sub": ["品牌网站，点进去看每一页的设计理念", "Brand websites. Open one to see the thinking behind each page"],
   "cats.mkt.name": ["营销", "Marketing"], h_open_case: ["看这个作品", "Open this work"],
-  "works.cw.kind": ["营销公司后台", "Marketing agency back office"], "works.cw.stamp": ["已交付", "Delivered"],
-  "works.ink.name": ["Inkwell 后台", "Inkwell Admin"], "works.ink.kind": ["我们自己的接案后台", "Our own client intake back office"], "works.ink.stamp": ["在用", "In use"],
-  "works.flown.kind": ["香水品牌网站", "Perfume brand website"], "works.flown.stamp": ["概念", "Concept"],
-  "works.inred.kind": ["多间分店的美发院后台", "Back office for a salon chain"], "works.inred.stamp": ["进行中", "In progress"]
+  "works.cw.kind": ["营销公司后台", "Marketing agency back office"], "works.cw.stamp": ["真实案例", "Real project"],
+  "works.ink.name": ["Inkwell 后台", "Inkwell Admin"], "works.ink.kind": ["我们自己的接案后台", "Our own client intake back office"], "works.ink.stamp": ["真实案例", "Real project"],
+  "works.flown.kind": ["香水品牌网站", "Perfume brand website"],
+  "works.inred.kind": ["多间分店的美发院后台", "Back office for a salon chain"], "works.inred.stamp": ["真实案例", "Real project"],
+  "works.selat.name": ["批发贸易后台", "Wholesale back office"], "works.selat.kind": ["餐饮包装批发", "Food packaging wholesale"],
+  "works.tepian.name": ["民宿代管后台", "Holiday-home back office"], "works.tepian.kind": ["民宿代管", "Holiday-home management"]
 };
 Object.entries(H_STR).forEach(([k, [zh, en]]) => { STR.zh[k] = zh; STR.en[k] = en; });
 const Tf = (k, v = {}) => T(k).replace(/\{(\w+)\}/g, (m, x) => v[x]);
@@ -911,8 +913,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const tt = (s) => esc(s).replace(/回/g, '<span class="nz">回</span>');   // for text set in ZCOOL XiaoWei (SPEC section 11)
 const listJoin = (a) => (LANG === "en" ? (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]) : a.join("、"));
 /* the folder's tabs are categories (12/08): each sheet lists its works; a work opens the full case view in work/ (portfolio-v2) */
-const CASES = [{ id: "backstage", works: ["cw", "ink", "inred"] }, { id: "web", works: ["flown"] }, { id: "mkt", soon: true }];  // top of the stack first
-const WORKS = { cw: { name: "CreamWorks" }, ink: {}, inred: { name: "In-Red" }, flown: { name: "FLOWN" } };
+const CASES = [{ id: "backstage", works: ["cw", "ink", "inred", "selat", "tepian"] }, { id: "web", works: ["flown"] }, { id: "mkt", soon: true }];  // top of the stack first
+const WORKS = { cw: { name: "CreamWorks" }, ink: {}, inred: { name: "In-Red" }, selat: {}, tepian: {}, flown: { name: "FLOWN" } };   // made-up businesses: industry only, no brand, no stamp
 const caseName = (c) => T(`cats.${c.id}.name`);
 const workName = (id) => (WORKS[id].name || T(`works.${id}.name`));
 
@@ -1123,7 +1125,7 @@ function sheetBody(c, mob) {   // a category: its name, one line, then a card pe
   const tgt = IN_FRAME ? ' target="_blank" rel="noopener"' : "";
   const card = (id) => `<a class="wk" href="work/#${id}"${tgt} aria-label="${esc(T("h_open_case") + "：" + workName(id))}">
       <span class="th"><img src="work/img/${id}-1.webp" alt="" loading="lazy" onerror="this.remove()"></span>
-      <span class="wn">${tt(workName(id))}</span><span class="wd">${esc(T(`works.${id}.kind`))}</span><span class="stamp">${esc(T(`works.${id}.stamp`))}</span></a>`;
+      <span class="wn">${tt(workName(id))}</span><span class="wd">${esc(T(`works.${id}.kind`))}</span>${STR.zh[`works.${id}.stamp`] ? `<span class="stamp">${esc(T(`works.${id}.stamp`))}</span>` : ""}</a>`;
   return `<div class="si${mob ? " mob" : ""}" style="padding:${d.pad};gap:${d.gap}px">
     <div class="hd"><div><h3 class="nm" style="font-size:${d.fn}px">${tt(caseName(c))}</h3><span class="kd" style="font-size:${d.fk}px">${esc(T(`cats.${c.id}.sub`))}</span></div></div>
     <div class="wl">${c.works.map(card).join("")}</div></div>`;
