@@ -158,6 +158,15 @@ const CASES = [
       ["每一款都有自己的形状","鸡蛋花香的瓶子就做成一朵鸡蛋花，背景是粉色花墙和飘落的花瓣，顾客一看就知道是什么味道。","Every scent has its own shape","The frangipani scent comes in a frangipani-shaped bottle, set against a pink wall of blooms and falling petals. One look tells you what it smells like."],
       ["木香就用木头来装","木调这一款是木纹方瓶，放在老树、石阶和午后的暖光里，看着就闻到木头的温度。","A woody scent, dressed in wood","The woody scent comes in a squared bottle of grained wood, set among old trees, stone steps and warm afternoon light. You can almost smell the warmth of the wood."],
       ["绿叶的清新看得见","清新的绿调做成一片叶子形的绿玻璃瓶，放在苔藓、溪水和林间晨光里，一看就知道是青草绿叶的味道。","Fresh green, made visible","The fresh green scent comes in leaf-shaped green glass, set on moss beside a stream in morning forest light. It reads as leaves and grass at a glance."]]},
+  { id:"relic", group:"design", name:"relic", c:"#3A1013",
+    kind:["古着店网站","Vintage clothing store website"],
+    intro:["虚拟古着店 relic 的官网，卖 Y2K 年代的颓废街头旧衣。我们只让鼠标和按钮会动，画面本身像一本杂志一样安静、有态度。",
+           "A website for relic, an imagined vintage store selling Y2K grunge streetwear. Only the mouse and the buttons bring it to life; the pages themselves stay still and confident, like a magazine spread."],
+    pages:[
+      ["一打开就是态度","酒红和骨白斜切，模特仰拍，大字压在左边，一眼就知道这家店卖的是什么气场。","Attitude from the first glance","Oxblood and bone split on a diagonal, models shot from below, the name set huge on the left. You know the store's mood before you read a word."],
+      ["鼠标一放，就看到穿上身","商品先看平拍，鼠标移上去换成模特穿搭。古着一款只有一件，没货的尺码直接划掉，卖完的标出来。","Hover, and see it worn","Each piece shows flat first, then on a model when the mouse moves over it. Vintage is one of each, so missing sizes are struck through and sold pieces are marked."],
+      ["旧衣服的故事也是卖点","酒红底色讲店的来历和三条店规：一款一件、每件洗过补过、平量尺寸，顾客买二手也放心。","The story sells the clothes","On oxblood, the store tells where its clothes come from and keeps three promises: one of each, every piece washed and mended, every size measured flat. Buying second-hand feels safe."],
+      ["手机上一样有气场","竖屏改成上字下图，商品排成两列，手指点一下就换成穿搭照。","Just as bold on a phone","On a phone the name sits above the photo, the pieces line up two by two, and one tap swaps to the worn look."]]},
   { id:"cw", group:"admin", ind:["营销 / 内容公司","Marketing and content"], name:"Cream Works", c:"#9A6332",
     kind:["拍摄和社媒公司后台","Back office for a shoot and social studio"], stamp:["真实案例","Real project"],
     intro:["Cream Works 做拍摄和社交媒体。一个后台让团队和每个客户一起管拍摄、贴文和批准。公司的名字变成了设计：一座小小的奶油工厂。",
@@ -213,8 +222,8 @@ const CASES = [
       ["屋主每月一份报告","租金、佣金、入住率自动算好，可以导出给屋主。","A report for every owner","Rent, commission and occupancy are worked out each month, ready to send to the owner."],
       ["清洁跟着退房走","退房后排进清洁清单，阿姨知道先去哪一间。","Cleaning follows check-out","Each check-out goes onto the cleaning list, so the cleaners know which unit comes first."]]},
 ];
-CASES.splice(0, CASES.length, ...CASES.filter((c) => ["flown", "cw", "ink", "inred", "selat", "tepian"].includes(c.id)));
-const TALL = new Set(["cw-4","mm-4","inred-4","ink-4"]);   // phone screenshots
+CASES.splice(0, CASES.length, ...CASES.filter((c) => ["flown", "relic", "cw", "ink", "inred", "selat", "tepian"].includes(c.id)));
+const TALL = new Set(["cw-4","mm-4","inred-4","ink-4","relic-4"]);   // phone screenshots
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const img = (id, i) => `img/${id}-${i}.webp`;

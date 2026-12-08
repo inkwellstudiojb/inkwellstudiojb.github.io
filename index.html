@@ -903,6 +903,7 @@ const H_STR = {
   "works.cw.kind": ["营销公司后台", "Marketing agency back office"], "works.cw.stamp": ["真实案例", "Real project"],
   "works.ink.name": ["Inkwell 后台", "Inkwell Admin"], "works.ink.kind": ["我们自己的接案后台", "Our own client intake back office"], "works.ink.stamp": ["真实案例", "Real project"],
   "works.flown.kind": ["香水品牌网站", "Perfume brand website"],
+  "works.relic.kind": ["古着店网站", "Vintage clothing store website"],
   "works.inred.kind": ["多间分店的美发院后台", "Back office for a salon chain"], "works.inred.stamp": ["真实案例", "Real project"],
   "works.selat.name": ["批发贸易后台", "Wholesale back office"], "works.selat.kind": ["餐饮包装批发", "Food packaging wholesale"],
   "works.tepian.name": ["民宿代管后台", "Holiday-home back office"], "works.tepian.kind": ["民宿代管", "Holiday-home management"]
@@ -913,8 +914,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const tt = (s) => esc(s).replace(/回/g, '<span class="nz">回</span>');   // for text set in ZCOOL XiaoWei (SPEC section 11)
 const listJoin = (a) => (LANG === "en" ? (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]) : a.join("、"));
 /* the folder's tabs are categories (12/08): each sheet lists its works; a work opens the full case view in work/ (portfolio-v2) */
-const CASES = [{ id: "backstage", works: ["cw", "ink", "inred", "selat", "tepian"] }, { id: "web", works: ["flown"] }, { id: "mkt", soon: true }];  // top of the stack first
-const WORKS = { cw: { name: "CreamWorks" }, ink: {}, inred: { name: "In-Red" }, selat: {}, tepian: {}, flown: { name: "FLOWN" } };   // made-up businesses: industry only, no brand, no stamp
+const CASES = [{ id: "backstage", works: ["cw", "ink", "inred", "selat", "tepian"] }, { id: "web", works: ["flown", "relic"] }, { id: "mkt", soon: true }];  // top of the stack first
+const WORKS = { cw: { name: "CreamWorks" }, ink: {}, inred: { name: "In-Red" }, selat: {}, tepian: {}, flown: { name: "FLOWN" }, relic: { name: "relic" } };   // made-up businesses: industry only, no brand, no stamp
 const caseName = (c) => T(`cats.${c.id}.name`);
 const workName = (id) => (WORKS[id].name || T(`works.${id}.name`));
 
