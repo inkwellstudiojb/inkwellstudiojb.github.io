@@ -254,6 +254,7 @@ body.dark .brand, body.dark .clock, body.dark .cap, body.dark .skip, body.dark .
 #hand .note .bd { display: flex; flex-direction: column; gap: 10px; color: var(--ink); line-height: 1.75; }
 #hand .note .bd p { margin: 0; }
 #hand .note .sg { font-family: var(--f-hand); text-align: right; line-height: 1.25; margin-top: auto; }
+#hand .note .lg { text-align: right; line-height: 1.3; margin-top: -10px; opacity: .55; letter-spacing: .02em; }
 html[lang="en"] #hand .note :is(.hi, .sg) { font-weight: 600; }
 
 /* phone: the screen sits in the hole of phone_front */
@@ -577,6 +578,7 @@ if (!USE3D) document.querySelectorAll(".stg img[data-src]").forEach((im) => (im.
 const QUOTE = "https://claude.ai/artifact/EKRoEZ7nN9VVZnnYwa3N7K";
 const WA_NUMBER = "60108216164"; // Davy's own number for now; swap for the company one once it is set up. Empty = placeholder instead of the button
 const EMAIL = "inkwellstudiojb@gmail.com";
+const LEGAL = "Inkwell Works Studio · 202603323957 (003915553-A)";   // SSM registered name + no. (2026-12-08); brand stays Studio Inkwell
 const PHONE = DATA.phone || [0.491, 0.721];    // the phone's screen on the messy desk (from the Blender camera)
 const DAY_MS = 5000;             // the whole day, once it starts
 
@@ -1206,7 +1208,8 @@ function frameText() {
   f.innerHTML = `<h2 class="vh" id="hand-title">${esc(T("h_about_title"))}</h2>
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><p class="hi" style="font-size:${fhi}px">${esc(T("h_note_hi"))}</p></div>
     <div class="bd" style="font-size:${fb}px"><p>${esc(T("h_note_p1"))}</p><p>${esc(T("h_note_p2"))}</p></div>
-    <div class="sg" style="font-size:${fs}px">${esc(T("h_note_sign"))}</div>`;
+    <div class="sg" style="font-size:${fs}px">${esc(T("h_note_sign"))}</div>
+    <div class="lg" style="font-size:${mob ? 9 : 10.5}px">${esc(LEGAL)}</div>`;
   // a longer note (English on a phone) makes the paper taller instead of running off it
   const note = f.parentElement, g = H.g, nh = 96 * g.mm, k = parseFloat(f.style.transform.slice(6)) || 1;
   f.style.height = "auto";
