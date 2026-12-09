@@ -8,6 +8,20 @@
 <style>.d3 .stg { display: none; } .d3 #tidy img.layer { opacity: 0; } .d3 #tidy .dot { display: none; }
 @media (prefers-reduced-motion: no-preference) {   /* the phone in your hand is the 3D one: hide the Blender body and the fake chat bars, keep the app screens */
   .d3 #hand img[src*="phone_"], .d3 #hand .deskscr { visibility: hidden; } .d3 #hand .scrbox { background: transparent; } } #desk3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }</style>
+<!-- SEO + link previews (2026-12-09). The page itself is drawn by JS, so crawlers only see what is written here and in .seo-intro -->
+<meta name="description" content="Studio Inkwell 是新山的设计与系统工作室，为中小企业定制网站、预约系统和后台。Custom websites, booking systems and back-office tools for small businesses in Johor Bahru, Malaysia.">
+<link rel="canonical" href="https://inkwellstudio.my/">
+<meta name="google-site-verification" content="25VfWcy7ZdKkARiZ2f0LPAy2aTylZnvqPemegZ_U6Ls">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Inkwell">
+<meta property="og:title" content="Studio Inkwell · 新山网站与系统定制">
+<meta property="og:description" content="Studio Inkwell 是新山的设计与系统工作室，为中小企业定制网站、预约系统和后台。Custom websites, booking systems and back-office tools for small businesses in Johor Bahru, Malaysia.">
+<meta property="og:url" content="https://inkwellstudio.my/">
+<meta property="og:image" content="https://inkwellstudio.my/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Studio Inkwell", "legalName": "Inkwell Works Studio", "url": "https://inkwellstudio.my/", "logo": "https://inkwellstudio.my/favicon.png", "image": "https://inkwellstudio.my/og.jpg", "description": "Custom websites, booking systems and back-office tools for small businesses in Johor Bahru, Malaysia.", "telephone": "+60108216164", "email": "inkwellstudiojb@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Johor Bahru", "addressRegion": "Johor", "addressCountry": "MY"}, "areaServed": ["Johor Bahru", "Johor", "Malaysia"], "identifier": "202603323957 (003915553-A)", "sameAs": ["https://facebook.com/studioinkwell"]}</script>
 <script>
 /* language, decided before first paint: ?lang=en or #lang=en in the link wins, then the viewer's last choice, then Chinese */
 window.LANG = (function () {
@@ -493,6 +507,7 @@ html[lang="en"] .tidy-btn { font-size: clamp(38px, 3.6vw, 54px); }
   html[lang="en"] :is(.cap, .menu h1, .nav button, .tip) { font-weight: 500; }
   html[lang="en"] .nudge { font-size: 40px; }
 }
+.seo-intro { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 /* SSM legal name as plain HTML (not JS) so Meta business verification can find it on the site — 2026-12-09 */
 .legal-foot { position: fixed; right: 10px; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); z-index: 3; margin: 0; pointer-events: none;
   font: 10px/1.2 "DM Mono", ui-monospace, monospace; letter-spacing: .02em; color: rgba(42, 21, 25, .5); }
@@ -563,6 +578,13 @@ html[lang="en"] .tidy-btn { font-size: clamp(38px, 3.6vw, 54px); }
 
 <div id="hand-scrim" hidden></div>
 <div id="hand" hidden></div>
+<section class="seo-intro" lang="zh-CN">
+  <h2>Studio Inkwell · 新山网站与系统定制工作室</h2>
+  <p>Studio Inkwell 是新山（Johor Bahru）的小型设计与系统工作室，为中小企业定制网站、预约系统和后台，让每天的工作流程更顺。我们先找出你店里最核心的流程，例如理发院的预约，再一圈圈接上员工、顾客、营销、账务和自动化。</p>
+  <p lang="en">Studio Inkwell is a small design and systems studio in Johor Bahru, Malaysia. We build custom websites, booking systems and back-office dashboards for small businesses, starting from the one workflow the business runs on every day.</p>
+  <p>服务：网站设计、预约系统、后台 Dashboard、员工排班、营销工具。地区：新山 Johor Bahru、柔佛、马来西亚。WhatsApp +60 10-821 6164 · inkwellstudiojb@gmail.com</p>
+  <p><a href="https://inkwellstudio.my/work/">作品集 Portfolio</a></p>
+</section>
 <p class="legal-foot">© 2026 Inkwell Works Studio · 202603323957 (003915553-A)</p>
 <div id="zoom" hidden role="dialog" aria-modal="true"><img alt=""><button type="button" class="zx"></button></div>
 
