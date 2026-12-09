@@ -493,6 +493,9 @@ html[lang="en"] .tidy-btn { font-size: clamp(38px, 3.6vw, 54px); }
   html[lang="en"] :is(.cap, .menu h1, .nav button, .tip) { font-weight: 500; }
   html[lang="en"] .nudge { font-size: 40px; }
 }
+/* SSM legal name as plain HTML (not JS) so Meta business verification can find it on the site — 2026-12-09 */
+.legal-foot { position: fixed; right: 10px; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); z-index: 3; margin: 0; pointer-events: none;
+  font: 10px/1.2 "DM Mono", ui-monospace, monospace; letter-spacing: .02em; color: rgba(42, 21, 25, .5); }
 </style>
 
 <div class="stage">
@@ -560,6 +563,7 @@ html[lang="en"] .tidy-btn { font-size: clamp(38px, 3.6vw, 54px); }
 
 <div id="hand-scrim" hidden></div>
 <div id="hand" hidden></div>
+<p class="legal-foot">© 2026 Inkwell Works Studio · 202603323957 (003915553-A)</p>
 <div id="zoom" hidden role="dialog" aria-modal="true"><img alt=""><button type="button" class="zx"></button></div>
 
 <script>
