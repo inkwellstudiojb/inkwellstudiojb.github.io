@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>先估个方案 · Studio Inkwell</title>
+<meta name="description" content="回答几个问题，拼一张系统、网站与营销的方案单，再用 WhatsApp 发给 Studio Inkwell。Answer a few questions, get a plan, send it to us on WhatsApp.">
+<link rel="canonical" href="https://inkwellstudio.my/quote/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/Outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 字体跟首页共用（首页的 fonts/，子集里要包含这页的字：改了中文标题记得跑 Inkwell-字体.py） */
+@font-face{font-family:Outfit;font-weight:500 800;font-display:swap;src:url(../fonts/Outfit.woff2) format('woff2')}
+@font-face{font-family:'ZCOOL KuaiLe';font-display:swap;src:url(../fonts/ZCOOLKuaiLe.woff2) format('woff2')}
+:root{--paper:#FAF8F6;--card:#FFFDFB;--ink:#2A1519;--wine:#6D1E2E;--teal:#13717D;--ochre:#D29E33;--wa:#1E9E55}
+*{box-sizing:border-box}
+html{background-color:var(--paper);
+  background-image:linear-gradient(rgba(42,21,25,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(42,21,25,.07) 1px,transparent 1px);
+  background-size:clamp(26px,2.6vw,38px) clamp(26px,2.6vw,38px);background-position:-1px -1px}
+body{margin:0;color:var(--ink);font:500 1rem/1.55 Outfit,"PingFang SC","Heiti SC",sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;height:clamp(52px,8vh,76px);padding:0 4vw;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(250,248,246,.94);border-bottom:1px solid rgba(42,21,25,.08)}
+.top .logo{display:block;line-height:0}
+.top .logo svg{display:block;height:clamp(28px,5vh,46px);width:auto}
+.top nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);font:600 clamp(.8rem,1.2vw,1.05rem)/1 Outfit,"PingFang SC",sans-serif}
+.top nav a{color:var(--ink);text-decoration:none}
+.lang{padding:.35em .6em;border:1.5px solid var(--ink);border-radius:999px;background:none;font:600 .8em/1 Outfit,sans-serif;cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--paper)}
+
+main{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) 5vw 18vh}
+h1{margin:0;font:400 clamp(2.1rem,6vw,3.6rem)/1.1 "ZCOOL KuaiLe","PingFang SC","Heiti SC",sans-serif;font-synthesis:none;color:var(--wine)}
+html[lang=en] h1{font:600 clamp(2rem,5.4vw,3.3rem)/1.05 Outfit,sans-serif;letter-spacing:-.02em}
+.lede{margin:.6em 0 0;color:rgba(42,21,25,.78)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:clamp(22px,4vh,36px) 0 12px;font-size:.85rem;color:rgba(42,21,25,.7)}
+.back{border:0;background:none;padding:.3em 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.back[hidden]{display:none}
+
+/* 对话卡：跟首页站点卡同一套（虚线框、胶带） */
+.chat{position:relative;padding:clamp(22px,4vw,34px) clamp(14px,3.4vw,30px) clamp(20px,3.4vw,30px);background:var(--card);
+  border:1.5px dashed var(--wine);border-radius:8px;box-shadow:2px 3px 0 rgba(42,21,25,.08)}
+.chat::before{content:"";position:absolute;left:50%;top:-.65em;width:4.2em;height:1.25em;margin-left:-2.1em;background:var(--ochre);transform:rotate(-3deg);opacity:.92}
+.log{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:flex-end;gap:10px}
+.row.me{justify-content:flex-end}
+.av{flex:none;width:38px;height:49px;background:url(robot.webp) center bottom/contain no-repeat}
+.row.bot+.row.bot .av{visibility:hidden}
+.bub{max-width:min(78%,460px);padding:.7em 1em;border:1.5px solid var(--ink);border-radius:16px 16px 16px 4px;background:var(--card);box-shadow:2px 3px 0 rgba(42,21,25,.1);white-space:pre-line}
+.me .bub{border-radius:16px 16px 4px 16px;background:var(--ochre);font-weight:600}
+.bub.note{border-style:dashed;border-color:var(--teal);background:rgba(19,113,125,.06);box-shadow:none;font-size:.92rem}
+.bub.note b{display:block;color:var(--teal);font-size:.8rem;letter-spacing:.04em}
+.typing .bub{padding:.75em 1em;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.35;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.9;transform:translateY(-2px)}}
+.new{animation:pop .32s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+
+/* 选项 */
+.ask{margin-top:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative;text-align:left;padding:.75em .95em;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);cursor:pointer;box-shadow:2px 3px 0 rgba(42,21,25,.1);transition:transform .15s,box-shadow .15s}
+.opt:hover{transform:translateY(-2px);box-shadow:3px 5px 0 rgba(42,21,25,.13)}
+.opt b{display:block;font-weight:600}
+.opt small{display:block;margin-top:.15em;font-size:.8rem;line-height:1.4;color:rgba(42,21,25,.68)}
+.opt[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--paper)}
+.opt[aria-pressed=true] small{color:rgba(250,248,246,.82)}
+.opt.auto{background:rgba(19,113,125,.1);border-color:var(--teal);color:var(--ink)}
+.opt.auto small{color:var(--teal);font-weight:600}
+.seglbl{margin:14px 0 6px;font-size:.82rem;color:rgba(42,21,25,.7)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg .opt{text-align:center;padding:.65em .4em}
+.go{display:flex;justify-content:flex-end;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.85em 1.5em;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);
+  text-decoration:none;color:var(--ink);font:600 1rem/1 Outfit,"PingFang SC",sans-serif;cursor:pointer;box-shadow:3px 4px 0 rgba(42,21,25,.12);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:4px 6px 0 rgba(42,21,25,.14)}
+.btn.main{background:var(--wine);border-color:var(--wine);color:var(--paper)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn svg{width:1.15em;height:1.15em}
+
+/* 方案单：收据 */
+.receipt{position:relative;margin:4px 0 0 48px;padding:16px 16px 26px;background:#fff;border:1.5px solid var(--ink);border-bottom:0;font-size:.92rem}
+.receipt::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-11px;height:12px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 0V1L8 10.5L16 1V0Z' fill='%23fff'/%3E%3Cpath d='M0 1L8 10.5L16 1' fill='none' stroke='%232A1519' stroke-width='1.5'/%3E%3C/svg%3E") 0 0/16px 12px repeat-x}
+.receipt .meta{font-size:.78rem;color:rgba(42,21,25,.65);padding-bottom:8px;border-bottom:1px dashed rgba(42,21,25,.35)}
+.receipt ol{list-style:none;margin:0;padding:6px 0}
+.receipt li{display:grid;grid-template-columns:2em 1fr auto;gap:8px;padding:7px 0;align-items:baseline}
+.receipt .n{font:600 .75rem/1 ui-monospace,Menlo,monospace;color:rgba(42,21,25,.55)}
+.receipt small{display:block;font-size:.76rem;color:rgba(42,21,25,.62);line-height:1.4}
+.receipt .pr{font-size:.78rem;color:rgba(42,21,25,.6);white-space:nowrap}
+.receipt li.grp{display:block;padding:8px 0 0;margin-top:4px;font-size:.72rem;letter-spacing:.06em;color:var(--teal);font-weight:600}
+.receipt .sum{display:flex;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px dashed rgba(42,21,25,.35);font-weight:600}
+.fine{margin:22px 0 0 48px;font-size:.82rem;color:rgba(42,21,25,.7)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0 48px}
+details{margin:14px 0 0 48px;font-size:.85rem}
+summary{cursor:pointer;color:rgba(42,21,25,.75);text-decoration:underline;text-underline-offset:3px}
+textarea{width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);font:500 .9rem/1.5 Outfit,"PingFang SC",sans-serif;color:var(--ink);resize:vertical}
+.ok{align-self:center;font-size:.85rem;color:var(--teal);font-weight:600}
+.ok[hidden]{display:none}
+
+/* 交给 WhatsApp 之后 */
+.hand{margin:18px 0 0 48px;padding:16px 18px;border:1.5px solid var(--ink);border-radius:12px;background:var(--paper)}
+.hand h3{margin:0 0 8px;font:400 1.35rem/1.2 "ZCOOL KuaiLe","PingFang SC",sans-serif;font-synthesis:none;color:var(--wine)}
+html[lang=en] .hand h3{font:600 1.2rem/1.2 Outfit,sans-serif}
+.hand ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.hand li{display:flex;gap:9px;align-items:center}
+.hand .c{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:.75rem;font-weight:800}
+.hand .c.todo{background:none;border:1.5px dashed var(--wine);color:var(--wine)}
+.hand li.last{font-weight:600}
+.hand p{margin:10px 0 0;font-size:.8rem;color:rgba(42,21,25,.65)}
+.num{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:8px 8px 8px 12px;border:1.5px dashed rgba(42,21,25,.4);border-radius:10px;font:600 .9rem/1 ui-monospace,Menlo,monospace}
+.num .btn{padding:.55em 1em;font-size:.82rem}
+.again{margin-top:10px;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
+
+@media(max-width:560px){
+  .opts{grid-template-columns:1fr}
+  .av{width:30px;height:39px}
+  .receipt,.fine,.acts,details,.hand{margin-left:0}
+  .acts .btn{flex:1 1 100%}
+  .bub{max-width:84%}
+}
+@media(prefers-reduced-motion:reduce){.new,.typing i{animation:none}.opt,.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../" aria-label="Studio Inkwell · 回到首页"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290.37 100" aria-hidden="true"><g transform="translate(-4,1) scale(.98)"><g transform="translate(40,54) rotate(24) scale(.78) translate(-50,-56)"><defs><mask id="hlg47" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><rect x="-20" y="67" width="140" height="6" fill="#000"/></mask></defs><g mask="url(#hlg47)"><path d="M16 94Q10 94 10 88L10 64Q10 58 13.92 53.46L31.08 33.54Q35 29 41 29L59 29Q65 29 68.92 33.54L86.08 53.46Q90 58 90 64L90 88Q90 94 84 94Z" fill="#6D1E2E"/></g><path d="M33 12Q33 8 37 8L63 8Q67 8 67 12L67 17Q67 21 63 21L37 21Q33 21 33 17Z" fill="#D29E33"/></g><path transform="translate(88,46) scale(1)" d="M0 -13 C4.5 -5.5 8 -1.5 8 3.5 A8 8 0 0 1 -8 3.5 C-8 -1.5 -4.5 -5.5 0 -13Z" fill="#13717D"/></g><g transform="translate(118,56)"><path d="M4.1 0V-37.8H10.31V0Z M35.98 0V-14.96Q35.98 -17.55 34.33 -19.22Q32.68 -20.9 30.11 -20.9Q28.35 -20.9 27.01 -20.14Q25.66 -19.39 24.91 -18.04Q24.15 -16.69 24.15 -14.96L21.83 -16.25Q21.83 -19.22 23.13 -21.52Q24.42 -23.81 26.71 -25.14Q29 -26.46 31.9 -26.46Q34.79 -26.46 37.06 -24.98Q39.33 -23.49 40.62 -21.14Q41.92 -18.79 41.92 -16.25V0ZM18.21 0V-25.92H24.15V0Z M64.94 0 53.97 -13.23 64.88 -25.92H71.96L59.43 -11.66L59.7 -15.07L72.5 0ZM48.47 0V-38.88H54.41V0Z M83.12 0 72.7 -25.92H78.85L85.87 -7.07L84.04 -7.02L90.9 -25.92H94.35L101.21 -7.02L99.37 -7.07L106.39 -25.92H112.55L102.13 0H98.67L91.65 -17.93H93.6L86.58 0Z M128.82 0.54Q124.93 0.54 121.83 -1.21Q118.72 -2.97 116.91 -6.05Q115.1 -9.13 115.1 -12.96Q115.1 -16.79 116.88 -19.84Q118.67 -22.9 121.72 -24.68Q124.77 -26.46 128.49 -26.46Q132.11 -26.46 134.89 -24.79Q137.67 -23.11 139.27 -20.2Q140.86 -17.28 140.86 -13.55Q140.86 -12.91 140.78 -12.23Q140.7 -11.56 140.54 -10.75H119.26V-15.61H137.46L135.24 -13.66Q135.14 -16.04 134.33 -17.66Q133.52 -19.28 132.03 -20.14Q130.55 -21.01 128.39 -21.01Q126.12 -21.01 124.44 -20.03Q122.77 -19.06 121.85 -17.31Q120.93 -15.55 120.93 -13.12Q120.93 -10.69 121.91 -8.86Q122.88 -7.02 124.66 -6.02Q126.44 -5.02 128.76 -5.02Q130.76 -5.02 132.46 -5.72Q134.16 -6.43 135.35 -7.78L139.13 -3.94Q137.24 -1.73 134.54 -0.59Q131.84 0.54 128.82 0.54Z M146.11 0V-38.88H152.05V0Z M159.14 0V-38.88H165.08V0Z" fill="#2A1519"/></g><g transform="translate(120,82)"><path d="M4.06 0.15Q2.82 0.15 1.95 -0.3Q1.08 -0.75 0.39 -1.62L1.56 -2.79Q1.99 -2.16 2.59 -1.81Q3.19 -1.45 4.12 -1.45Q5 -1.45 5.51 -1.81Q6.03 -2.17 6.03 -2.8Q6.03 -3.33 5.76 -3.66Q5.49 -3.99 5.05 -4.21Q4.6 -4.42 4.07 -4.6Q3.54 -4.77 3.01 -4.99Q2.48 -5.21 2.03 -5.54Q1.59 -5.87 1.32 -6.39Q1.05 -6.92 1.05 -7.72Q1.05 -8.65 1.51 -9.31Q1.96 -9.96 2.75 -10.3Q3.52 -10.65 4.48 -10.65Q5.52 -10.65 6.34 -10.25Q7.15 -9.84 7.67 -9.21L6.5 -8.04Q6.04 -8.55 5.56 -8.8Q5.07 -9.04 4.44 -9.04Q3.66 -9.04 3.22 -8.73Q2.77 -8.41 2.77 -7.84Q2.77 -7.36 3.04 -7.07Q3.31 -6.78 3.76 -6.58Q4.2 -6.38 4.73 -6.2Q5.26 -6.01 5.8 -5.79Q6.33 -5.56 6.77 -5.21Q7.21 -4.86 7.48 -4.3Q7.75 -3.75 7.75 -2.91Q7.75 -1.5 6.76 -0.68Q5.76 0.15 4.06 0.15Z M34.8 0V-10.2H36.52V0ZM31.38 -8.92V-10.5H39.94V-8.92Z M68.17 0.15Q66.98 0.15 66.03 -0.39Q65.09 -0.93 64.54 -1.87Q64 -2.81 64 -3.99V-10.5H65.72V-4Q65.72 -3.24 66.05 -2.68Q66.37 -2.11 66.92 -1.81Q67.48 -1.5 68.17 -1.5Q68.87 -1.5 69.41 -1.81Q69.95 -2.11 70.27 -2.67Q70.58 -3.24 70.58 -3.99V-10.5H72.31V-3.97Q72.31 -2.79 71.77 -1.86Q71.23 -0.93 70.3 -0.39Q69.37 0.15 68.17 0.15Z M98.33 0V-1.57H101.09Q102.17 -1.57 102.99 -2.04Q103.81 -2.5 104.26 -3.34Q104.72 -4.17 104.72 -5.26Q104.72 -6.34 104.26 -7.17Q103.79 -8 102.97 -8.46Q102.16 -8.92 101.09 -8.92H98.33V-10.5H101.14Q102.28 -10.5 103.25 -10.1Q104.23 -9.71 104.95 -8.99Q105.68 -8.28 106.09 -7.33Q106.49 -6.38 106.49 -5.25Q106.49 -4.14 106.09 -3.18Q105.68 -2.22 104.96 -1.51Q104.24 -0.79 103.27 -0.4Q102.29 0 101.17 0ZM97.15 0V-10.5H98.87V0Z M130.92 0V-10.5H132.65V0Z M162.43 0.15Q161.31 0.15 160.33 -0.27Q159.36 -0.69 158.62 -1.43Q157.89 -2.17 157.48 -3.16Q157.06 -4.14 157.06 -5.26Q157.06 -6.39 157.48 -7.37Q157.89 -8.34 158.62 -9.08Q159.34 -9.82 160.31 -10.24Q161.28 -10.65 162.4 -10.65Q163.53 -10.65 164.5 -10.24Q165.46 -9.82 166.2 -9.08Q166.93 -8.34 167.35 -7.36Q167.76 -6.38 167.76 -5.25Q167.76 -4.12 167.35 -3.14Q166.93 -2.16 166.21 -1.43Q165.48 -0.69 164.51 -0.27Q163.54 0.15 162.43 0.15ZM162.4 -1.5Q163.47 -1.5 164.27 -1.98Q165.07 -2.46 165.53 -3.31Q165.99 -4.16 165.99 -5.26Q165.99 -6.09 165.73 -6.77Q165.46 -7.46 164.98 -7.96Q164.5 -8.46 163.85 -8.73Q163.2 -9 162.4 -9Q161.35 -9 160.55 -8.53Q159.75 -8.05 159.29 -7.21Q158.83 -6.38 158.83 -5.26Q158.83 -4.44 159.1 -3.74Q159.36 -3.04 159.83 -2.55Q160.3 -2.05 160.96 -1.78Q161.62 -1.5 162.4 -1.5Z" fill="#2A1519"/></g></svg></a>
+  <nav><a href="../" data-t="home">首页</a><a href="../#work" data-t="work">作品</a><button class="lang" id="lang" type="button" aria-label="切换语言 / Switch language">EN</button></nav>
+</header>
+<main>
+  <h1 data-t="h1">先估个方案。</h1>
+  <p class="lede" data-t="lede">回答几个问题，拼一张方案单，再用 WhatsApp 发给我们。不用留资料，这页什么都不存。</p>
+  <div class="bar"><button class="back" id="back" type="button" hidden data-t="back">上一步</button><span></span><span id="count"></span></div>
+  <section class="chat" aria-live="polite">
+    <div class="log" id="log"></div>
+    <div class="ask" id="ask"></div>
+  </section>
+  <noscript><p>这页需要 JavaScript。也可以直接 WhatsApp 我们：<a href="https://wa.me/60185742374">+60 18-574 2374</a></p></noscript>
+</main>
+<script>
+/* ───── Davy 要改的设定 ───── */
+const WA_NUMBER = '60185742374', WA_SHOW = '+60 18-574 2374', EMAIL = 'inkwellstudiojb@gmail.com';
+const PRICES = {};   // 例：{ core: 3000, staff: 1500, web: 2500 }；没有填的一律显示「待报价」，不乱写价钱
+
+/* ───── 内容（中 / 英） ───── */
+const C = {
+  zh: {
+    title: '先估个方案 · Studio Inkwell', home: '首页', work: '作品', back: '上一步', h1: '先估个方案。',
+    lede: '回答几个问题，拼一张方案单，再用 WhatsApp 发给我们。不用留资料，这页什么都不存。',
+    count: (k, n) => `第 ${k} 步 / 共 ${n} 步`,
+    hi: '你好！我是 Inkwell 的小机器人。\n先问你几个问题，帮你拼一张方案单。',
+    qInd: '你做什么生意？选最接近的一个。',
+    IND: [
+      { id: 'salon', name: '理发院 / 美容', core: '预约', flow: '约时间 → 确认 → 改期 / 取消 → 到店 → 完成' },
+      { id: 'food', name: '餐厅 / 饮食', core: '点单', flow: '点单 → 厨房 → 上菜 → 结账' },
+      { id: 'repair', name: '维修 / 物业', core: '工单', flow: '报修 → 派人 → 完成 → 收款' },
+      { id: 'other', name: '其他行业', core: '你的主线', flow: '第一次聊的时候，一起找出每天重复最多、停了就做不了生意的那件事' }
+    ],
+    coreOf: c => '中心：' + c, otherSub: '我们一起找出你的主线',
+    qWant: '想先做哪一样？可以选几个。',
+    WANT: [
+      { id: 'sys', name: '系统', sub: '后台、预约、账务，让每天重复的事自己跑起来' },
+      { id: 'web', name: '网站', sub: '让新客人找得到你，一键联系你' },
+      { id: 'mkt', name: '营销', sub: '让更多人知道你' }
+    ],
+    next: '好，下一步',
+    qRings: c => `系统的中心「${c}」一定会做。\n外面这几圈，现在最想先理顺哪些？可以不选。`,
+    RINGS: [
+      { id: 'staff', name: '员工', d: { _: '排班、请假，员工只看到该看的', food: '排班、厨房分工、请假', repair: '技工排班、派工、请假' } },
+      { id: 'client', name: '顾客', d: { _: '顾客档案、上次做了什么、提前提醒', food: '常客资料、订位和外卖记录', repair: '业主 / 住户资料、每户的维修记录' } },
+      { id: 'mktg', name: '营销', d: { _: '叫老客人回来、优惠和会员、WhatsApp 通知' } },
+      { id: 'account', name: '账务', d: { _: '开单收钱、提成、支出和库存', food: '结账、食材库存和成本', repair: '报价单、收款、零件库存' } },
+      { id: 'boss', name: '老板', d: { _: '每天、每月最想看的数字，分店比较' } },
+      { id: 'auto', name: '自动化', d: { _: '自动回复、排班建议、提醒快流失的客人' } }
+    ],
+    ringN: n => `第 ${n} 圈`, autoTag: '自动加入',
+    autoNote: (pick, list) => `「${pick}」要用到${list}的资料，所以这几圈我一起加进来了。我们从中间往外做，不跳圈。`,
+    onlyCore: '只做中心，下一步', coreOnlyAns: c => `先只做「${c}」`,
+    qSize: '店有多大？大概就好。', team: '员工人数', branch: '分店数量',
+    TEAM: ['1–5 人', '6–15 人', '16 人以上'], BRANCH: ['1 间', '2–3 间', '4 间以上'],
+    plan: n => `这是你的方案，分 ${n} 个阶段。\n一个做好、用顺了，才开始下一个。`,
+    gSys: '系统', gWeb: '网站', gMkt: '营销',
+    webRow: ['网站', '让新客人找得到你，一键联系你'], mktRow: ['营销', '让更多人知道你'],
+    pending: '待报价', total: n => `共 ${n} 个阶段`, later: '聊过需求后报价', approx: x => '约 RM ' + x,
+    fine: '每个阶段单独报价、单独验收。上一个用顺了，我们再一起决定要不要做下一个，你随时可以停。',
+    wa: '用 WhatsApp 发给我们', mail: '用 Email 发给我们', copy: '复制清单', copied: '已复制',
+    preview: '看看会发出去的话（可以改）',
+    msgHead: '你好，我想估个方案。', mInd: '行业：', mWant: '想做：', mSize: '规模：', mFoot: '（来自 Studio Inkwell 官网报价页）',
+    mailSub: '想估个方案',
+    handH: '还差一步', h1d: '方案写好了', h2d: '已交给 WhatsApp，话已填好', h3d: '在 WhatsApp 里按发送，才算送出',
+    handP: '这个网页不能替你发送。WhatsApp 没打开的话，按下面再开一次，或复制号码。',
+    reopen: '再打开一次 WhatsApp', copyNum: '复制号码', edit: '回到对话改一改'
+  },
+  en: {
+    title: 'Get a rough plan · Studio Inkwell', home: 'Home', work: 'Work', back: 'Back', h1: 'Get a rough plan.',
+    lede: 'Answer a few questions, get a plan, then send it to us on WhatsApp. No sign-up. This page stores nothing.',
+    count: (k, n) => `Step ${k} of ${n}`,
+    hi: "Hi! I'm the little Inkwell robot.\nA few questions and I'll put a plan together for you.",
+    qInd: 'What kind of business do you run? Pick the closest one.',
+    IND: [
+      { id: 'salon', name: 'Salon / beauty', core: 'Bookings', flow: 'Book → confirm → reschedule / cancel → arrive → done' },
+      { id: 'food', name: 'Restaurant / F&B', core: 'Orders', flow: 'Order → kitchen → serve → bill' },
+      { id: 'repair', name: 'Repair / property', core: 'Job cards', flow: 'Report → assign → fix → collect payment' },
+      { id: 'other', name: 'Something else', core: 'Your main line', flow: "On our first chat we find the one thing you repeat most every day, the one the business can't run without" }
+    ],
+    coreOf: c => 'Centre: ' + c, otherSub: "We'll find your main line together",
+    qWant: 'What would you like to start with? Pick one or more.',
+    WANT: [
+      { id: 'sys', name: 'Systems', sub: 'Back-office, bookings and accounts, so the daily routine runs itself' },
+      { id: 'web', name: 'Website', sub: 'Easy to find, one tap to reach you' },
+      { id: 'mkt', name: 'Marketing', sub: 'Help more people get to know you' }
+    ],
+    next: 'OK, next',
+    qRings: c => `The centre of the system (${c}) is always included.\nWhich of the outer rings would you like sorted first? Optional.`,
+    RINGS: [
+      { id: 'staff', name: 'Staff', d: { _: 'Rosters and leave. Staff only see what they need', food: 'Rosters, kitchen stations, leave', repair: 'Technician rosters, job dispatch, leave' } },
+      { id: 'client', name: 'Customers', d: { _: 'Customer records, what they had last time, reminders', food: 'Regulars, reservations and delivery history', repair: "Owner / tenant records and each unit's repair history" } },
+      { id: 'mktg', name: 'Marketing', d: { _: 'Bring regulars back, promos and memberships, WhatsApp alerts' } },
+      { id: 'account', name: 'Accounts', d: { _: 'Billing, commissions, expenses and stock', food: 'Billing, ingredient stock and costs', repair: 'Quotations, payments, parts stock' } },
+      { id: 'boss', name: 'Owner', d: { _: 'The numbers you check every day and month, branch by branch' } },
+      { id: 'auto', name: 'Automation', d: { _: 'Auto-replies, roster suggestions, nudges for customers drifting away' } }
+    ],
+    ringN: n => `Ring ${n}`, autoTag: 'Added for you',
+    autoNote: (pick, list) => `${pick} uses data from ${list}, so I've added those too. We build from the middle outwards and never skip a ring.`,
+    onlyCore: 'Just the centre, next', coreOnlyAns: c => `Just ${c} for now`,
+    qSize: 'How big is the business? Rough is fine.', team: 'Staff', branch: 'Branches',
+    TEAM: ['1–5', '6–15', '16+'], BRANCH: ['1', '2–3', '4+'],
+    plan: n => `Here's your plan: ${n} ${n === 1 ? 'stage' : 'stages'}.\nEach one is built and running smoothly before the next begins.`,
+    gSys: 'Systems', gWeb: 'Website', gMkt: 'Marketing',
+    webRow: ['Website', 'Easy to find, one tap to reach you'], mktRow: ['Marketing', 'Help more people get to know you'],
+    pending: 'To be quoted', total: n => `${n} ${n === 1 ? 'stage' : 'stages'} in total`, later: 'Quoted after we talk', approx: x => 'About RM ' + x,
+    fine: 'Each stage is quoted and signed off on its own. Once one runs smoothly, we decide together whether to do the next. You can stop any time.',
+    wa: 'Send it to us on WhatsApp', mail: 'Send it by email', copy: 'Copy the list', copied: 'Copied',
+    preview: 'Preview the message (you can edit it)',
+    msgHead: "Hi, I'd like a rough plan.", mInd: 'Business: ', mWant: 'Want: ', mSize: 'Size: ', mFoot: '(from the Studio Inkwell website)',
+    mailSub: 'A rough plan',
+    handH: 'One more step', h1d: 'Plan written', h2d: 'Handed to WhatsApp, message filled in', h3d: 'Press send in WhatsApp to actually send it',
+    handP: "This page can't send it for you. If WhatsApp didn't open, try again below or copy the number.",
+    reopen: 'Open WhatsApp again', copyNum: 'Copy number', edit: 'Go back and change it'
+  }
+};
+let L = 'zh';
+try { L = localStorage.getItem('lang') || (navigator.language.startsWith('zh') ? 'zh' : 'en'); } catch (e) {}
+const T = () => C[L];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CHK = '✓';
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
+
+/* ───── 状态：对话全部由答案推出来，所以「上一步」只要拿掉最后一个答案 ───── */
+const fresh = () => ({ ind: null, want: null, upto: null, team: null, branch: null, sent: false });
+let S = fresh(), draftWant = new Set(), draftUpto = 0, draftSize = {}, shown = 0;
+const ind = () => T().IND.find(i => i.id === S.ind);
+const hasSys = () => S.want && S.want.includes('sys');
+// 问题的顺序：行业 → 想做什么 → （选了系统才问）圈 → 规模 → 方案
+const QS = () => ['ind', 'want', ...(S.want === null || hasSys() ? ['upto'] : []), 'size'];
+const current = () => QS().find(q => q === 'size' ? S.branch === null : S[q] === null) || 'plan';
+const ringD = r => r.d[S.ind] || r.d._;
+
+function rows() {
+  const t = T(), out = [];
+  if (hasSys()) {
+    out.push({ g: t.gSys, name: t.coreOf(ind().core), sub: ind().flow, k: 'core' });
+    t.RINGS.slice(0, S.upto).forEach(r => out.push({ name: r.name, sub: ringD(r), k: r.id }));
+  }
+  if (S.want.includes('web')) out.push({ name: t.webRow[0], sub: t.webRow[1], k: 'web' });
+  if (S.want.includes('mkt')) out.push({ name: t.mktRow[0], sub: t.mktRow[1], k: 'mkt' });
+  return out;
+}
+function message() {
+  const t = T(), rs = rows();
+  const sep = L === 'zh' ? '、' : ', ', want = [];
+  if (hasSys()) want.push(t.gSys + (L === 'zh' ? '（' : ' (') + [ind().core, ...t.RINGS.slice(0, S.upto).map(r => r.name)].join(' → ') + (L === 'zh' ? '）' : ')'));
+  if (S.want.includes('web')) want.push(t.gWeb);
+  if (S.want.includes('mkt')) want.push(t.gMkt);
+  return [t.msgHead, t.mInd + ind().name, t.mWant + want.join(sep),
+    t.mSize + t.team + ' ' + t.TEAM[S.team] + (L === 'zh' ? '，' : ', ') + t.branch + ' ' + t.BRANCH[S.branch], t.mFoot].join('\n');
+}
+const waHref = txt => `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent(txt);
+const mailHref = txt => `mailto:${EMAIL}?subject=${encodeURIComponent(T().mailSub)}&body=${encodeURIComponent(txt)}`;
+
+/* 对话记录：[谁, html] */
+function transcript() {
+  const t = T(), L1 = [['bot', esc(t.hi)], ['bot', esc(t.qInd)]];
+  if (S.ind === null) return L1;
+  L1.push(['me', esc(ind().name)], ['bot', esc(t.qWant)]);
+  if (S.want === null) return L1;
+  L1.push(['me', esc(t.WANT.filter(w => S.want.includes(w.id)).map(w => w.name).join(L === 'zh' ? '、' : ', '))]);
+  if (hasSys()) {
+    L1.push(['bot', esc(t.qRings(ind().core))]);
+    if (S.upto === null) return L1;
+    L1.push(['me', esc(S.upto ? t.RINGS.slice(0, S.upto).map(r => r.name).join(L === 'zh' ? '、' : ', ') : t.coreOnlyAns(ind().core))]);
+  }
+  L1.push(['bot', esc(t.qSize)]);
+  if (S.branch === null) return L1;
+  L1.push(['me', esc(t.team + ' ' + t.TEAM[S.team] + ' · ' + t.branch + ' ' + t.BRANCH[S.branch])]);
+  L1.push(['bot', esc(t.plan(rows().length))]);
+  return L1;
+}
+function bubble([who, html], isNew) {
+  return `<div class="row ${who}${isNew ? ' new' : ''}">${who === 'bot' ? '<span class="av" aria-hidden="true"></span>' : ''}<div class="bub">${html}</div></div>`;
+}
+
+/* ───── 当前问题的回答区 ───── */
+function askHTML() {
+  const t = T(), q = current();
+  if (q === 'ind') return `<div class="opts">${t.IND.map(i => `<button type="button" class="opt" data-ind="${i.id}"><b>${i.name}</b><small>${i.id === 'other' ? t.otherSub : t.coreOf(i.core)}</small></button>`).join('')}</div>`;
+  if (q === 'want') return `<div class="opts">${t.WANT.map(w => `<button type="button" class="opt" data-want="${w.id}" aria-pressed="${draftWant.has(w.id)}"><b>${w.name}</b><small>${w.sub}</small></button>`).join('')}</div>
+    <div class="go"><button type="button" class="btn main" id="ok" ${draftWant.size ? '' : 'disabled'}>${t.next}</button></div>`;
+  if (q === 'upto') {
+    const autoList = t.RINGS.slice(0, Math.max(0, draftUpto - 1));
+    return `<div class="opts">${t.RINGS.map((r, k) => {
+      const n = k + 1, on = n <= draftUpto, auto = on && n < draftUpto;
+      return `<button type="button" class="opt${auto ? ' auto' : ''}" data-ring="${n}" aria-pressed="${on}"><b>${r.name} <span style="font-weight:500;opacity:.6;font-size:.8em">${t.ringN(n)}</span></b><small>${auto ? t.autoTag : ringD(r)}</small></button>`;
+    }).join('')}</div>
+    ${autoList.length ? `<div class="row bot new" style="margin-top:12px"><span class="av" aria-hidden="true"></span><div class="bub note"><b>${t.autoTag}</b>${esc(t.autoNote(t.RINGS[draftUpto - 1].name, autoList.map(r => r.name).join(L === 'zh' ? '、' : ', ')))}</div></div>` : ''}
+    <div class="go"><button type="button" class="btn main" id="ok">${draftUpto ? t.next : t.onlyCore}</button></div>`;
+  }
+  if (q === 'size') {
+    const seg = (arr, key) => `<div class="seg">${arr.map((x, k) => `<button type="button" class="opt" data-${key}="${k}" aria-pressed="${draftSize[key] === k}">${x}</button>`).join('')}</div>`;
+    return `<div class="seglbl">${t.team}</div>${seg(t.TEAM, 'team')}<div class="seglbl">${t.branch}</div>${seg(t.BRANCH, 'branch')}`;
+  }
+  // 方案单
+  const rs = rows(), all = rs.every(r => PRICES[r.k] != null), sum = all ? rs.reduce((a, r) => a + PRICES[r.k], 0) : null;
+  let lastG = null;
+  const lis = rs.map((r, k) => { const g = r.g && r.g !== lastG ? `<li class="grp">${r.g}</li>` : ''; if (r.g) lastG = r.g;
+    return g + `<li><span class="n">${String(k + 1).padStart(2, '0')}</span><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="pr">${PRICES[r.k] != null ? 'RM ' + PRICES[r.k].toLocaleString('en-MY') : t.pending}</span></li>`; }).join('');
+  return `<div class="receipt"><div class="meta">${esc(ind().name)} · ${t.team} ${t.TEAM[S.team]} · ${t.branch} ${t.BRANCH[S.branch]}</div><ol>${lis}</ol>
+      <div class="sum"><span>${t.total(rs.length)}</span><span>${sum == null ? t.later : t.approx(sum.toLocaleString('en-MY'))}</span></div></div>
+    <p class="fine">${t.fine}</p>
+    <div class="acts"><a class="btn wa" id="wa" href="${waHref(message())}" target="_blank" rel="noopener">${WA_ICON}${t.wa}</a>
+      <a class="btn" id="mail" href="${mailHref(message())}">${t.mail}</a>
+      <button type="button" class="btn" id="copy">${t.copy}</button><span class="ok" id="copied" hidden>${t.copied}</span></div>
+    <details><summary>${t.preview}</summary><textarea id="msg" rows="6">${esc(message())}</textarea></details>
+    ${S.sent ? handHTML() : ''}`;
+}
+function handHTML() {
+  const t = T();
+  return `<div class="hand new" id="hand"><h3>${t.handH}</h3><ul>
+    <li><span class="c">${CHK}</span>${t.h1d}</li><li><span class="c">${CHK}</span>${t.h2d}</li><li class="last"><span class="c todo">3</span>${t.h3d}</li></ul>
+    <p>${t.handP}</p>
+    <div class="go" style="justify-content:flex-start"><a class="btn wa" id="wa2" href="${waHref(curMsg())}" target="_blank" rel="noopener">${WA_ICON}${t.reopen}</a></div>
+    <div class="num"><span>${WA_SHOW}</span><button type="button" class="btn" id="copynum">${t.copyNum}</button></div>
+    <button type="button" class="again" id="again">${t.edit}</button></div>`;
+}
+const curMsg = () => ($('msg') ? $('msg').value : message());
+
+/* ───── 画面 ───── */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let typingTimer = 0;
+function render(animate = true) {
+  clearTimeout(typingTimer);
+  const t = T(), tr = transcript(), log = $('log'), ask = $('ask');
+  const q = current(), qs = QS(), k = q === 'plan' ? qs.length + 1 : qs.indexOf(q) + 1;
+  $('count').textContent = t.count(k, qs.length + 1);
+  $('back').hidden = S.ind === null;
+  if (!animate || reduce || tr.length <= shown) {
+    log.innerHTML = tr.map(b => bubble(b, false)).join(''); ask.innerHTML = askHTML(); wire(); shown = tr.length; return;
+  }
+  // 新的：自己的回答马上出现，机器人「输入中…」一下再说话
+  const old = tr.slice(0, shown), add = tr.slice(shown);
+  log.innerHTML = old.map(b => bubble(b, false)).join('');
+  ask.innerHTML = '';
+  let i = 0;
+  const step = () => {
+    if (i >= add.length) { ask.innerHTML = askHTML(); ask.firstElementChild?.classList.add('new'); wire(); follow(); return; }
+    const b = add[i++];
+    if (b[0] === 'bot') {
+      log.insertAdjacentHTML('beforeend', '<div class="row bot typing" id="typing"><span class="av" aria-hidden="true"></span><div class="bub"><i></i><i></i><i></i></div></div>');
+      follow();
+      typingTimer = setTimeout(() => { $('typing')?.remove(); log.insertAdjacentHTML('beforeend', bubble(b, true)); follow(); typingTimer = setTimeout(step, 180); }, 520);
+    } else { log.insertAdjacentHTML('beforeend', bubble(b, true)); follow(); typingTimer = setTimeout(step, 160); }
+  };
+  shown = tr.length;
+  step();
+}
+function follow() {
+  const el = $('ask').lastElementChild || $('log').lastElementChild; if (!el) return;
+  const r = el.getBoundingClientRect();
+  if (r.bottom > innerHeight - 20) scrollBy({ top: r.bottom - innerHeight + 40, behavior: reduce ? 'auto' : 'smooth' });
+}
+
+function wire() {
+  document.querySelectorAll('[data-ind]').forEach(b => b.onclick = () => { S.ind = b.dataset.ind; render(); });
+  document.querySelectorAll('[data-want]').forEach(b => b.onclick = () => {
+    const id = b.dataset.want; draftWant.has(id) ? draftWant.delete(id) : draftWant.add(id);
+    $('ask').innerHTML = askHTML(); wire();
+  });
+  document.querySelectorAll('[data-ring]').forEach(b => b.onclick = () => {
+    const n = +b.dataset.ring; draftUpto = draftUpto >= n ? n - 1 : n;   // 选外圈 = 里面的圈一起来；取消某圈 = 只留它里面的
+    $('ask').innerHTML = askHTML(); wire();
+  });
+  ['team', 'branch'].forEach(key => document.querySelectorAll(`[data-${key}]`).forEach(b => b.onclick = () => {
+    draftSize[key] = +b.dataset[key];
+    document.querySelectorAll(`[data-${key}]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (draftSize.team != null && draftSize.branch != null) setTimeout(() => { S.team = draftSize.team; S.branch = draftSize.branch; render(); }, 260);   // 两排都选了才往下
+  }));
+  const ok = $('ok');
+  if (ok) ok.onclick = () => {
+    if (current() === 'want') { S.want = C.zh.WANT.map(w => w.id).filter(id => draftWant.has(id)); if (!hasSys()) S.upto = 0; }
+    else if (current() === 'upto') S.upto = draftUpto;
+    render();
+  };
+  const msg = $('msg');
+  if (msg) msg.oninput = () => { $('wa').href = waHref(msg.value); $('mail').href = mailHref(msg.value); if ($('wa2')) $('wa2').href = waHref(msg.value); };
+  if ($('wa')) $('wa').onclick = () => { if (!S.sent) { S.sent = true; setTimeout(() => { $('ask').insertAdjacentHTML('beforeend', handHTML()); wire(); follow(); }, 400); } };
+  if ($('copy')) $('copy').onclick = () => copy(curMsg(), $('copied'));
+  if ($('copynum')) $('copynum').onclick = e => copy(WA_SHOW.replace(/[^+\d]/g, ''), null, e.target);
+  if ($('again')) $('again').onclick = () => { S.sent = false; goBack(); };
+}
+function copy(text, okEl, btn) {
+  const done = () => { if (okEl) { okEl.hidden = false; setTimeout(() => (okEl.hidden = true), 1800); } if (btn) { const o = btn.textContent; btn.textContent = T().copied; setTimeout(() => (btn.textContent = o), 1800); } };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+}
+
+/* 上一步：拿掉最后一个答案，草稿留着方便改 */
+function goBack() {
+  const q = current();
+  if (q === 'plan') { draftSize = { team: S.team, branch: S.branch }; S.branch = null; S.team = null; }
+  else if (q === 'size') { if (hasSys()) { draftUpto = S.upto; S.upto = null; } else { S.want = null; S.upto = null; } draftSize = {}; }
+  else if (q === 'upto') { S.want = null; }
+  else if (q === 'want') { S.ind = null; draftWant.clear(); }
+  S.sent = false; shown = 0; render(false);
+}
+$('back').onclick = goBack;
+
+/* 语言：跟首页同一个开关（localStorage 'lang'），换语言不清空答案 */
+function applyLang() {
+  document.documentElement.lang = L === 'en' ? 'en' : 'zh-Hans';
+  document.title = T().title;
+  document.querySelectorAll('[data-t]').forEach(e => (e.textContent = T()[e.dataset.t]));
+  $('lang').textContent = L === 'en' ? '中文' : 'EN';
+}
+$('lang').onclick = () => { L = L === 'en' ? 'zh' : 'en'; try { localStorage.setItem('lang', L); } catch (e) {} applyLang(); render(false); };
+
+applyLang();
+render();
+</script>
+</body>
+</html>
