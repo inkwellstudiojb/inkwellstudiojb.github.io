@@ -146,7 +146,6 @@
   }
  ]
 }</script>
-<meta name="claude:search" content="A hand-drawn style website prototype for a small web and systems studio. A line-drawn robot is drawn stroke by stroke, turns into a small 3D robot and patrols a wooden desk; scrolling walks it along a dashed path through three stops, then a portfolio with zoomable screenshots, an about note, contact buttons and a big inked INKWELL wordmark. Chinese and English toggle. Also called a scroll-driven portfolio site or studio landing page.">
 <link rel="preload" as="font" type="font/woff2" href="fonts/ZCOOLKuaiLe.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/Outfit.woff2" crossorigin>
 <style>
@@ -221,32 +220,13 @@ h1{margin:0;font:600 var(--fs)/1 Outfit,"PingFang SC",sans-serif;letter-spacing:
   clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)}
 .note::after{content:"";position:absolute;right:0;bottom:0;width:22%;height:22%;background:rgba(42,21,25,.22);clip-path:polygon(0 0,100% 0,0 100%)}
 
-/* ───── 手机：点按钮走站，不靠手指滑动触发 ───── */
 /* 手机第二页：普通滚动的竖向路径，机器人固定在屏幕中间偏下，路径从脚下流过 */
 html.mob #method{height:auto}
 html.mob .msticky{position:relative;overflow:visible}
 html.mob .mtitle{top:calc(max(8vh,52px) + 3vh)}
-html.mob #bot2{display:none!important}
 html.mob #work{padding-top:calc(max(8vh,52px) + 2vh)}
-/* 手机「作品集模式」：进了作品集就把首页和第二页暂时拿掉，作品集顶部成为文档顶部，惯性自然停住，不会滑进第二页 */
 @media(max-width:759px){html{overflow-anchor:none}}
-html.wm #stage>:not(.top){display:none}
-html.wm #stage{height:0;min-height:0}
-html.wm #method{display:none}
-html.wm,html.wm body{overscroll-behavior-y:none}
-#mnav{display:none!important}   /* 按钮已取消，改回轻扫；代码先留着，需要时可恢复 */
 @media(max-width:759px){.hero{top:calc(max(8vh,52px) + 1vh)}}   /* 手机：标题和副标题抬高，开场时机器人的帽子不再压到字 */
-html.lockz,html.lockz body{touch-action:none;overscroll-behavior:none}   /* 手机：站与站之间不让手指/惯性带着页面走，只有按钮或一次轻扫能换站 */
-@media(max-width:759px){
-  #mnav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none;opacity:0;transition:opacity .35s}
-  #mnav.on{opacity:1}
-  #mnav>*{pointer-events:auto}
-  #mnav button.b{font:600 .85rem/1 Outfit,sans-serif;color:var(--paper);background:var(--wine);border:0;border-radius:999px;padding:.8em 1.2em;box-shadow:0 2px 0 var(--ink);min-width:6.2em}
-  #mnav button.b:disabled{opacity:0;pointer-events:none}
-  #mnav .dots{display:flex;gap:8px}
-  #mnav .dots i{width:9px;height:9px;border-radius:50%;background:rgba(42,21,25,.22);border:1px solid var(--ink)}
-  #mnav .dots i.cur{background:var(--ochre)}
-}
 /* ───── 首页的桌子和摆件（Blender 渲的灯、杯、名片；热气是 Canvas） ───── */
 html.deskoff #desk{display:none}   /* 离开首页后不再参与绘制（省手机性能） */
 #desk{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -289,9 +269,6 @@ html:not(.anim) #method{height:100svh}
 .mtitle h2{margin:0;white-space:pre-line;font:400 clamp(2rem,4.6vw,4.4rem)/1.12 "ZCOOL KuaiLe","PingFang SC","Heiti SC",sans-serif;font-synthesis:none;color:var(--wine)}
 .mtitle p{margin:.7em 0 0;white-space:pre-line;font:500 clamp(.95rem,1.45vw,1.4rem)/1.5 Outfit,"PingFang SC",sans-serif;color:var(--ink)}
 html[lang=en] .mtitle h2{font:600 clamp(1.8rem,3.9vw,3.8rem)/1.08 Outfit,sans-serif;letter-spacing:-.02em}
-#bot2{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;z-index:3}
-#bot2 .b2{position:absolute;background-repeat:no-repeat}
-#bot2{display:none}
 #route{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #route path{fill:none;stroke:var(--wine);stroke-width:2;stroke-dasharray:9 9;stroke-linecap:round;opacity:.4}
 #route circle{fill:var(--wine);opacity:.55}
@@ -302,7 +279,8 @@ html[lang=en] .mtitle h2{font:600 clamp(1.8rem,3.9vw,3.8rem)/1.08 Outfit,sans-se
 .stn h3{margin:0 0 .2em;font:400 clamp(1.15rem,1.9vw,1.75rem)/1.1 "ZCOOL KuaiLe","PingFang SC",sans-serif;font-synthesis:none;color:var(--wine)}
 html[lang=en] .stn h3{font:600 clamp(1.05rem,1.7vw,1.55rem)/1.1 Outfit,sans-serif}
 .stn p{margin:0;font:400 clamp(.78rem,1.05vw,.98rem)/1.45 Outfit,"PingFang SC",sans-serif;color:rgba(42,21,25,.82)}
-@media(max-width:759px){.sub.ln{white-space:normal;overflow:visible}html[lang=en] .sub{font-size:1.05rem}.top{padding:0 4vw}.top .logo svg{height:26px}nav{gap:10px;font-size:.74rem}.lang{padding:.35em .55em}.mtitle{max-width:90vw;top:calc(max(8vh,52px) + 3vh);left:6vw}.mtitle h2{font-size:clamp(1.7rem,7vw,2.4rem)}html[lang=en] .mtitle h2{font-size:clamp(1.5rem,6.2vw,2.2rem)}.mtitle p{font-size:.85rem}.stn h3{font-size:1rem}.stn p{font-size:.7rem;line-height:1.3}.stn{padding:.6em .8em .7em}}
+@media(max-width:759px){.sub.ln{white-space:normal;overflow:visible}html[lang=en] .sub{font-size:1.05rem}.top{padding:0 4vw}.top .logo svg{height:26px}nav{gap:0;font-size:.94rem}nav a{padding:15px 7px}html[lang=en] nav{font-size:.84rem}html[lang=en] nav a{padding:15px 5px}.lang{position:relative;margin-left:6px;padding:.5em .65em}.lang::after{content:'';position:absolute;inset:-10px -6px}.mtitle{max-width:90vw;top:calc(max(8vh,52px) + 3vh);left:6vw}.mtitle h2{font-size:clamp(1.7rem,7vw,2.4rem)}html[lang=en] .mtitle h2{font-size:clamp(1.5rem,6.2vw,2.2rem)}.mtitle p{font-size:.85rem}.stn h3{font-size:1rem}.stn p{font-size:.7rem;line-height:1.3}.stn{padding:.6em .8em .7em}}
+@media(max-width:374px){html[lang=en] nav{font-size:.75rem}html[lang=en] nav a{padding:15px 3px}.lang{margin-left:4px}}
 /* ───── 第三屏：作品集 ───── */
 #work{position:relative;z-index:1;padding:calc(max(8vh,52px) + 9vh) 4vw 16vh;min-height:100svh}
 .whead h2{margin:0;white-space:pre-line;font:400 clamp(2rem,4.6vw,4.4rem)/1.12 "ZCOOL KuaiLe","PingFang SC","Heiti SC",sans-serif;font-synthesis:none;color:var(--wine)}
@@ -453,7 +431,6 @@ footer.foot a{color:inherit}
     <a class="mgo" href="quote/" data-zh="你的店从哪一站开始？先估个方案 →" data-en="Where would your business start? Get a rough plan →">你的店从哪一站开始？先估个方案 →</a>
   </div>
   <svg id="route" aria-hidden="true"></svg>
-  <div id="bot2" aria-hidden="true"><div class="b2"></div></div>
   <article class="stn" style="--r:-1.2deg"><i class="tape"></i><h3 data-zh="系统" data-en="Systems">系统</h3><p data-zh="后台、预约、账务，让每天重复的事自己跑起来。" data-en="Back-office, bookings and accounts, so the daily routine runs itself.">后台、预约、账务，让每天重复的事自己跑起来。</p></article>
   <article class="stn" style="--r:1deg"><i class="tape"></i><h3 data-zh="网站" data-en="Websites">网站</h3><p data-zh="让新客人找得到你，一键联系你。" data-en="Easy to find, one tap to reach you.">让新客人找得到你，一键联系你。</p></article>
   <article class="stn" style="--r:-.8deg"><i class="tape"></i><h3 data-zh="营销" data-en="Marketing">营销</h3><p data-zh="让更多人知道你。" data-en="Help more people get to know you.">让更多人知道你。</p></article>
@@ -496,9 +473,8 @@ footer.foot a{color:inherit}
   </div>
   <p class="cmeta" data-zh="告诉我们你的店做什么、哪里最麻烦，我们会尽快回复。" data-en="Tell us what your business does and what slows it down. We'll reply as soon as we can.">告诉我们你的店做什么、哪里最麻烦，我们会尽快回复。</p>
 </section>
-<footer class="foot"><span>© 2026 Inkwell Works Studio · 202603323957 (003915553-A)</span><span data-zh="新山 · Johor Bahru" data-en="Johor Bahru, Malaysia">新山 · Johor Bahru</span><a href="https://inkwellstudio.my">inkwellstudio.my</a></footer>
+<footer class="foot"><span>© 2026 Inkwell Works Studio · 202603323957 (003915553-A)</span><span data-zh="新山 · Johor Bahru" data-en="Johor Bahru, Malaysia">新山 · Johor Bahru</span><a href="privacy.html" data-zh="隐私政策" data-en="Privacy policy">隐私政策</a><a href="https://inkwellstudio.my">inkwellstudio.my</a></footer>
 <div id="bigmark" aria-hidden="true"><canvas id="bm"></canvas></div>
-<div id="mnav" aria-label="翻页"><button class="b" id="mprev" type="button">‹ 上一站</button><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="b" id="mnext" type="button">下一站 ›</button></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="作品大图">
   <button class="lbx" type="button" aria-label="关闭 / Close">✕</button>
   <button class="lbp" type="button" aria-label="上一张 / Previous">←</button>
@@ -587,10 +563,8 @@ const clamp01 = v => Math.max(0, Math.min(1, v));
 const MOB = document.documentElement.classList.contains('mob');
 if (MOB) addEventListener('resize', () => { if (innerWidth >= 760) location.reload(); });   // 转屏变宽就整页重新加载成电脑版
 let lastScrollT = 0; addEventListener('scroll', () => { lastScrollT = performance.now(); }, { passive: true });
-// 路径数据：默认值 + 浏览器里自己画的（localStorage）；?edit=1 打开画线模式
-const PATH_DEFAULT = { mob: [[0.814,0.009,0,0.868,-0.06528198269878618,0.752,-0.0012819826987862035],[0.418,0.193,0,0.396,0.023,0.44,0.363],[0.799,0.192,0,0.669,0.144,0.93,0.24],[0.81,0.469,1,1.049,0.32660222444177345,0.567,0.6206022244417737],[0.475,0.427,0,0.604,0.283,0.346,0.571],[0.189,0.486,0,0.312,0.5289472329908076,0.057,0.43694723299080773],[0.099,0.736,1,-0.053,0.596,0.251,0.876],[0.546,0.677,0,0.495,0.712,0.597,0.642],[0.888,0.663,0,0.895,0.467,0.881,0.859],[0.623,0.795,1,0.65,0.843,0.595,0.747]], desk: [[0.87,0.009,0,0.9073468685478321,-0.06528198269878618,0.8273468685478321,-0.0012819826987862035],[0.597,0.193,0,0.582,0.023,0.612,0.363],[0.86,0.192,0,0.77,0.144,0.95,0.24],[0.867,0.469,1,1.0319470061940808,0.32660222444177345,0.6999470061940811,0.6206022244417737],[0.636,0.427,0,0.725,0.283,0.547,0.571],[0.439,0.486,0,0.5238568263936678,0.5289472329908076,0.3478568263936683,0.43694723299080773],[0.377,0.736,1,0.272,0.596,0.482,0.876],[0.685,0.677,0,0.65,0.712,0.72,0.642],[0.921,0.663,0,0.926,0.467,0.916,0.859],[0.738,0.795,1,0.757,0.843,0.719,0.747]] };   // 手机版先照电脑版的形状，之后可以在画线模式里单独改
-let PATHS = JSON.parse(JSON.stringify(PATH_DEFAULT));
-try { const sv = JSON.parse(localStorage.getItem('inkwellPath') || 'null'); if (sv && sv.desk && sv.mob) PATHS = sv; } catch (e) {}
+// 路径数据：每点 = 位置、是不是站点、进出手柄（占屏宽 / 屏高的比例）
+const PATHS = { mob: [[0.814,0.009,0,0.868,-0.06528198269878618,0.752,-0.0012819826987862035],[0.418,0.193,0,0.396,0.023,0.44,0.363],[0.799,0.192,0,0.669,0.144,0.93,0.24],[0.81,0.469,1,1.049,0.32660222444177345,0.567,0.6206022244417737],[0.475,0.427,0,0.604,0.283,0.346,0.571],[0.189,0.486,0,0.312,0.5289472329908076,0.057,0.43694723299080773],[0.099,0.736,1,-0.053,0.596,0.251,0.876],[0.546,0.677,0,0.495,0.712,0.597,0.642],[0.888,0.663,0,0.895,0.467,0.881,0.859],[0.623,0.795,1,0.65,0.843,0.595,0.747]], desk: [[0.87,0.009,0,0.9073468685478321,-0.06528198269878618,0.8273468685478321,-0.0012819826987862035],[0.597,0.193,0,0.582,0.023,0.612,0.363],[0.86,0.192,0,0.77,0.144,0.95,0.24],[0.867,0.469,1,1.0319470061940808,0.32660222444177345,0.6999470061940811,0.6206022244417737],[0.636,0.427,0,0.725,0.283,0.547,0.571],[0.439,0.486,0,0.5238568263936678,0.5289472329908076,0.3478568263936683,0.43694723299080773],[0.377,0.736,1,0.272,0.596,0.482,0.876],[0.685,0.677,0,0.65,0.712,0.72,0.642],[0.921,0.663,0,0.926,0.467,0.916,0.859],[0.738,0.795,1,0.757,0.843,0.719,0.747]] };
 function layoutMobile() {   // 手机：竖向蜿蜒路径（y 一路向下），三张卡片左右交错；机器人固定在屏幕 55% 高处
   const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(probe);
   const SV = probe.offsetHeight || innerHeight; probe.remove();
@@ -647,8 +621,6 @@ function layoutMethod() {
     const u = (L - cum[lo2]) / ((cum[hi2] - cum[lo2]) || 1);
     return { x: pts[lo2].x + (pts[hi2].x - pts[lo2].x) * u, y: pts[lo2].y + (pts[hi2].y - pts[lo2].y) * u };
   };
-  const b2 = $('#bot2 .b2'); applyAtlas(b2, AT.small); b2.style.backgroundPosition = '0 0'; b2.style.transform = 'scaleX(-1)';
-  $('#bot2').style.transform = `translate(${pts[0].x}px,${pts[0].y}px) scale(${R.sp})`;
   const svg = $('#route');
   svg.setAttribute('viewBox', `0 0 ${Wd} ${Hs}`);
   svg.innerHTML = `<path d="${dStr}"/>` +
@@ -679,68 +651,7 @@ function layoutMethod() {
     Object.assign(n.style, { left: best.l + 'px', top: best.t + 'px', bottom: 'auto' });
   });
 }
-let lw0 = innerWidth; layoutMethod(); addEventListener('resize', () => { if (typeof WM !== 'undefined' && WM) return; if (innerWidth === lw0 && innerWidth < 760) return; lw0 = innerWidth; layoutMethod(); if (typeof EDIT !== 'undefined' && EDIT) drawEditor(); });
-// ───── 画线模式（?edit=1）：像 Illustrator 的钢笔。空白处点一下加点（按住拖出手柄）；拖点移动；拖两边的小方块调弧度；点虚线在那里加点；双击点删除；Shift+点 设为/取消站点 ─────
-const EDIT = /[?&]edit=1/.test(location.search);
-let drawEditor = () => {};
-if (EDIT) {
-  const box = $('.msticky'), NS = 'http://www.w3.org/2000/svg';
-  const ed = document.createElementNS(NS, 'svg'); ed.id = 'editor'; box.appendChild(ed);
-  const panel = document.createElement('div'); panel.id = 'edpanel';
-  panel.innerHTML = '<b>画线模式</b><span id="edwhich"></span><p>空白处点一下 = 在末尾加点（按住拖动可拉出手柄）<br>拖圆点 = 移动 · 拖两边小方块 = 调弧度（按住 Alt 只动一边）<br>点虚线 = 在那里加点 · 双击圆点 / 按 Delete 键 / 点「删除选中点」 = 删除<br>Shift+点圆点 = 设为/取消站点（要 3 个：系统 / 网站 / 营销）<br>青色点 = 起跑线</p><button id="edcopy">复制数据</button><button id="eddel">删除选中点</button><button id="edsmooth">自动平滑</button><button id="edreset">恢复默认</button><textarea id="edout" readonly></textarea>';
-  document.body.appendChild(panel);
-  const st = document.createElement('style');
-  st.textContent = '#editor{position:absolute;inset:0;width:100%;height:100%;z-index:20}#editor circle{cursor:grab;stroke:#fff;stroke-width:2}#editor rect{cursor:grab;fill:#fff;stroke:#13717D;stroke-width:2}#editor line{stroke:#13717D;stroke-width:1.5}#editor path{fill:none;stroke:transparent;stroke-width:18;cursor:copy}' +
-    '#edpanel{position:fixed;left:12px;bottom:12px;z-index:30;width:min(360px,88vw);background:#fff;border:1.5px solid #2A1519;border-radius:8px;padding:10px 12px;font:12px/1.5 Outfit,"PingFang SC",sans-serif;box-shadow:3px 4px 0 rgba(0,0,0,.15)}#edpanel p{margin:4px 0 6px;opacity:.85}#edpanel button{margin-right:6px;padding:4px 10px;border:1.5px solid #2A1519;border-radius:999px;background:#fff;cursor:pointer}#edpanel textarea{display:block;width:100%;height:48px;margin-top:6px;font:10px monospace}#edpanel span{margin-left:8px;color:#6D1E2E}';
-  document.head.appendChild(st);
-  const cur = () => box.clientWidth < 760 ? 'mob' : 'desk';
-  let sel = 0;
-  const rd = v => +v.toFixed(3);
-  // 补全每个点的手柄（用当前自动算出的），统一成 [x, y, 站点0/1, 进x, 进y, 出x, 出y]（都是占屏宽/高的比例）
-  const full = () => { const D = PATHS[cur()], Wd = box.clientWidth, Hs = box.clientHeight;
-    D.forEach((d, i) => { const q = R.A[i]; if (d.length < 7 && q) { d[2] = d[2] ? 1 : 0; d[3] = rd(q.ix / Wd); d[4] = rd(q.iy / Hs); d[5] = rd(q.ox / Wd); d[6] = rd(q.oy / Hs); } else d[2] = d[2] ? 1 : 0; }); return D; };
-  const save = () => { try { localStorage.setItem('inkwellPath', JSON.stringify(PATHS)); } catch (e) {} layoutMethod(); drawEditor(); };
-  drawEditor = () => {
-    const D = PATHS[cur()], Wd = box.clientWidth, Hs = box.clientHeight, A = R.A;
-    const n = D.filter(d => d[2]).length;
-    $('#edwhich').textContent = (cur() === 'mob' ? '手机版' : '电脑版') + (n === 3 ? '' : `（现在 ${n} 个站点，需要 3 个）`);
-    ed.setAttribute('viewBox', `0 0 ${Wd} ${Hs}`);
-    const q = A[sel];
-    ed.innerHTML = `<path d="${$('#route path').getAttribute('d')}"/>` +
-      (q ? `<line x1="${q.ix}" y1="${q.iy}" x2="${q.ox}" y2="${q.oy}"/><rect data-h="i" x="${q.ix - 5}" y="${q.iy - 5}" width="10" height="10"/><rect data-h="o" x="${q.ox - 5}" y="${q.oy - 5}" width="10" height="10"/>` : '') +
-      A.map((a, i) => `<circle data-i="${i}" cx="${a.x}" cy="${a.y}" r="${a.st ? 11 : 7}" fill="${a.st ? '#D29E33' : (i ? '#6D1E2E' : '#13717D')}" ${i === sel ? 'stroke="#13717D"' : ''}/>`).join('');
-    $('#edout').value = JSON.stringify(PATHS);
-  };
-  const pos = e => { const r = box.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  let drag = null, lastDown = { i: -1, t: 0 };
-  const delSel = i => { const D = full(); if (D.length <= 3) return; D.splice(i, 1); sel = Math.min(sel, D.length - 1); save(); };
-  addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && document.activeElement.tagName !== 'TEXTAREA') { delSel(sel); e.preventDefault(); } });
-  ed.addEventListener('pointerdown', e => {
-    const D = full(), [x, y] = pos(e), c = e.target.closest('circle'), h = e.target.closest('rect');
-    if (c) { const now = performance.now(), i0 = +c.dataset.i; if (lastDown.i === i0 && now - lastDown.t < 400) { lastDown = { i: -1, t: 0 }; delSel(i0); return; } lastDown = { i: i0, t: now };
-      sel = +c.dataset.i; if (e.shiftKey) { D[sel][2] = D[sel][2] ? 0 : 1; save(); return; } drag = { k: 'move', i: sel, x, y }; ed.setPointerCapture(e.pointerId); drawEditor(); e.preventDefault(); return; }
-    if (h) { drag = { k: h.dataset.h, i: sel }; ed.setPointerCapture(e.pointerId); e.preventDefault(); return; }
-    if (e.target.tagName === 'path') {            // 点线条：插到离得最近的一段，手柄顺着路径方向
-      const A = R.A; let bi = 0, bd = 1e9; for (let i = 0; i < A.length - 1; i++) for (let t = .05; t < 1; t += .05) { const u = 1 - t, X = u*u*u*A[i].x + 3*u*u*t*A[i].ox + 3*u*t*t*A[i+1].ix + t*t*t*A[i+1].x, Y = u*u*u*A[i].y + 3*u*u*t*A[i].oy + 3*u*t*t*A[i+1].iy + t*t*t*A[i+1].y, d = (X/box.clientWidth - x) ** 2 + (Y/box.clientHeight - y) ** 2; if (d < bd) { bd = d; bi = i; } }
-      const a0 = D[bi], a1 = D[bi + 1], tx = (a1[0] - a0[0]) / 6, ty = (a1[1] - a0[1]) / 6;
-      D.splice(bi + 1, 0, [rd(x), rd(y), 0, rd(x - tx), rd(y - ty), rd(x + tx), rd(y + ty)]); sel = bi + 1; save(); return;
-    }
-    D.push([rd(x), rd(y), 0, rd(x), rd(y), rd(x), rd(y)]); sel = D.length - 1; drag = { k: 'new', i: sel }; ed.setPointerCapture(e.pointerId); save(); e.preventDefault();
-  });
-  ed.addEventListener('pointermove', e => {
-    if (!drag) return; const D = PATHS[cur()], d = D[drag.i], [x, y] = pos(e), cl = v => rd(Math.max(0, Math.min(1, v)));
-    if (drag.k === 'move') { const dx = x - drag.x, dy = y - drag.y; drag.x = x; drag.y = y; d[0] = cl(d[0] + dx); d[1] = cl(d[1] + dy); d[3] += dx; d[5] += dx; d[4] += dy; d[6] += dy; }
-    else { const o = drag.k === 'o' || drag.k === 'new', hx = cl(x), hy = cl(y);
-      if (o) { d[5] = hx; d[6] = hy; if (!e.altKey) { d[3] = rd(2 * d[0] - hx); d[4] = rd(2 * d[1] - hy); } } else { d[3] = hx; d[4] = hy; if (!e.altKey) { d[5] = rd(2 * d[0] - hx); d[6] = rd(2 * d[1] - hy); } } }
-    save();
-  });
-  ed.addEventListener('pointerup', () => { drag = null; });
-  $('#eddel').onclick = () => delSel(sel);
-  $('#edreset').onclick = () => { PATHS[cur()] = JSON.parse(JSON.stringify(PATH_DEFAULT[cur()])); sel = 0; save(); };
-  $('#edsmooth').onclick = () => { PATHS[cur()].forEach(d => { d.length = 3; d[2] = d[2] ? 1 : 0; }); save(); };
-  $('#edcopy').onclick = () => { const t = $('#edout'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } };
-  drawEditor();
-}
+let lw0 = innerWidth; layoutMethod(); addEventListener('resize', () => { if (innerWidth === lw0 && innerWidth < 760) return; lw0 = innerWidth; layoutMethod(); });
 const stnEls = [...document.querySelectorAll('.stn')];
 const setStn = L => stnEls.forEach((n, i) => n.classList.toggle('on', L >= R.st[i] - .07 * R.total));
 if (!document.documentElement.classList.contains('anim')) { still(); return; }
@@ -919,13 +830,11 @@ async function patrol(startP) {
 const pFromX = x => (x / W() - TRACK_L) * 100 / TRACK_W;
 // ───── 5. 首页 ⇄ 第二屏：滚过阈值后机器人开到路径起点，之后位置只由滚动进度决定 ─────
 let pS = 0, lastT2 = performance.now(), pLast = 0, pX = 0, frm = 0;
-const bot2 = $('#bot2');
-// 第二屏起跑线上有一只「等着的」机器人（跟着页面一起滚进来）；滚到第二屏钉住时，它换成真正的机器人，之后跟着滚动沿路径走
 function tick(now) {
   requestAnimationFrame(tick);
   { const c = document.documentElement.classList, on = mode === 'hero'; if (c.contains('deskon') !== on) c.toggle('deskon', on); const off = scrollY > innerHeight * 1.05; if (c.contains('deskoff') !== off) c.toggle('deskoff', off); }   // 桌子只在整块滚出屏幕之后才不画，避免翻页途中闪一下
   const dt = Math.min(.05, (now - lastT2) / 1000); lastT2 = now;
-  if (mode === 'intro' || WM) return;
+  if (mode === 'intro') return;
   const s = scrollY, inPath = s >= R.Hs;
   if (mode === 'hero') {
     if (!inPath) {
@@ -962,27 +871,7 @@ async function playP(name, reverse) {
   const [, , n, fps] = CLIP[name], t0 = performance.now();
   for (;;) { await raf(); const k = Math.min(n - 1, Math.floor((performance.now() - t0) / 1000 * fps)); show(name, reverse ? n - 1 - k : k); if (k >= n - 1) break; }
 }
-let WM = false;
-function setWM(on) {   // 手机作品集模式开关：先读位置，再改布局，再补偿滚动位置
-  if (WM === on) return; const y = scrollY, top = workTop();
-  WM = on; document.documentElement.classList.toggle('wm', on);
-  if (on) { scrollTo(0, Math.max(0, y - top)); stop = 5; } else { scrollTo(0, top + y); }
-  prevS = scrollY; lastAbove = 0;
-}
-function arrive3() {   // 手机：从作品集回第二页时，不重新走一遍：直接站在最后一站，只做一个很短的淡入
-  snapping = true; setWM(false); scrollTo(0, stopS(3)); stop = 3; prevS = scrollY; lastAbove = 0;
-  const L = Math.max(0, Math.min(1, (stopS(3) - R.Hs) / (1.8 * R.Hs))) * R.total;
-  pS = L / R.total; pLast = L; pX = R.at(L).x; P.length = 0; lastSX = null; front = true; turning = false; show('turn', 0); setStn(1e9);
-  const m = document.querySelector('.msticky'); if (m) m.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
-  setTimeout(() => { snapping = false; }, 300);
-}
-function enterWork() {   // 从作品集顶部往下：滑进去约 0.6 屏，然后进作品集模式
-  snapping = true; const from = scrollY, to = from + innerHeight * .6, t0 = performance.now();
-  (function f() { const t = Math.min(1, (performance.now() - t0) / 450), k = 1 - Math.pow(1 - t, 3); scrollTo(0, from + (to - from) * k); if (t < 1) requestAnimationFrame(f); else { stop = 5; setWM(true); setTimeout(() => { snapping = false; }, 60); } })();
-}
-let pend = 0, pendT = 0;
-window.__dbg = () => ({ stop, snapping, mode, pend, WM, S4: stopS(4), S3: stopS(3) });
-function release() { snapping = false; lastAbove = 0; prevS = scrollY; if (pend && performance.now() - pendT < 1500) { const d = pend; pend = 0; syncStop(); go(stop + d); } pend = 0; }   // 动画一结束就接上刚才排队的那一下轻扫，不用重新滑
+function release() { snapping = false; lastAbove = 0; prevS = scrollY; }
 async function go(k) {
   k = Math.max(-1, Math.min(4, k)); if ((k === stop && stop > -5) || snapping) return;
   snapping = true; lastAbove = 0;
@@ -994,7 +883,7 @@ async function go(k) {
   }
   const t0 = performance.now(); let last = scrollY;
   (function f() {
-    if (innerWidth >= 760 && Math.abs(scrollY - last) > 30 && inputT > t0) { snapping = false; return; }   // 只有动画开始之后又有新的操作（滚轮/触摸/按键）才算用户自己滚走；手机地址栏伸缩引起的位置跳动不算      // 动画中途用户自己滚走了（比如滚回首页）：立刻放手，不再拉回来
+    if (inputT > t0 && (byTouch || (innerWidth >= 760 && Math.abs(scrollY - last) > 30))) { snapping = false; return; }   // 只有动画开始之后又有新的操作（滚轮/触摸/按键）才算用户自己滚走；手机地址栏伸缩引起的位置跳动不算      // 动画中途用户自己滚走了（比如滚回首页）：立刻放手，不再拉回来
     const t = Math.min(1, (performance.now() - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     scrollTo(0, from + (to - from) * e); last = scrollY;
     if (t < 1) requestAnimationFrame(f);
@@ -1002,7 +891,7 @@ async function go(k) {
 }
 // 这个方向是不是该让页面原生滚动（回首页 / 过了最后一站往下）
 let inputT = 0; ['wheel', 'touchstart', 'keydown'].forEach(n => addEventListener(n, () => { inputT = performance.now(); }, { passive: true, capture: true }));
-const syncStop = () => { if (snapping || WM) return; const s = scrollY; if (s > stopS(4) + 2) { stop = 5; return; } let k = -1; for (let i = 0; i <= 4; i++) if (Math.abs(s - stopS(i)) < Math.abs(s - stopS(k))) k = i; stop = k; };
+const syncStop = () => { if (snapping) return; const s = scrollY; if (s > stopS(4) + 2) { stop = 5; return; } let k = -1; for (let i = 0; i <= 4; i++) if (Math.abs(s - stopS(i)) < Math.abs(s - stopS(k))) k = i; stop = k; };
 const native = dir => stop === 5 || (stop === 4 && dir > 0 && !snapping) || (stop === -1 && dir < 0 && !snapping);
 addEventListener('wheel', e => {
   if (MOB) return;
@@ -1012,59 +901,19 @@ addEventListener('wheel', e => {
   if (stop === 0 && !snapping && scrollY > R.Hs + 1 && scrollY < stopS(1) - 1) scrollTo(0, R.Hs);
   if (fresh && !snapping) go(stop + dir);
 }, { passive: false });
-let ty0 = 0, tdone = false;
-let tTop = false;
-addEventListener('touchstart', e => { if (MOB) return; ty0 = e.touches[0].clientY; tdone = false; tTop = scrollY <= 1; }, { passive: true });
-addEventListener('touchmove', e => {
-  if (MOB) return;
-  const dy = ty0 - e.touches[0].clientY, dir = Math.sign(dy); if (mode === 'intro' || !dir) return;
-  if (WM) {   // 作品集模式：只有「手势一开始就在顶部、往上拉」才接管，回到第二页最后一站
-    if (dir < 0 && tTop && scrollY <= 1 && !tdone && !lb.classList.contains('open')) { if (e.cancelable) e.preventDefault(); if (Math.abs(dy) > 56) { tdone = true; arrive3(); } }
-    return;
-  }
-  syncStop();
-  if (innerWidth < 760 && stop === 4 && !snapping && !lb.classList.contains('open')) {   // 手机：作品集顶部也锁住，往下滑由我们自己带进作品集，往上滑走回第三站，手指自己不带着页面动
-    e.preventDefault(); if (!tdone && Math.abs(dy) > 56) { tdone = true; if (dir > 0) enterWork(); else go(3); } return;
-  }
-  if (native(dir)) return;
-  e.preventDefault();
-  if (!tdone && Math.abs(dy) > 56) { tdone = true; if (snapping) { pend = dir; pendT = performance.now(); } else go(stop + dir); }   // 手机和电脑一样：一次轻扫一站，往上往下都行   // 手机不靠滑动触发，改用按钮
-}, { passive: false });
+// 手指滑动（手机横拿、平板）一律原生滚动，机器人跟着走，不一站一停：惯性拦不住，拦了就会卡住和回弹
+let byTouch = false;
+addEventListener('touchstart', () => { byTouch = true; }, { passive: true, capture: true });
+['wheel', 'keydown'].forEach(n => addEventListener(n, () => { byTouch = false; }, { passive: true, capture: true }));
 addEventListener('keydown', e => {
   if (MOB) return;
   const dir = ({ ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 })[e.key]; if (!dir || document.activeElement.tagName === 'TEXTAREA') return;
   if (mode === 'intro') return; syncStop(); if (native(dir)) return; e.preventDefault(); go(stop + dir);
 });
 
-// 手机：按钮翻站（上一站 / 下一站 / 圆点），走的时候按钮暂时不响应
-const mnav = $('#mnav'), mprev = $('#mprev'), mnext = $('#mnext'), mdots = [...mnav.querySelectorAll('.dots i')];
-const mgo = d => { if (snapping || mode === 'intro') return; syncStop(); go(stop + d); };
-mprev.onclick = () => mgo(-1); mnext.onclick = () => mgo(1);
-mdots.forEach((d, i) => d.onclick = () => { if (snapping || mode === 'intro') return; syncStop(); go(i - 1); });
-setInterval(() => {
-  if (MOB) return;
-  if (WM) { document.documentElement.classList.remove('lockz'); return; }
-  const show = false && innerWidth < 760 && mode !== 'intro' && document.documentElement.classList.contains('go') && scrollY <= stopS(4) + 2;
-  if (!snapping && innerWidth < 760 && mode !== 'intro') syncStop();
-  document.documentElement.classList.toggle('lockz', innerWidth < 760 && mode !== 'intro' && !lb.classList.contains('open') && scrollY <= stopS(4) + 2 && stop !== 5);
-  mnav.classList.toggle('on', show); if (!show) return;
-  if (!snapping) syncStop();
-  mprev.disabled = stop <= -1; mnext.disabled = stop >= 4 || stop === 5;
-  const en = document.documentElement.lang === 'en'; mnext.textContent = en ? (stop === 3 ? 'Work ›' : 'Next ›') : (stop === 3 ? '看作品 ›' : '下一站 ›'); mprev.textContent = en ? '‹ Back' : '‹ 上一站';
-  mdots.forEach((d, i) => d.classList.toggle('cur', i - 1 === stop));
-}, 120);
-
-// 手机：点顶部导航（作品 / 服务 / 关于 / 联系）
-document.querySelectorAll('.top nav a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  if (true || mode === 'intro') return;   // 手机第二页改普通滚动，导航锚点用浏览器自己的跳转
-  const id = a.getAttribute('href').slice(1), t = document.getElementById(id); if (!t) return;
-  e.preventDefault(); if (snapping) return;
-  if (id === 'services') { if (WM) setWM(false); syncStop(); go(0); return; }
-  setWM(true); t.scrollIntoView(); stop = 5;
-}));
 // 点 logo：回到桌子这一页（不重播开场动画）
 document.querySelector('.top .logo').addEventListener('click', e => {
-  if (mode === 'intro') return; e.preventDefault(); if (MOB) { scrollTo({ top: 0, behavior: 'smooth' }); return; } if (WM) setWM(false); syncStop(); if (snapping) return;
+  if (mode === 'intro') return; e.preventDefault(); if (MOB) { scrollTo({ top: 0, behavior: 'smooth' }); return; } syncStop(); if (snapping) return;
   if (stop === 5 || scrollY > stopS(4) + 2) {                 // 在作品集及以下：自己滚回顶部（关掉防冲过头的判断）
     snapping = true; const from = scrollY, t0 = performance.now(), ms = Math.min(1600, 600 + from / 4);
     (function f() { const t = Math.min(1, (performance.now() - t0) / ms), k = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; scrollTo(0, from * (1 - k)); if (t < 1) requestAnimationFrame(f); else { stop = -1; setTimeout(() => { snapping = false; }, 200); } })();
@@ -1075,7 +924,7 @@ let prevS = 0, lastAbove = 0;
 addEventListener('scroll', () => {
   // 从第三页快速往上滑（惯性）冲过最后一站：停在最后一站，不让机器人沿路径飞回起点
   // 触控板惯性（浏览器不让拦）会把页面从作品集一路带进第二页。刚从最后一站下面来的 1.2 秒内，往上冲过最后一站就顶回最后一站
-  if (MOB || WM) { prevS = scrollY; return; }
+  if (MOB || byTouch) { prevS = scrollY; lastAbove = 0; clearTimeout(settleT); syncStop(); return; }
   const nowT = performance.now();
   if (!snapping && mode !== 'intro') { if (scrollY >= stopS(3) - 1) lastAbove = nowT; else if (nowT - lastAbove < 1200 && prevS > scrollY) scrollTo(0, stopS(3)); }
   prevS = scrollY;
