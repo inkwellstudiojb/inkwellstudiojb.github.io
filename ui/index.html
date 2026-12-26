@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkwell UI 设计</title>
-<meta name="description" content="Studio Inkwell 收集的 41 个界面细节：按钮、滑动、表单、展开收起、加载、鼠标和页面展示，每一个都可以亲手试。">
+<meta name="description" content="Studio Inkwell 收集的 47 个界面细节：按钮、滑动、表单、展开收起、加载、鼠标和页面展示，每一个都可以亲手试。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;900&family=ZCOOL+XiaoWei&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -425,6 +425,63 @@ button{background:none;border:0;cursor:pointer}
 }
 .nz{font-family:var(--f-body);font-weight:500}  /* ZCOOL XiaoWei 画不出「回」，这个字改用黑体 */
 body{font-variant-numeric:tabular-nums}
+/* ===== 实物滑动 ===== */
+:where(#tactile *){margin:0;box-sizing:border-box}
+#tactile .tc-item{max-width:640px;margin:0 auto 64px}
+#tactile h3{margin:0 0 4px}
+#tactile .tc-when{font-size:14px;opacity:.75;margin-bottom:24px}
+#tactile .tc-s{--t:0;--h:96px;position:relative;height:var(--h);border-radius:999px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 18px 26px -10px rgba(50,30,25,.45),0 3px 5px rgba(50,30,25,.22)}
+#tactile .tc-s.tc-held{cursor:grabbing}
+#tactile .tc-s:focus-visible{outline:3px solid #2a1519;outline-offset:6px}
+#tactile .tc-s img{pointer-events:none;-webkit-user-drag:none}
+#tactile .tc-bg{position:absolute;inset:0;border-radius:inherit;background:center/cover;overflow:hidden}
+#tactile .tc-s::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 3px 4px rgba(255,255,255,.38),inset 0 -6px 12px rgba(0,0,0,.28)}
+#tactile .tc-say{position:absolute;inset:0;display:grid;place-items:center;padding:0 96px;text-align:center;font-weight:600;font-size:clamp(17px,4.4vw,22px);line-height:1.3;pointer-events:none}
+#tactile .tc-k{position:absolute;z-index:3;pointer-events:none;top:50%;left:calc(48px + var(--t) * (100% - 96px));translate:-50% -50%;filter:drop-shadow(0 9px 7px rgba(30,15,10,.5));transition:scale .2s}
+#tactile .tc-s.tc-held .tc-k{scale:1.08}
+#tactile .tc-redo{margin:18px auto 0;display:block;min-height:44px;padding:0 18px;background:none;border:0;text-decoration:underline;text-underline-offset:5px;cursor:pointer;font:400 14px Outfit,"PingFang SC",sans-serif;color:inherit;visibility:hidden}
+#tactile .done + .tc-redo{visibility:visible}
+#tactile #tc-zip .tc-bg.tc-lining{background:linear-gradient(#8a2a3d,#5d1826);color:#fff}
+#tactile #tc-zip .tc-cloth{position:absolute;inset:0;border-radius:inherit;background:url(img/canvas.webp) center/cover;filter:brightness(1.15)}
+#tactile #tc-zip .tc-cloth b{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(28px,8vw,44px)/1 Outfit,"PingFang SC",sans-serif;letter-spacing:.14em;color:#efe6d2;opacity:var(--t)}
+#tactile #tc-zip svg{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:2}
+#tactile #tc-zip .tc-say{color:#fff}
+#tactile #tc-zip .tc-k{width:74px;translate:-28% -50%}
+#tactile #tc-coin .tc-bg{background:linear-gradient(#3650a0,#1d2c66)}
+#tactile #tc-coin .tc-say{color:#f6ecd6}
+#tactile #tc-coin .tc-slot{position:absolute;right:42px;top:18px;bottom:18px;width:12px;border-radius:8px;background:#0c1236;box-shadow:0 0 0 3px #c9a24c,inset 0 3px 6px #000;z-index:1}
+#tactile #tc-coin .tc-k{width:72px;left:calc(48px + var(--t) * (100% - 96px))}
+#tactile #tc-coin.done .tc-k{transform:scaleX(.04);opacity:0;transition:transform .25s,opacity .2s .25s}
+#tactile #tc-rub .tc-bg{background:linear-gradient(#fffdf8,#efe9de)}
+#tactile #tc-rub canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#tactile #tc-rub .tc-done-text{color:#8a7f76}
+#tactile #tc-rub .tc-k{width:92px;rotate:-6deg}
+#tactile .tc-crumb{position:absolute;z-index:2;width:6px;height:3px;border-radius:3px;background:#d98a94;pointer-events:none}
+#tactile #tc-match .tc-bg{background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/5px 5px,linear-gradient(#4a2a24,#2c1714);transition:background-color .4s}
+#tactile #tc-match .tc-strip{position:absolute;left:36px;right:36px;bottom:14px;height:14px;border-radius:6px;background:repeating-linear-gradient(115deg,#6b4a3a 0 2px,#3a241c 2px 4px)}
+#tactile #tc-match .tc-say{color:#f3dcc0;padding-bottom:16px}
+#tactile #tc-match .tc-k{width:150px;top:62%;translate:-88% -50%;left:calc(150px + var(--t) * (100% - 190px))}
+#tactile .tc-flame{position:absolute;z-index:4;width:34px;height:58px;left:calc(150px + var(--t) * (100% - 190px) + 4px);top:62%;translate:-50% -88%;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;
+  background:radial-gradient(ellipse at 50% 80%,#fff 0 14%,#ffe27a 30%,#ff9a2e 58%,rgba(255,80,20,0) 74%);filter:blur(1px);transform-origin:50% 90%;scale:0;pointer-events:none;transition:scale .3s cubic-bezier(.3,2,.5,1)}
+#tactile #tc-match.done .tc-flame{scale:1;animation:tc-flick .18s infinite alternate}
+@keyframes tc-flick{to{rotate:4deg;transform:scale(1.08,.94)}}
+#tactile #tc-match.done{box-shadow:0 0 60px 14px rgba(255,160,60,.55),0 18px 26px -10px rgba(50,30,25,.45)}
+#tactile #tc-tear{box-shadow:none;border-radius:14px;--h:108px}
+#tactile #tc-tear::after{display:none}
+#tactile .tc-tk{position:absolute;top:0;bottom:0;background:url(img/kraft.webp) center/cover;filter:drop-shadow(0 10px 8px rgba(50,30,25,.35));display:grid;place-items:center;font-weight:600}
+#tactile .tc-tk.tc-main{left:0;right:96px;border-radius:14px 0 0 14px;font-size:clamp(17px,4.4vw,22px);text-align:center;padding:0 16px}
+#tactile .tc-tk.tc-stub{right:0;width:96px;border-radius:0 14px 14px 0;letter-spacing:.2em;writing-mode:vertical-rl;transform-origin:0 100%;transition:rotate .5s ease-in,translate .5s ease-in,opacity .5s}
+#tactile #tc-tear .tc-perf{position:absolute;right:95px;top:calc(var(--t) * 100%);bottom:0;border-left:3px dotted #2a1519;opacity:.55;z-index:1}
+#tactile #tc-tear .tc-k{left:auto;right:96px;translate:50% -50%;top:calc(14px + var(--t) * (100% - 28px));width:30px;height:30px;border-radius:50%;background:#6D1E2E;border:4px solid #fff}
+#tactile #tc-tear:not(.done) .tc-tk.tc-stub{rotate:calc(var(--t) * 9deg)}
+#tactile #tc-tear.done .tc-tk.tc-stub{rotate:24deg;translate:14px 46px;opacity:0}
+#tactile #tc-tear.done .tc-perf,#tactile #tc-tear.done .tc-k{display:none}
+#tactile #tc-dew .tc-bg{background-image:url(img/moss.webp)}
+#tactile #tc-dew .tc-say{color:#fff;text-shadow:0 2px 8px #0b1a00,0 0 16px #0b1a00}
+#tactile #tc-dew .tc-k{width:108px;height:108px;border-radius:50%;overflow:hidden;background:url(img/moss.webp) no-repeat;filter:brightness(1.15) saturate(1.15);box-shadow:0 14px 16px rgba(10,25,0,.45),inset 0 0 0 1px rgba(255,255,255,.6),inset -6px -8px 14px rgba(255,255,255,.4),inset 8px 10px 18px rgba(20,40,10,.4)}
+#tactile #tc-dew .tc-k::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(18% 11% at 32% 22%,#fff 0 45%,transparent 100%),radial-gradient(46% 24% at 58% 86%,rgba(245,255,200,.7),transparent 100%),radial-gradient(circle,transparent 56%,rgba(20,40,10,.35) 68%,rgba(255,255,255,.5) 71%,rgba(255,255,255,.12) 72%)}
+@media (prefers-reduced-motion:reduce){#tactile *{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -432,13 +489,14 @@ body{font-variant-numeric:tabular-nums}
 
 <div class="top">
   <a class="back" href="../">← Studio Inkwell</a><br>
-  <small>STUDIO INKWELL · UI 设计 · 41 个细节</small>
+  <small>STUDIO INKWELL · UI 设计 · 47 个细节</small>
   <h1>好用，藏在细节里</h1>
-  <p>按钮按下去有没有回弹、表单错了什么时候提醒、等待的时候看什么。这些细节客人说不出名字，但用起来就是顺。这里收了我们做网站和后台时会用到的 41 个，每一个都可以亲手点、拖、输入。</p>
+  <p>按钮按下去有没有回弹、表单错了什么时候提醒、等待的时候看什么。这些细节客人说不出名字，但用起来就是顺。这里收了我们做网站和后台时会用到的 47 个，每一个都可以亲手点、拖、输入。</p>
 </div>
 
 <nav class="tabs" aria-label="分类">
   <ul>
+    <li><a href="#tactile">实物滑动<b>6</b></a></li>
     <li><a href="#btn">按钮<b>11</b></a></li>
     <li><a href="#swipe">滑动手势<b>4</b></a></li>
     <li><a href="#form">表单<b>13</b></a></li>
@@ -448,6 +506,66 @@ body{font-variant-numeric:tabular-nums}
     <li><a href="#show">页面展示<b>1</b></a></li>
   </ul>
 </nav>
+
+<!-- ================= 实物滑动 ================= -->
+<section class="cat" id="tactile">
+  <div class="cat-head"><h2>实物滑动</h2><span class="n">6 个</span></div>
+
+  <div class="tc-item">
+    <h3 data-zh="拉链确认" data-en="Zip to confirm">拉链确认</h3>
+    <p class="tc-when" data-zh="预约、下单这类要说定的事。拉上了，就是定了。" data-en="For bookings and orders: once it is zipped, it is settled.">预约、下单这类要说定的事。拉上了，就是定了。</p>
+    <div class="tc-s" id="tc-zip" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+      <span class="tc-bg tc-lining"></span>
+      <span class="tc-say" data-zh="滑动确认预约" data-en="Slide to confirm">滑动确认预约</span>
+      <span class="tc-cloth"><b data-zh="已确认" data-en="CONFIRMED">已确认</b></span>
+      <svg aria-hidden="true"><path class="tc-tape" fill="none" stroke="#2f2f2f" stroke-width="13"/><path class="tc-teeth" fill="none" stroke="#dfe0e2" stroke-width="10" stroke-dasharray="3 4"/></svg>
+      <img class="tc-k" src="img/zipper.webp" alt="">
+    </div>
+    <button class="tc-redo" type="button" data-zh="重来" data-en="Again">重来</button>
+  </div>
+  <div class="tc-item">
+    <h3 data-zh="投币付款" data-en="Drop a coin to pay">投币付款</h3>
+    <p class="tc-when" data-zh="小额付款：把代币推进投币口。" data-en="For small payments: push the token into the slot.">小额付款：把代币推进投币口。</p>
+    <div class="tc-s" id="tc-coin" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+      <span class="tc-bg"></span><span class="tc-say" data-zh="滑动付款 RM 4.50" data-en="Slide to pay RM 4.50" data-zh2="已付款" data-en2="Paid">滑动付款 RM 4.50</span><span class="tc-slot"></span>
+      <img class="tc-k" src="img/coin.webp" alt="">
+    </div>
+    <button class="tc-redo" type="button" data-zh="重来" data-en="Again">重来</button>
+  </div>
+  <div class="tc-item">
+    <h3 data-zh="橡皮删除" data-en="Rub it out">橡皮删除</h3>
+    <p class="tc-when" data-zh="删除要让人慢一点：擦到哪里，字就没到哪里。" data-en="Deleting should be slow on purpose: the words go where you rub.">删除要让人慢一点：擦到哪里，字就没到哪里。</p>
+    <div class="tc-s" id="tc-rub" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+      <span class="tc-bg"></span><span class="tc-say tc-done-text" data-zh="已删除" data-en="Deleted" hidden>已删除</span><canvas data-zh="滑动删除" data-en="Slide to delete"></canvas>
+      <img class="tc-k" src="img/eraser.webp" alt="">
+    </div>
+    <button class="tc-redo" type="button" data-zh="重来" data-en="Again">重来</button>
+  </div>
+  <div class="tc-item">
+    <h3 data-zh="划火柴开灯" data-en="Strike to light">划火柴开灯</h3>
+    <p class="tc-when" data-zh="深色模式、开场、点亮某个功能。" data-en="For night mode, an opening moment, or switching a feature on.">深色模式、开场、点亮某个功能。</p>
+    <div class="tc-s" id="tc-match" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+      <span class="tc-bg"></span><span class="tc-strip"></span><span class="tc-say" data-zh="划一下，开灯" data-en="Strike to light" data-zh2="亮了" data-en2="Lit">划一下，开灯</span>
+      <img class="tc-k" src="img/match.webp" alt=""><span class="tc-flame"></span>
+    </div>
+    <button class="tc-redo" type="button" data-zh="吹灭" data-en="Blow it out">吹灭</button>
+  </div>
+  <div class="tc-item">
+    <h3 data-zh="撕票核销" data-en="Tear to redeem">撕票核销</h3>
+    <p class="tc-when" data-zh="优惠券、入场券。往下撕，撕掉就用过了。" data-en="For vouchers and passes. Pull down: once torn, it is used.">优惠券、入场券。往下撕，撕掉就用过了。</p>
+    <div class="tc-s" id="tc-tear" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-orientation="vertical" style="touch-action:none">
+      <span class="tc-tk tc-main" data-zh="往下撕，使用优惠券" data-en="Pull down to redeem" data-zh2="已核销" data-en2="Redeemed">往下撕，使用优惠券</span><span class="tc-tk tc-stub">RM10</span><span class="tc-perf"></span><span class="tc-k"></span>
+    </div>
+    <button class="tc-redo" type="button" data-zh="重来" data-en="Again">重来</button>
+  </div>
+  <div class="tc-item">
+    <h3 data-zh="露珠开关" data-en="Dewdrop switch">露珠开关</h3>
+    <p class="tc-when" data-zh="营业中 / 休息中这类来回切换的状态。" data-en="For states that flip both ways, like open and closed.">营业中 / 休息中这类来回切换的状态。</p>
+    <div class="tc-s" id="tc-dew" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100">
+      <span class="tc-bg"></span><span class="tc-say" data-zh="休息中" data-en="Closed" data-zh2="营业中" data-en2="Open">休息中</span><span class="tc-k"></span>
+    </div>
+  </div>
+</section>
 
 <!-- ================= 按钮 ================= -->
 <section class="cat" id="btn">
@@ -861,7 +979,7 @@ body{font-variant-numeric:tabular-nums}
       <header><span class="no">36</span><h3>乐观更新</h3></header>
       <p class="when">点了就先变，别等服务器；后台同步失败了再平滑退回，并告诉客人。</p>
       <div class="stage"><div class="col">
-        <div class="mini post"><div class="ph" aria-hidden="true"></div><div class="row"><span>MM Creative · 新发型</span><button class="like" id="opt" aria-pressed="false" aria-label="收藏"><span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><span id="optN">128</span></button></div></div>
+        <div class="mini post"><div class="ph" aria-hidden="true"></div><div class="row"><span>示范发廊 · 新发型</span><button class="like" id="opt" aria-pressed="false" aria-label="收藏"><span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span><span id="optN">128</span></button></div></div>
         <div class="opt-row"><label><input type="checkbox" id="optFail"> 模拟网络失败</label><span id="optState" style="font-family:var(--f-mono);font-size:11px;color:var(--ink-3)">已同步</span></div>
       </div></div>
       <footer><span>刚度 320 · 阻尼 10</span></footer>
@@ -1432,7 +1550,7 @@ $$(".savebtn").forEach((b) => b.addEventListener("click", async () => {
 (() => {
   const box = $("#empty");
   const emptyView = () => { box.innerHTML = `<div class="in" style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><b>还没有收藏</b><small>看到喜欢的发型，点一下就会存在这里</small><button class="btn sm" id="goBrowse" style="margin-top:8px">去看作品</button></div>`;
-    $("#goBrowse").addEventListener("click", () => { box.innerHTML = `<ul class="saved-list">${["韩系短发 · MM Creative", "奶茶色挑染 · In-Red", "复古油头 · MM Creative"].map((t, i) => `<li style="animation-delay:${i * 80}ms"><span>${t}</span><span>♥</span></li>`).join("")}</ul>`; }); };
+    $("#goBrowse").addEventListener("click", () => { box.innerHTML = `<ul class="saved-list">${["韩系短发 · 示范发廊", "奶茶色挑染 · In-Red", "复古油头 · 示范发廊"].map((t, i) => `<li style="animation-delay:${i * 80}ms"><span>${t}</span><span>♥</span></li>`).join("")}</ul>`; }); };
   emptyView(); resets.empty = emptyView;
 })();
 
@@ -1498,6 +1616,104 @@ $$(".savebtn").forEach((b) => b.addEventListener("click", async () => {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting){ links.forEach((a) => a.classList.remove("on")); const a = map.get(e.target.id); a.classList.add("on"); const ul = a.closest("ul"); ul.scrollTo({ left: a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" }); } }), { rootMargin: "-45% 0px -50% 0px" });
   $$(".cat").forEach((s) => io.observe(s));
 })();
+})();
+</script>
+<script>
+
+(() => {
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = v => Math.min(1, Math.max(0, v));
+const lang = 'zh';
+const word = (el, on) => el.dataset[lang + (on ? '2' : '')];
+
+function slider(el, { set = () => {}, finish, toggle = false, vertical = false }) {
+  let t = 0, down = false, raf = 0, done = false;
+  const apply = v => { t = clamp(v); el.style.setProperty('--t', t); el.setAttribute('aria-valuenow', Math.round(t * 100)); set(t, done); };
+  const at = e => { const r = el.getBoundingClientRect(); return vertical ? (e.clientY - r.top - 14) / (r.height - 28) : (e.clientX - r.left - 48) / (r.width - 96); };
+  const glide = (to, then) => {
+    cancelAnimationFrame(raf);
+    if (still) { apply(to); then && then(); return; }
+    const a = t, t0 = performance.now();
+    const step = now => { const k = clamp((now - t0) / 380); apply(a + (to - a) * (1 - (1 - k) ** 3)); if (k < 1) raf = requestAnimationFrame(step); else then && then(); };
+    raf = requestAnimationFrame(step);
+  };
+  const settle = () => {
+    if (toggle) return glide(t > .5 ? 1 : 0, () => finish(t === 1));
+    t > .75 ? glide(1, () => { done = true; el.classList.add('done'); finish(true); }) : glide(0);
+  };
+  el.addEventListener('pointerdown', e => { if (e.button || done) return; down = true; cancelAnimationFrame(raf); el.classList.add('tc-held'); el.setPointerCapture(e.pointerId); apply(at(e)); });
+  el.addEventListener('pointermove', e => { if (down) apply(at(e)); });
+  const up = () => { if (!down) return; down = false; el.classList.remove('tc-held'); settle(); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('keydown', e => {
+    if (done) return;
+    const d = { ArrowRight: .1, ArrowDown: .1, ArrowLeft: -.1, ArrowUp: -.1 }[e.key];
+    if (d) { e.preventDefault(); apply(t + d); if (t === 1) settle(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); glide(toggle && t > .5 ? 0 : 1, settle); }
+  });
+  const redo = el.nextElementSibling;
+  if (redo) redo.addEventListener('click', () => { done = false; el.classList.remove('done'); finish(false); glide(0); el.focus(); });
+  return { apply, get t() { return t; }, get done() { return done; }, refresh: () => { apply(t); finish(done || (toggle && t === 1)); } };
+}
+const say = el => { const s = $('.tc-say,.tc-tk.tc-main', el); return on => s.textContent = word(s, on); };
+
+// 1 拉链：拉过的地方合上，前面还开着，露出里布
+const zip = $('#tc-zip');
+const z = slider(zip, {
+  set: t => {
+    const W = zip.offsetWidth, H = zip.offsetHeight, x = 48 + t * (W - 96), x2 = x + (W - x) * .28;
+    const open = 1 - clamp((t - .88) / .12), top = H / 2 - (H * .42) * open, bot = H / 2 + (H * .42) * open;
+    $('.tc-cloth', zip).style.clipPath = `polygon(0 0,100% 0,100% ${top}px,${x2}px ${top + (H / 2 - top) * .18}px,${x}px ${H / 2}px,${x2}px ${bot - (bot - H / 2) * .18}px,100% ${bot}px,100% 100%,0 100%)`;
+    const d = `M0 ${H / 2}H${x}Q${(x + x2) / 2} ${top} ${x2} ${top + (H / 2 - top) * .18}T${W} ${top}M${x} ${H / 2}Q${(x + x2) / 2} ${bot} ${x2} ${bot - (bot - H / 2) * .18}T${W} ${bot}`;
+    $('.tc-tape', zip).setAttribute('d', d); $('.tc-teeth', zip).setAttribute('d', d);
+  },
+  finish: () => {},
+});
+// 2 投币
+const coin = $('#tc-coin'), c = slider(coin, { set: t => { $('.tc-k', coin).style.rotate = t * 540 + 'deg'; }, finish: say(coin) });
+// 3 橡皮：字画在画布上，擦过就没了
+const rub = $('#tc-rub'), cv = $('canvas', rub), g = cv.getContext('2d');
+let lastX = 0, wrote = false;
+function write() {
+  const W = rub.offsetWidth, H = rub.offsetHeight, d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  g.fillStyle = '#2a1519'; g.font = `600 ${W < 420 ? 18 : 22}px Outfit, "PingFang SC", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(cv.dataset[lang], W / 2, H / 2); lastX = 0;
+}
+const r = slider(rub, {
+  set: t => {
+    const W = rub.offsetWidth, H = rub.offsetHeight, x = 48 + t * (W - 96);
+    if (t === 0) { write(); return; }
+    g.clearRect(0, 0, x, H);
+    if (Math.abs(x - lastX) > 14 && !still) {
+      lastX = x;
+      for (let i = 0; i < 2; i++) {
+        const s = document.createElement('i'); s.className = 'tc-crumb'; s.style.left = x - 40 + Math.random() * 30 + 'px'; s.style.top = H / 2 + 8 + 'px'; rub.appendChild(s);
+        s.animate([{ transform: 'none' }, { transform: `translate(${-20 * Math.random()}px,${12 + Math.random() * 22}px) rotate(${Math.random() * 180}deg)` }], { duration: 380, fill: 'forwards', easing: 'ease-in' });
+      }
+    }
+    const k = $('.tc-k', rub); k.style.rotate = (Math.sin(x / 9) * 9 - 4) + 'deg';
+  },
+  finish: on => { $('.tc-done-text', rub).hidden = !on; $('.tc-k', rub).style.opacity = on ? 0 : 1; if (!on) { $$('#tactile .tc-crumb').forEach(e => e.remove()); } },
+});
+// 4 火柴 5 撕票 6 露珠
+const match = $('#tc-match'), m = slider(match, { finish: say(match) });
+const tear = $('#tc-tear'), te = slider(tear, { vertical: true, finish: say(tear) });
+const dew = $('#tc-dew'), drop = $('.tc-k', dew);
+const dw = slider(dew, {
+  toggle: true, finish: say(dew),
+  set: t => { const W = dew.offsetWidth, d = drop.offsetWidth, cx = 48 + t * (W - 96); drop.style.backgroundSize = W * 1.6 + 'px auto'; drop.style.backgroundPosition = `${d / 2 - cx * 1.6}px ${d / 2 - W * .53}px`; },
+});
+const all = [z, c, r, m, te, dw];
+
+function speak() {
+  $$('#tactile [data-zh]').forEach(e => { if (e.tagName !== 'CANVAS') e.textContent = e.dataset[lang]; });
+    $$('#tactile [role=slider]').forEach(s => s.setAttribute('aria-label', $('h3', s.parentElement).textContent));
+  all.forEach(s => s.refresh());
+}
+let wid = innerWidth; addEventListener('resize', () => { if (innerWidth !== wid) { wid = innerWidth; all.forEach(s => s.apply(s.t)); } });
+speak(); document.fonts.ready.then(() => all.forEach(s => s.apply(s.t)));
 })();
 </script>
 </body>

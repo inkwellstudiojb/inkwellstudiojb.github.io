@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coincide Camera Co. — used Leica rangefinders, Johor Bahru (unofficial concept)</title>
+<meta name="description" content="A concept shop for used Leica rangefinders: focus one yourself, then see it taken apart and checked.">
+<meta property="og:title" content="Coincide Camera Co. (unofficial concept)">
+<meta property="og:description" content="Focus a rangefinder, take it apart, read its report.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#292421">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23292421'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23EBD7BC' stroke-width='3'/><circle cx='16' cy='16' r='3' fill='%238D2322'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Oswald:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:901px)">
+<style>
+:root{--ink:#292421;--sand:#EBD7BC;--red:#8D2322;--brown:#5C3F2D;--brass:#CF9858;--head:Oswald,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--sand);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:var(--head);font-weight:600;text-transform:uppercase}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+/* ---------- 首屏：海报版面 + 取景器 ---------- */
+.hero{height:100svh;min-height:540px;display:grid;grid-template-columns:clamp(300px,29vw,460px) 1fr;gap:12px;padding:12px}
+.poster{background:var(--sand);color:var(--ink);border-radius:18px;padding:26px 28px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;overflow:hidden}
+.brand{font:600 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase}
+.big{font-size:min(14vw,18vh);line-height:.82;writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;right:14px;top:66px;color:var(--red);pointer-events:none;letter-spacing:-.01em}
+.copy{margin-top:auto;position:relative;max-width:calc(100% - 26px)}
+h1{font-size:clamp(34px,3.4vw,54px);line-height:1.02;margin-bottom:14px}
+.copy p{max-width:30ch}
+.cta{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;margin-top:22px;border-radius:99px;background:var(--red);color:var(--sand);font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.cta:hover{background:var(--brown);transform:translateY(-3px)}
+.cta:active{transform:scale(.94)}
+.skip{display:inline-flex;align-items:center;min-height:44px;margin:22px 0 0 14px;color:var(--ink);font-weight:600;text-underline-offset:4px;vertical-align:top}
+.finder{position:relative;border-radius:18px;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;min-height:0;user-select:none}
+.scene,.patch i{position:absolute;inset:0;background:url(img/hero.webp) center 56%/cover}
+.scene{filter:blur(var(--blur,9px));transform:scale(1.04)}
+.patch{position:absolute;left:50%;top:56%;width:min(30%,300px);aspect-ratio:1.55;transform:translate(-50%,-50%);overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(255,226,150,.8),0 0 34px rgba(255,210,110,.35)}
+.patch i{inset:auto;width:var(--fw);height:var(--fh);left:var(--px);top:var(--py);transform:scale(1.04);filter:sepia(.5) saturate(1.5) brightness(1.18)}
+.patch i+i{opacity:.55;translate:var(--shift,44px) 0}
+.frame{position:absolute;inset:9% 10% 22%;pointer-events:none}
+.frame b{position:absolute;width:44px;height:44px;border:2px solid rgba(255,250,235,.85)}
+.frame b:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}.frame b:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+.frame b:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}.frame b:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+.status{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:var(--ink);padding:8px 16px;border-radius:99px;font-size:15px;white-space:nowrap}
+.status.ok{background:var(--sand);color:var(--ink);font-weight:600}
+.controls{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:14px;align-items:center}
+.ring{flex:1;background:var(--ink);border-radius:16px;padding:8px 14px 10px;min-width:0}
+.scale{display:flex;justify-content:space-between;font:600 14px var(--head);padding:0 10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;border-radius:8px;cursor:ew-resize;background:repeating-linear-gradient(90deg,#d8d0c2 0 3px,#6d665c 3px 6px,#2b2724 6px 10px)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:48px;border-radius:7px;background:var(--red);border:2px solid var(--sand)}
+input[type=range]::-moz-range-thumb{width:10px;height:44px;border-radius:7px;background:var(--red);border:2px solid var(--sand)}
+.shutter{width:78px;height:78px;flex:none;border-radius:50%;background:radial-gradient(circle,#d9d3c8 0 34%,#8f887d 36% 44%,#e8e2d6 46% 62%,#6f685e 64%);transition:transform .12s,box-shadow .25s}
+.shutter.ok{box-shadow:0 0 0 4px var(--red),0 0 30px var(--red)}
+.shutter:active{transform:scale(.86)}
+.strip{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
+.strip span{width:104px;height:68px;border:7px solid #0c0a09;border-width:5px 9px;background:url(img/hero-m.webp) center/cover;animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translate(-120px,120px) scale(1.8);opacity:0}}
+.curtain{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.curtain.go{animation:snap .22s steps(1)}
+@keyframes snap{0%,55%{opacity:1}100%{opacity:0}}
+
+/* ---------- 爆炸图 ---------- */
+.bench{background:var(--sand);color:var(--ink);height:380vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden}
+.bench h2{position:absolute;left:28px;top:22px;font-size:clamp(56px,11vw,180px);line-height:.88;color:var(--brown);z-index:0}
+.bench h2 em{font-style:normal;color:var(--red);display:block}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.dot{position:absolute;z-index:2;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--ink);color:var(--sand);font:600 14px/30px var(--head);text-align:center;transition:transform .2s,background .2s,opacity .25s;opacity:0;pointer-events:none}
+.dot::after{content:"";position:absolute;inset:-7px}
+.shown .dot{opacity:1;pointer-events:auto}
+.dot.on{background:var(--red);transform:scale(1.45)}
+.parts{position:absolute;left:0;right:0;padding:0 28px;bottom:66px;z-index:2;display:flex;overflow-x:auto;scrollbar-width:thin;gap:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+.shown .parts{opacity:1;pointer-events:auto}
+.parts button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--brown);font-size:15px}
+.parts button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--sand)}
+.report{position:absolute;right:28px;top:28px;width:min(340px,36vw);z-index:2;background:var(--ink);color:var(--sand);border-radius:18px;padding:20px 22px;opacity:0;transform:translateY(10px);transition:.25s}
+.shown .report{opacity:1;transform:none}
+.report h3{font:600 28px/1.1 var(--head);text-transform:uppercase;margin-bottom:8px}
+.report .pass{display:inline-block;margin-top:12px;padding:3px 12px;border-radius:99px;background:var(--sand);color:var(--ink);font-size:13px;font-weight:600}
+.hint{position:absolute;left:28px;bottom:24px;z-index:2;font-weight:600}
+.bar{position:absolute;left:0;bottom:0;height:6px;background:var(--red);z-index:3;width:0}
+footer{padding:36px 28px;font-size:14px}
+/* ---------- 零件放大 ---------- */
+#zoom{width:min(1180px,calc(100vw - 16px));background:var(--ink);color:var(--sand)}
+.z-view{position:relative;overflow:hidden;aspect-ratio:4/3;max-height:70svh;width:100%;cursor:zoom-in;touch-action:none}
+.z-view img{width:100%;height:100%;object-fit:contain;transition:transform .3s;transform-origin:var(--ox,50%) var(--oy,50%)}
+.z-view.in{cursor:zoom-out}.z-view.in img{transform:scale(2.3)}
+#zoom[open] .z-view img{animation:grow .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes grow{from{scale:.18;translate:var(--fx,0) var(--fy,0);opacity:0}}
+.z-bar{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px 20px}
+.z-bar h3{font:600 30px/1.1 var(--head);text-transform:uppercase}
+.z-bar button{width:52px;height:52px;border-radius:50%;background:var(--sand);color:var(--ink);font-size:24px;transition:transform .2s}
+.z-bar button:active{transform:scale(.85)}
+#zoom .close{background:var(--sand);color:var(--ink)}
+.z-tip{position:absolute;left:14px;bottom:8px;font-size:14px;pointer-events:none}
+@media(max-width:600px){
+  .z-view{aspect-ratio:1}
+  .z-bar{grid-template-columns:auto auto;justify-content:space-between;gap:10px}
+  .z-bar>div{grid-column:1/-1;grid-row:1}
+  #zprev,#znext{grid-row:2}
+}
+@media(min-width:901px) and (max-height:760px){
+  .big{font-size:min(9vw,13vh);top:58px}
+  h1{font-size:34px}.copy p{font-size:15px}.cta{min-height:44px;margin-top:14px}
+  .poster{padding:20px 22px;gap:10px}
+}
+
+/* ---------- 现货 ---------- */
+.stock{padding:110px 12px 60px}
+.stock h2,.marks h2,.hold h2,.faq h2{font-size:clamp(52px,9vw,150px);line-height:.9;padding:0 16px}
+.stock>p{padding:18px 16px 40px;max-width:52ch}
+.rail{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.card{border-radius:18px;position:relative;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;min-height:400px;text-align:left;transition:transform .25s}
+.card:hover{transform:translateY(-10px)}.card:active{transform:scale(.98)}
+.card:nth-child(1){grid-column:span 7;grid-row:span 2;background:var(--red)}
+.card:nth-child(2){grid-column:span 5;background:var(--sand);color:var(--ink)}
+.card:nth-child(3){grid-column:span 5;background:var(--brass);color:var(--ink)}
+.card .no{position:absolute;left:18px;top:-6px;font:600 clamp(120px,17vw,270px)/1 var(--head);opacity:.2}
+.card img{position:absolute;width:118%;height:auto;left:-9%;top:44%;translate:0 -50%;filter:drop-shadow(0 22px 18px rgba(0,0,0,.4));transition:scale .3s,rotate .3s}
+.card:hover img{scale:1.07;rotate:-3deg}
+.card:nth-child(n+2) img{width:78%;left:28%;top:38%}
+.card span{position:relative;display:block}
+.card .name{font:600 clamp(28px,2.8vw,44px)/1.05 var(--head);text-transform:uppercase}
+.card .price{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;font-weight:600}
+.card .price u{text-decoration:none;border:2px solid;border-radius:99px;padding:8px 18px}
+.held::after{content:"Held for you";position:absolute;right:16px;top:16px;background:var(--ink);color:var(--sand);padding:8px 14px;border-radius:99px;font-weight:600}
+dialog{margin:auto;width:min(1000px,calc(100vw - 16px));max-height:calc(100svh - 16px);border:0;border-radius:20px;background:var(--sand);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(20,17,16,.82)}
+.sheet{display:grid;grid-template-columns:1fr 1fr}
+.photos{background:var(--brown);padding:12px;display:flex;flex-direction:column;gap:8px}
+.photos>img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.thumbs button{border-radius:8px;overflow:hidden;border:2px solid transparent;aspect-ratio:1}
+.thumbs button[aria-pressed=true]{border-color:var(--brass)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{padding:24px}
+.info h3{font:600 36px/1.05 var(--head);text-transform:uppercase;padding-right:48px;margin-bottom:8px}
+.info li{list-style:none;display:grid;grid-template-columns:110px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid rgba(92,63,45,.35);font-size:16px}
+.info li b{font-weight:600}
+.info li.note{color:var(--red)}
+.close{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--sand);font-size:24px;z-index:2}
+.info .cta{border:0;width:100%;justify-content:center}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+.flash.go{animation:snap .18s steps(1)}
+/* ---------- 暗房：冲出验机照片 ---------- */
+.marks{background:#1b0c0a;color:var(--sand);padding:110px 0 80px;overflow:hidden;position:relative}
+.marks::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 78% 0%,rgba(190,46,30,.55),transparent 70%);pointer-events:none;transition:opacity .6s}
+.marks.done::before{opacity:.25}
+.marks-head{display:grid;grid-template-columns:auto minmax(0,34ch);justify-content:space-between;align-items:end;gap:28px;padding:0 28px;position:relative}
+.marks-head h2{padding:0}
+.marks-head .cta{border:0;margin-top:18px}
+.count{margin-top:10px;font-weight:600;color:var(--brass)}
+.roll{position:relative;margin-top:56px;display:flex;align-items:center}
+.can{width:clamp(96px,14vw,210px);height:auto;flex:none;z-index:2;margin-right:-22px;margin-left:12px;filter:drop-shadow(14px 18px 22px rgba(0,0,0,.6))}
+.strip-scroll{overflow-x:auto;cursor:grab;scrollbar-color:var(--brown) transparent;scrollbar-width:thin;min-width:0;flex:1}
+.strip-scroll.dragging{cursor:grabbing}
+#frames{list-style:none;display:flex;gap:14px;width:max-content;padding:36px 40px;background:#3a1d10;position:relative}
+#frames::before,#frames::after{content:"";position:absolute;left:0;right:0;height:15px;background:repeating-linear-gradient(90deg,#1b0c0a 0 13px,transparent 13px 30px)}
+#frames::before{top:11px}#frames::after{bottom:11px}
+.neg{display:block;width:clamp(220px,26vw,360px);text-align:left}
+.neg .pic{display:block;position:relative;aspect-ratio:1;background:var(--ink);overflow:hidden;border-radius:4px;transition:transform .25s}
+.neg:hover .pic{transform:scale(1.04) rotate(-1deg)}.neg:active .pic{transform:scale(.95)}
+.neg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.neg img:first-child{filter:invert(1) sepia(.75) saturate(2.4) hue-rotate(-18deg) brightness(.7)}
+.neg img+img{clip-path:inset(0 0 100% 0);transition:clip-path .6s ease-out}
+.neg[aria-pressed=true] img+img{clip-path:inset(0)}
+.neg .cap{display:block;min-height:76px;padding-top:12px;font-size:15px}
+.neg .cap b{display:block;font:600 18px var(--head);color:var(--brass)}
+.neg .cap span{opacity:0;transition:opacity .3s .25s}
+.neg[aria-pressed=true] .cap span{opacity:1}
+.swipe{padding:14px 28px 0;font-weight:600;font-size:14px}
+/* ---------- 预留流程：一条底片 ---------- */
+.hold{padding:110px 0 90px;overflow:hidden}
+.film{margin-top:48px;background:#0f0c0b;rotate:-2deg;width:104%;margin-left:-2%;padding:34px 3%;position:relative}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,var(--sand) 0 18px,transparent 18px 40px)}
+.film::before{top:10px}.film::after{bottom:10px}
+.film ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.film li{background:var(--brown);padding:24px;min-height:230px;border-radius:4px}
+.film li b{display:block;font:600 72px/1 var(--head);color:var(--brass)}
+.film h3{font:600 26px var(--head);text-transform:uppercase;margin:14px 0 6px}
+/* ---------- 问答 ---------- */
+.faq{background:var(--red);margin:12px;border-radius:18px;padding:70px 12px 56px}
+.faq details{border-bottom:1px solid rgba(235,215,188,.45);margin:0 16px;max-width:760px}
+.faq h2{margin-bottom:28px}
+.faq summary{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:600;list-style:none}
+.faq summary::after{content:"+";font:600 34px var(--head);transition:rotate .2s}
+.faq details[open] summary::after{rotate:45deg}
+.faq details p{padding:0 0 22px;max-width:60ch}
+.faq .cta{margin:40px 16px 0;background:var(--sand);color:var(--ink)}
+.faq{position:relative}
+.faq .side{position:absolute;right:28px;bottom:28px;width:min(34vw,480px);height:auto;border-radius:14px;rotate:3deg}
+@media(max-width:1100px){.faq .side{display:none}}
+
+@media(max-width:900px),(orientation:portrait) and (max-width:1100px){
+  .stock,.marks,.hold{padding-top:70px}
+  .card:nth-child(n){grid-column:1/-1;grid-row:auto;min-height:420px}
+  .card:nth-child(n) img{width:108%;left:-4%;top:42%}
+  .sheet{grid-template-columns:1fr}
+  .marks-head{grid-template-columns:1fr;padding:0 16px}
+  .can{width:72px;margin-right:-14px;margin-left:6px}
+  #frames{padding:34px 24px}
+  .film{rotate:0deg;width:100%;margin-left:0}
+  .film ol{grid-template-columns:1fr}.film li{min-height:0}
+  .hero{display:flex;flex-direction:column;height:auto;min-height:0;padding:8px;gap:8px}
+  .finder{height:64svh;min-height:440px;order:-1}
+  .scene,.patch i{background-image:url(img/hero-m.webp);background-position:center}
+  .patch{width:52%;left:60%;top:51%}
+  .poster{padding:22px 20px}
+  .big{font-size:min(88px,22vw);top:14px;right:8px}
+  .copy{margin-top:56px;max-width:calc(100% - 62px)}
+  h1{font-size:clamp(27px,8.6vw,54px)}
+  .strip{top:58px;right:8px}.strip span{width:66px;height:44px;border-width:3px 5px}
+  .shutter{width:64px;height:64px}
+  .bench h2{left:18px;top:16px}
+  .report{left:12px;right:12px;width:auto;top:auto;bottom:104px;padding:14px 16px;font-size:16px}
+  .report h3{font-size:22px}
+  .parts{bottom:46px;padding:0 12px;scrollbar-width:none}
+  .parts button{flex:none}
+  .dot{width:22px;height:22px;margin:-11px;font-size:12px;line-height:22px}
+  .parts button{min-height:44px;padding:0 11px;font-size:14px}
+  .hint{left:18px;bottom:14px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.bench{height:100svh}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="poster">
+    <div class="brand">Coincide Camera Co.</div>
+    <div class="big" aria-hidden="true">35MM</div>
+    <div class="copy">
+      <h1>Used Leica rangefinders in Johor Bahru</h1>
+      <p>Focus first. When the two images meet, you are sharp. Then see what we check inside before anything is sold.</p>
+      <a class="cta" href="#bench">Open one up <span aria-hidden="true">↓</span></a>
+      <a class="skip" href="#stock">or see this week's three</a>
+    </div>
+  </div>
+  <div class="finder" id="finder">
+    <div class="scene" role="img" aria-label="A chrome and brown leather rangefinder camera on a wooden bench, seen through a viewfinder"></div>
+    <div class="patch" id="patch" aria-hidden="true"><i></i><i></i></div>
+    <div class="frame" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+    <div class="status" id="status" role="status">Drag to focus</div>
+    <div class="strip" id="strip" aria-label="Your shots"></div>
+    <div class="controls">
+      <div class="ring">
+        <div class="scale" aria-hidden="true"><span>0.7</span><span>1</span><span>1.5</span><span>2</span><span>3</span><span>5</span><span>∞</span></div>
+        <input type="range" id="focus" min="0" max="1000" value="190" aria-label="Focus ring">
+      </div>
+      <button class="shutter" id="shutter" aria-label="Release the shutter"></button>
+    </div>
+    <div class="curtain" id="curtain"></div>
+  </div>
+</section>
+
+<section class="bench" id="bench">
+  <div class="stick" id="stick">
+    <h2>Opened<em>up.</em></h2>
+    <canvas id="cv" aria-label="Exploded view of a rangefinder camera" role="img"></canvas>
+    <div id="dots"></div>
+    <div class="report" aria-live="polite"><h3 id="rt"></h3><p id="rd"></p><span class="pass">Sample report entry</span></div>
+    <div class="parts" id="parts"></div>
+    <div class="hint" id="hint">Scroll to take it apart</div>
+    <div class="bar" id="bar"></div>
+  </div>
+</section>
+
+<section class="stock" id="stock">
+  <h2>On the bench<br>this week</h2>
+  <p>Three rangefinders, each with its own report. Open one, read what we found, hold it for 48 hours. Sample listings, nothing is for sale.</p>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="marks" id="dark">
+  <div class="marks-head">
+    <h2>Develop<br>the report.</h2>
+    <div><p>Every mark gets photographed. Tap a negative to develop it and read what we found.</p>
+    <button class="cta" id="devall">Develop the whole roll</button>
+    <p class="count" id="count" role="status"></p></div>
+  </div>
+  <div class="roll">
+    <img class="can" src="img/can.webp" alt="" loading="lazy">
+    <div class="strip-scroll" id="roll"><ol id="frames"></ol></div>
+  </div>
+  <p class="swipe" aria-hidden="true">Drag the film →</p>
+</section>
+
+<section class="hold">
+  <h2>Holding one</h2>
+  <div class="film"><ol>
+    <li><b>1</b><h3>Hold it online</h3><p>48 hours, no deposit. The listing shows it is taken.</p></li>
+    <li><b>2</b><h3>Try it in the shop</h3><p>Focus it, fire it, open the back. Bring a roll if you like.</p></li>
+    <li><b>3</b><h3>Pay only if it is right</h3><p>Walk away and it goes back on the bench.</p></li>
+  </ol></div>
+</section>
+
+<section class="faq">
+  <h2>Before you ask</h2>
+  <img class="side" src="img/a2.webp" alt="" loading="lazy" width="700" height="700">
+  <details><summary>Does a used rangefinder need servicing?</summary><p>Many do. The report says what is out, so you can price a service in before you buy.</p></details>
+  <details><summary>What if the shutter is off?</summary><p>It is written on the report in red. Better to read it here than find it on your first roll.</p></details>
+  <details><summary>Can you post it?</summary><p>This is a concept shop, so nothing ships.</p></details>
+  <details><summary>Will you buy my old camera?</summary><p>The same checks apply. You would see the report before any offer.</p></details>
+  <a class="cta" href="#stock">Back to the bench <span aria-hidden="true">↑</span></a>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button class="close" aria-label="Close report">×</button>
+  <div class="sheet">
+    <div class="photos"><img id="dimg" src="img/a.webp" alt=""><div class="thumbs" id="thumbs"></div></div>
+    <div class="info"><h3 id="dt"></h3><p id="dp"></p><ul id="dl"></ul><button class="cta" id="holdbtn"></button><p id="dnote" role="status"></p></div>
+  </div>
+</dialog>
+<div class="flash" id="flash"></div>
+
+<dialog id="zoom" aria-labelledby="zt">
+  <button class="close" aria-label="Close part view">×</button>
+  <div class="z-view" id="zv"><img id="zimg" alt=""><span class="z-tip">Tap the part to look closer</span></div>
+  <div class="z-bar"><button id="zprev" aria-label="Previous part">‹</button><div><h3 id="zt"></h3><p id="zd" aria-live="polite"></p></div><button id="znext" aria-label="Next part">›</button></div>
+</dialog>
+<footer>Unofficial concept by Studio Inkwell. Coincide Camera Co. is fictional and is not affiliated with Leica Camera AG. The camera shown is an original design. Nothing here is for sale.</footer>
+
+<script>
+const $=id=>document.getElementById(id), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- 旁轴对焦 ---------- */
+const finder=$('finder'),range=$('focus'),patch=$('patch'),TARGET=640;
+let locked=false,ac;
+function layoutPatch(){ // 让黄斑里的画面和底下的画面对齐
+  const f=finder.getBoundingClientRect(),p=patch.getBoundingClientRect();
+  patch.style.setProperty('--fw',f.width+'px');patch.style.setProperty('--fh',f.height+'px');
+  patch.style.setProperty('--px',(f.left-p.left)+'px');patch.style.setProperty('--py',(f.top-p.top)+'px');
+}
+function focusUpdate(){
+  const d=(range.value-TARGET)/1000, ok=Math.abs(d)<.018;
+  finder.style.setProperty('--blur',(ok?0:Math.min(11,Math.abs(d)*24))+'px');
+  finder.style.setProperty('--shift',(ok?0:d*170)+'px');
+  $('status').textContent=ok?'In focus. Press the shutter':'Drag to focus';
+  $('status').classList.toggle('ok',ok);$('shutter').classList.toggle('ok',ok);
+  if(ok&&!locked&&navigator.userActivation?.isActive)navigator.vibrate?.(12);
+  locked=ok;
+}
+range.addEventListener('input',focusUpdate);
+range.addEventListener('keydown',e=>{const d={ArrowLeft:-40,ArrowDown:-40,ArrowRight:40,ArrowUp:40}[e.key];if(!d)return;e.preventDefault();range.value=+range.value+d;focusUpdate()});
+let drag=null;
+finder.addEventListener('pointerdown',e=>{if(e.target.closest('.controls'))return;drag={x:e.clientX,v:+range.value};finder.setPointerCapture(e.pointerId)});
+finder.addEventListener('pointermove',e=>{if(!drag)return;range.value=drag.v+(e.clientX-drag.x)/finder.clientWidth*1100;focusUpdate()});
+finder.addEventListener('pointerup',()=>drag=null);finder.addEventListener('pointercancel',()=>drag=null);
+function click(){ // 快门声：两下短噪声，现场合成，不用下载音频
+  ac??=new AudioContext();
+  [0,.07].forEach((t,i)=>{const n=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),a=n.getChannelData(0);
+    for(let j=0;j<a.length;j++)a[j]=(Math.random()*2-1)*Math.pow(1-j/a.length,4);
+    const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=i?.25:.45;s.buffer=n;s.connect(g).connect(ac.destination);s.start(ac.currentTime+t)});
+}
+$('shutter').addEventListener('click',()=>{
+  click();const c=$('curtain');c.classList.remove('go');void c.offsetWidth;c.classList.add('go');
+  const shot=document.createElement('span');shot.style.filter=`blur(${parseFloat(finder.style.getPropertyValue('--blur')||0)/5}px)`;
+  $('strip').prepend(shot);while($('strip').children.length>3)$('strip').lastChild.remove();
+});
+
+/* ---------- 爆炸图 ---------- */
+const PARTS=[
+ ['top','Top plate','Shutter dial clicks into every speed. Rewind knob turns without grit.'],
+ ['finder','Rangefinder','The two images meet at 0.7 m and at infinity. Prisms free of haze.'],
+ ['shutter','Shutter curtain','Held to a lamp: no pinholes. Each speed timed, not guessed.'],
+ ['back','Back door','Light seals pressed and replaced if they stay flat.'],
+ ['body','Body and leather','Corners, strap lugs and any lifting covering, photographed as found.'],
+ ['mount','Lens mount','Lens seats with a clean click. No play when twisted.'],
+ ['iris','Aperture','Blades dry and even at every stop, with no oil.'],
+ ['focus','Focus ring','Smooth from 0.7 m to infinity, no stiff spot.'],
+ ['front','Glass','Checked with a torch for fungus, haze and scratches.'],
+ ['bottom','Base plate','Lock turns fully. Tripod thread intact.']];
+const N=48,small=matchMedia('(max-width:900px),(orientation:portrait) and (max-width:1100px)').matches,imgs=[],cv=$('cv'),cx=cv.getContext('2d'),stick=$('stick');
+let labels=null,cur=0,active=1,started=false,W=0,H=0,box={};
+function load(){ if(started)return;started=true;
+  fetch(small?'labels-m.json':'labels.json').then(r=>r.json()).then(j=>{labels=j;draw()}).catch(()=>{$('hint').textContent='Part labels could not load. Refresh to try again.'});
+  for(const i of [0,N-1,...Array.from({length:N-2},(_,n)=>n+1)]){const im=new Image();im.onload=()=>draw();im.src=`img/${small?'m':'f'}${String(i).padStart(2,'0')}.webp`;imgs[i]=im}
+}
+PARTS.forEach(([k,name],i)=>{
+  const d=document.createElement('button');d.className='dot';d.textContent=i+1;d.setAttribute('aria-label',name);d.tabIndex=-1;$('dots').append(d);
+  const b=document.createElement('button');b.textContent=(i+1)+' '+name;$('parts').append(b);
+  for(const el of[d,b]){el.addEventListener('click',()=>zoomTo(i,el));el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(i)})}
+});
+function pick(i){active=i;$('rt').textContent=PARTS[i][1];$('rd').textContent=PARTS[i][2];
+  [...$('parts').children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  [...$('dots').children].forEach((b,n)=>b.classList.toggle('on',n===i));
+  const row=$('parts'),btn=row.children[i];row.scrollTo({left:btn.offsetLeft-row.clientWidth/2+btn.offsetWidth/2,behavior:'smooth'})}
+function resize(){const r=devicePixelRatio>1.5?1.5:1;W=stick.clientWidth;H=stick.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  if(small){ // 竖幅：放在标题和说明卡之间
+    const top=H*.17,room=H-top-290,h=Math.max(300,Math.min(room*1.2,W*1.34)),w=h*.75;box={w,h,x:(W-w)/2,y:top+room/2-h/2+10};
+  }else{const w=Math.min(W*.96,(H-90)*.96*1.6),h=w/1.6;box={w,h,x:W/2-w*.47,y:H*.49-h/2}}
+  layoutPatch();draw()}
+function draw(){
+  if(!started)return;
+  let i=Math.round(cur*(N-1)),im=imgs[i];
+  for(let k=1;k<N&&!(im&&im.naturalWidth);k++)im=imgs[i-k]?.naturalWidth?imgs[i-k]:imgs[i+k];
+  if(!im?.naturalWidth)return;
+  cx.clearRect(0,0,W,H);cx.drawImage(im,box.x,box.y,box.w,box.h);
+  if(labels)[...$('dots').children].forEach((d,n)=>{const[u,v]=labels[i][PARTS[n][0]];d.style.left=box.x+u*box.w+'px';d.style.top=box.y+v*box.h+'px'});
+}
+function onScroll(){
+  const r=$('bench').getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)));
+  cur=reduce?1:Math.min(1,p/.72);
+  const show=cur>.96;stick.classList.toggle('shown',show);
+  [...$('parts').children].forEach(b=>b.tabIndex=show?0:-1);
+  $('hint').textContent=show?'Tap a number to open that part':'Scroll to take it apart';
+  $('bar').style.width=cur*100+'%';draw();
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{resize();onScroll()});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load();o.disconnect()}},{rootMargin:'100% 0px'}).observe($('bench'));
+pick(1);resize();focusUpdate();onScroll();
+
+/* ---------- 零件放大 ---------- */
+const zoom=$('zoom'),zv=$('zv'),zimg=$('zimg');let zi=0;
+function zshow(i){zi=(i+PARTS.length)%PARTS.length;const[k,name,desc]=PARTS[zi];pick(zi);
+  zv.classList.remove('in');zimg.src=`img/p-${k}.webp`;zimg.alt=name+', close view';$('zt').textContent=(zi+1)+' '+name;$('zd').textContent=desc}
+function zoomTo(i,from){const r=from.getBoundingClientRect(); // 从点到的号码那里放大出来
+  zoom.style.setProperty('--fx',(r.left+r.width/2-innerWidth/2)+'px');zoom.style.setProperty('--fy',(r.top+r.height/2-innerHeight/2)+'px');
+  zshow(i);zoom.showModal()}
+function aimZoom(e){const r=zv.getBoundingClientRect();zv.style.setProperty('--ox',(e.clientX-r.left)/r.width*100+'%');zv.style.setProperty('--oy',(e.clientY-r.top)/r.height*100+'%')}
+zv.addEventListener('click',e=>{aimZoom(e);zv.classList.toggle('in')});
+zv.addEventListener('pointermove',e=>{if(zv.classList.contains('in'))aimZoom(e)});
+$('zprev').onclick=()=>zshow(zi-1);$('znext').onclick=()=>zshow(zi+1);
+zoom.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')zshow(zi-1);if(e.key==='ArrowRight')zshow(zi+1)});
+zoom.querySelector('.close').onclick=()=>zoom.close();
+zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
+
+/* ---------- 暗房 ---------- */
+const FRAMES=[['a0','014 dials','Every speed clicks in firmly.'],['b0','017 top plate','Black paint worn to brass. Honest, not damage.'],['c0','021 shutter','1/1000 runs slow. Priced in.'],
+ ['a1','014 lug','Light brassing where the strap sat.'],['b1','017 leather','Strap marks only, nothing lifting.'],['c1','021 covering','New olive leather. Old one kept in the box.'],
+ ['a2','014 glass','Torch test: clear, no fungus.'],['b2','017 glass','Two small cleaning marks on the rear element.'],['c2','021 glass','Clear.']];
+const frames=$('frames'),roll=$('roll');let moved=0,down=null;
+FRAMES.forEach(([k,t,n],i)=>{const li=document.createElement('li');
+  li.innerHTML=`<button class="neg" aria-pressed="false" aria-label="Develop frame ${i+1}, ${t}"><span class="pic"><img src="img/${k}.webp" alt="" loading="lazy" draggable="false"><img src="img/${k}.webp" alt="" loading="lazy" draggable="false"></span><span class="cap"><b>${String(i+1).padStart(2,'0')} · ${t}</b><span>${n}</span></span></button>`;
+  li.firstChild.addEventListener('click',e=>{if(e.detail&&moved>6)return;develop(li.firstChild,true)});frames.append(li)});
+function develop(b,sound){b.setAttribute('aria-pressed','true');if(sound)click();count()}
+function count(){const n=frames.querySelectorAll('[aria-pressed=true]').length;
+  $('count').textContent=n?(n===FRAMES.length?'Roll developed. Nothing left in the dark.':n+' of '+FRAMES.length+' developed'):'';
+  $('dark').classList.toggle('done',n===FRAMES.length)}
+$('devall').addEventListener('click',()=>{click();[...frames.querySelectorAll('.neg')].forEach((b,i)=>setTimeout(()=>develop(b),reduce?0:i*130))});
+roll.addEventListener('pointerdown',e=>{moved=0;if(e.pointerType==='mouse')down={x:e.clientX,l:roll.scrollLeft}});
+addEventListener('pointermove',e=>{if(!down)return;moved=Math.abs(e.clientX-down.x);roll.scrollLeft=down.l-(e.clientX-down.x);roll.classList.add('dragging')});
+addEventListener('pointerup',()=>{down=null;roll.classList.remove('dragging')});
+
+/* ---------- 现货和验机单（示例资料，不送出任何东西） ---------- */
+const STOCK=[
+ {k:'a',no:'014',name:'Chrome and tan',price:'RM 8,900',line:'Rangefinder with a 50 mm f/1.4. Honest wear on the top plate.',
+  r:[['Shutter','All speeds within a third of a stop'],['Rangefinder','Aligned at 0.7 m and infinity'],['Glass','Clear, no fungus'],['Body','Light brassing near the lugs',1]]},
+ {k:'b',no:'017',name:'Black paint',price:'RM 12,400',line:'The quiet one. Matte black top, black leather, 50 mm f/1.4.',
+  r:[['Shutter','Serviced, all speeds good'],['Rangefinder','Aligned, bright patch'],['Glass','Two small cleaning marks, rear element',1],['Body','Clean, strap marks only']]},
+ {k:'c',no:'021',name:'Olive and silver',price:'RM 9,600',line:'Re-covered in olive leather. A good first rangefinder.',
+  r:[['Shutter','1/1000 runs slow',1],['Rangefinder','Aligned'],['Glass','Clear'],['Body','New covering, old one kept in the box']]}];
+const dlg=$('dlg'),held=new Set();let open=null;
+STOCK.forEach(c=>{const b=document.createElement('button');b.className='card';b.id='card-'+c.k;
+  b.innerHTML=`<span class="no" aria-hidden="true">${c.no}</span><img src="img/${c.k}.webp" alt="${c.name} rangefinder" loading="lazy" width="1200" height="800"><span class="name">${c.name}</span><span class="price">${c.price}<u>Read report</u></span>`;
+  b.addEventListener('click',()=>show(c));$('rail').append(b)});
+function holdLabel(){const h=held.has(open.k);$('holdbtn').textContent=h?'Release this hold':'Hold it for 48 hours';$('dnote').textContent=h?'Held in this demo only. Nothing was sent.':''}
+function show(c){open=c;$('dt').textContent=`No. ${c.no} ${c.name}`;$('dp').textContent=`${c.price}. ${c.line}`;
+  $('dl').innerHTML=c.r.map(([a,b,n])=>`<li class="${n?'note':''}"><b>${a}</b><span>${b}</span></li>`).join('');
+  const shots=[['','whole camera'],['0','dials'],['1','leather and lug'],['2','lens glass']];
+  const set=i=>{$('dimg').src=`img/${c.k}${shots[i][0]}.webp`;$('dimg').alt=c.name+', '+shots[i][1];[...$('thumbs').children].forEach((t,n)=>t.setAttribute('aria-pressed',n===i))};
+  $('thumbs').innerHTML='';shots.forEach(([x,label],i)=>{const t=document.createElement('button');t.setAttribute('aria-label','Show '+label);t.innerHTML=`<img src="img/${c.k}${x}.webp" alt="">`;t.onclick=()=>set(i);$('thumbs').append(t)});
+  set(0);holdLabel();dlg.showModal();dlg.scrollTop=0}
+dlg.querySelector('.close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('holdbtn').addEventListener('click',()=>{const h=!held.has(open.k);h?held.add(open.k):held.delete(open.k);
+  $('card-'+open.k).classList.toggle('held',h);holdLabel();
+  if(h){click();const f=$('flash');dlg.append(f);f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}});
+</script>
+<a href="/#work" aria-label="返回 Studio Inkwell" title="Studio Inkwell" style="position:fixed;left:0;top:44%;z-index:99999;display:flex;align-items:center;justify-content:center;width:30px;height:44px;border-radius:0 22px 22px 0;background:rgba(255,253,251,.85);color:#2a1519;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">←</a>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mudroom — dog supplies and a wash on Harbour Lane (concept site)</title>
+<meta name="description" content="Mudroom is a fictional pet shop and dog wash. Stamp your dog's name on a brass tag, weigh out treats, throw a toy, book a wash. A concept site.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230D67B8'/><circle cx='16' cy='18' r='10' fill='%23FAE3A8'/><circle cx='16' cy='7' r='3' fill='none' stroke='%23FAE3A8' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="PetShop-style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="#tag">Mudroom</a>
+  <nav aria-label="Sections"><a href="#treats">Treats</a><a href="#toys">Toys</a><a href="#wash">Wash</a></nav>
+  <a class="pill" href="#ticket">Ticket <b id="pill">RM28</b></a>
+</header>
+
+<main>
+<!-- 1 刻狗牌 -->
+<section id="tag" class="hero">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="img/hero-m.webp">
+    <img id="plate" src="img/hero.webp" alt="A tan leather collar hanging from an oak peg on a cobalt tiled wall, with a brass name tag" fetchpriority="high">
+  </picture>
+  <canvas id="tag3d" aria-label="Brass name tag. Drag to swing it, tap to flip it." role="img" tabindex="0"></canvas>
+  <div class="hero-head">
+    <h1>Who’s <br>coming in?</h1>
+    <p>Dog supplies and a wash on Harbour Lane. Type a name and we’ll stamp it in brass.</p>
+  </div>
+  <form class="stamp" id="stamp">
+    <label for="name">Dog’s name</label>
+    <input id="name" maxlength="10" value="Biscuit" autocomplete="off" spellcheck="false">
+    <div class="shapes" role="radiogroup" aria-label="Tag shape">
+      <button type="button" role="radio" aria-checked="true" data-shape="round">Round</button>
+      <button type="button" role="radio" aria-checked="false" data-shape="bone">Bone</button>
+      <button type="button" role="radio" aria-checked="false" data-shape="heart">Heart</button>
+    </div>
+    <div class="row">
+      <button class="cta" type="submit"><span>Fill <span class="dog">Biscuit</span>’s bowl</span></button>
+      <button class="ghost" type="button" id="flip">Flip tag</button>
+    </div>
+    <p class="fine">Stamped while you wait · RM28</p>
+  </form>
+</section>
+
+<!-- 2 称零食 -->
+<section id="treats" class="treats">
+  <h2>Weighed out,<br>not bagged&nbsp;up.</h2>
+  <div class="scale" id="scale">
+    <img src="img/scale0.webp" alt="A cream dial kitchen scale with a steel pan" loading="lazy">
+    <img src="img/scale1.webp" alt="" loading="lazy"><img src="img/scale2.webp" alt="" loading="lazy">
+    <img src="img/scale3.webp" alt="" loading="lazy"><img src="img/scale4.webp" alt="" loading="lazy">
+    <img src="img/scale5.webp" alt="" loading="lazy">
+    <svg id="needle" viewBox="-100 -100 200 200" aria-hidden="true"><g id="hand"><path d="M-3.2 14 L-1.1 -82 L1.1 -82 L3.2 14 Z" fill="#FF6638"/></g><circle r="9" fill="#0B2341"/><circle r="3" fill="#FAE3A8"/></svg>
+    <div class="drops" id="drops" aria-hidden="true"></div>
+  </div>
+  <div class="counter">
+    <div class="jars" role="radiogroup" aria-label="Treat">
+      <button role="radio" aria-checked="true" data-rm="9" data-n="Chicken liver bites">Chicken liver<small>RM9 / 100 g</small></button>
+      <button role="radio" aria-checked="false" data-rm="11" data-n="Sardine &amp; oat">Sardine &amp; oat<small>RM11 / 100 g</small></button>
+      <button role="radio" aria-checked="false" data-rm="7" data-n="Sweet potato">Sweet potato<small>RM7 / 100 g</small></button>
+    </div>
+    <p class="readout" aria-live="polite"><span id="grams">0</span><i>g</i><b id="treatRM">RM0</b></p>
+    <button class="cta scoop" id="scoop">Hold to scoop</button>
+    <button class="link" id="tip">Tip it back</button>
+  </div>
+</section>
+
+<!-- 3 玩具地板 -->
+<section id="toys" class="toys">
+  <h2>Go on,<br>throw one.</h2>
+  <p class="lede">Grab a toy and fling it. Drop it in the basket and it goes home with <span class="dog">Biscuit</span>.</p>
+  <div class="yard" id="yard">
+    <div class="basket" id="basket"><strong><span class="dog">Biscuit</span>’s basket</strong><span id="bcount">empty</span><span id="bitems"></span></div>
+    <div class="label" id="label" aria-live="polite"></div>
+  </div>
+  <ul class="shelf" id="shelf"></ul>
+</section>
+
+<!-- 4 洗澡 -->
+<section id="wash" class="wash">
+  <div class="tub">
+    <img src="img/bath.webp" alt="A blue enamel tub full of foam with a yellow rubber duck, against cream tiles" loading="lazy">
+    <canvas id="fog" aria-hidden="true"></canvas>
+    <p class="wipe" id="wipehint">Wipe the steam off</p>
+    <button class="link clear" id="unfog">Clear the window</button>
+  </div>
+  <div class="washform">
+    <h2>Mud in.<br>Dog out.</h2>
+    <label for="height">How tall is <span class="dog">Biscuit</span> at the shoulder?</label>
+    <div class="tape"><input type="range" id="height" min="20" max="75" value="42"><output id="hout">42 cm</output></div>
+    <p class="size" aria-live="polite"><span id="sizeName">Medium wash</span><b id="washRM">RM65</b></p>
+    <p class="inc" id="sizeInc">Warm bath, blow dry, nails and ears. About 75 minutes.</p>
+    <div class="days" role="radiogroup" aria-label="Day"></div>
+    <div class="days times" role="radiogroup" aria-label="Time"></div>
+    <a class="cta" href="#ticket" id="addwash">Put it on the ticket</a>
+  </div>
+</section>
+
+<!-- 5 小票 -->
+<section id="ticket" class="ticket">
+  <div class="bye">
+    <h2>See you <span id="dayBig">Saturday</span>,<span class="big"><span class="dog">Biscuit</span>.</span></h2>
+    <div class="ledge" aria-label="What is waiting on the counter"><canvas id="tagsnap" width="360" height="460" role="img" aria-label="Your name tag"></canvas><div id="pile"></div></div>
+  </div>
+  <div class="printer">
+    <div class="slot" aria-hidden="true"></div>
+    <div class="paperclip"><div class="paper" id="paper">
+      <p class="shop">MUDROOM<small>14 Harbour Lane · dog supplies &amp; wash</small></p>
+      <dl id="lines"></dl>
+      <p class="total"><span>Total at the counter</span><b id="total">RM28</b></p>
+      <button class="cta" id="tear">Tear off and book</button>
+      <p class="sent" id="sent" role="status" hidden>This is a concept site, so nothing was sent. In a real shop this ticket would open in WhatsApp.</p>
+      <button class="link" id="reprint" hidden>Print it again</button>
+    </div></div>
+  </div>
+  <dl class="hours">
+    <div><dt>Shop</dt><dd>Tue–Sun, 10am–8pm</dd></div>
+    <div><dt>Wash room</dt><dd>Tue–Sun, 10am–6pm</dd></div>
+    <div><dt>Where</dt><dd>14 Harbour Lane, the blue door</dd></div>
+  </dl>
+  <p class="concept">Mudroom is not a real shop. Concept site by Studio Inkwell; names, prices and address are made up.</p>
+</section>
+</main>
+<script type="module" src="PetShop-app.js"></script>
+<script type="module" src="PetShop-tag.js"></script>
+<a href="/#work" aria-label="返回 Studio Inkwell" title="Studio Inkwell" style="position:fixed;left:0;top:44%;z-index:99999;display:flex;align-items:center;justify-content:center;width:30px;height:44px;border-radius:0 22px 22px 0;background:rgba(255,253,251,.85);color:#2a1519;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">←</a>
+</body>
+</html>

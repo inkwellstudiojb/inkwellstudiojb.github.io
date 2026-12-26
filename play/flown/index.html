@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLOWN</title>
+<meta name="description" content="FLOWN Eau de Parfum. Three scents carried in on the wind: Frangipani, Driftwood and Verdant.">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1209;             /* 夕阳下草地最暗的地方 */
+  --ivory:#fbf3ea;
+  --ivory-dim:rgba(251,243,234,.74);
+  --blush:#f6b3c2;           /* 瓶心的粉;第二屏会跟着香水换色 */
+  --accent:#f6b3c2;
+  --serif:"Playfair Display", "Didot", Georgia, serif;
+  --sans:"Jost", "Futura", system-ui, sans-serif;
+  --gut:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+canvas{display:block}
+
+/* ---------- 导航(整页固定) ---------- */
+nav{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  padding:28px var(--gut);text-shadow:0 1px 14px rgba(30,16,4,.4)}
+.logo{font-family:var(--serif);font-size:22px;letter-spacing:.32em;padding-left:.32em}
+.links{display:flex;gap:clamp(18px,3vw,44px);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.links a{position:relative;color:var(--ivory-dim);transition:color .3s}
+.links a:hover,.links a:focus-visible{color:var(--ivory)}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s ease, background .6s}
+.links a:hover::after,.links a:focus-visible::after{transform:scaleX(1)}
+.bag{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory-dim)}
+.bag b{font-weight:400;color:var(--ivory)}
+
+/* ---------- 第一屏 ---------- */
+.hero{position:sticky;top:0;z-index:1;height:100vh;height:100dvh;width:100%;overflow:hidden;isolation:isolate}
+.hero > *{position:absolute}
+#heroGL{inset:0;width:100%;height:100%;z-index:0;opacity:0;transform:scale(1.06);transition:opacity 1.8s ease, transform 3.2s cubic-bezier(.2,.7,.1,1)}
+.fallback{z-index:-1;inset:0;background:center/cover no-repeat}
+.veil{z-index:3;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to bottom, rgba(26,16,6,.55) 0%, rgba(26,16,6,0) 16%),
+    linear-gradient(to top, rgba(26,16,6,.70) 0%, rgba(26,16,6,0) 30%),
+    radial-gradient(130% 100% at 50% 45%, transparent 60%, rgba(20,12,4,.45) 100%);}
+.copy{z-index:10;left:var(--gut);bottom:clamp(28px,6vh,64px);max-width:340px;text-shadow:0 1px 18px rgba(30,16,4,.45)}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--blush);margin-bottom:14px}
+.copy h1{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(30px,3.2vw,48px);line-height:1.1;margin-bottom:14px}
+.copy p{font-size:14px;line-height:1.7;color:var(--ivory-dim)}
+.buy{z-index:10;right:var(--gut);bottom:clamp(28px,6vh,64px);text-align:right;text-shadow:0 1px 18px rgba(30,16,4,.45)}
+.size{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:18px}
+.cta{display:inline-flex;align-items:center;gap:14px;padding:15px 26px;border:1px solid rgba(251,243,234,.6);
+  background:rgba(40,24,10,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-size:12px;letter-spacing:.26em;text-transform:uppercase;transition:background .4s,color .4s,border-color .4s}
+.cta:hover,.cta:focus-visible{background:var(--ivory);color:#2a1a0c;border-color:var(--ivory)}
+.cta span{display:inline-block;transition:transform .4s}
+.cta:hover span{transform:translateX(4px)}
+.scroll{z-index:10;left:50%;bottom:22px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ivory-dim);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll::after{content:"";width:1px;height:34px;background:linear-gradient(var(--ivory-dim),transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+  55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fade{opacity:0;transform:translateY(10px);transition:opacity 1.2s ease, transform 1.2s ease}
+.ready #heroGL{opacity:1;transform:none}
+.ready .fade{opacity:1;transform:none}
+.ready nav.fade{transition-delay:.6s}.ready .copy.fade{transition-delay:1.3s}
+.ready .buy.fade{transition-delay:1.5s}.ready .scroll.fade{transition-delay:2s}
+.hero .copy,.hero .buy,.hero .scroll{filter:opacity(var(--out,1))}   /* 往下滑时先淡掉第一屏的字 */
+
+/* ---------- 第二屏:三款香水,画面钉住,往下滑换香水 ---------- */
+/* 第二屏从第一屏下面一起开始:前 100vh 是第一屏淡出、第二屏淡入 */
+.scents{position:relative;z-index:2;height:520vh;margin-top:-100vh;margin-top:-100dvh}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;opacity:0;visibility:hidden}
+.stage > *{position:absolute}
+#stageGL{inset:0;width:100%;height:100%;z-index:0}
+.stage .veil{background:
+    linear-gradient(to bottom, rgba(20,12,5,.50) 0%, rgba(20,12,5,0) 15%),
+    linear-gradient(to top, rgba(20,12,5,.62) 0%, rgba(20,12,5,0) 28%),
+    linear-gradient(to right, rgba(20,12,5,.42) 0%, rgba(20,12,5,0) 30%, rgba(20,12,5,0) 70%, rgba(20,12,5,.42) 100%);}
+.chapter{z-index:10;inset:0;pointer-events:none}
+.chapter > *{position:absolute}
+.chapter .who{left:var(--gut);top:50%;width:min(30vw,420px);transform:translateY(-50%);text-shadow:0 1px 20px rgba(20,10,2,.5)}
+.num{font-family:var(--serif);font-size:clamp(80px,10vw,150px);line-height:.8;color:transparent;
+  -webkit-text-stroke:1px rgba(251,243,234,.5);margin-bottom:18px;letter-spacing:.02em}
+.fam{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.chapter h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,76px);line-height:1;margin-bottom:16px}
+.tag{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.3vw,20px);color:var(--ivory-dim)}
+.chapter .notes{right:var(--gut);top:50%;transform:translateY(-50%);width:min(24vw,320px);text-shadow:0 1px 20px rgba(20,10,2,.5)}
+.notes h3{font-size:11px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--ivory-dim);margin-bottom:18px}
+.note{padding:16px 0;border-top:1px solid rgba(251,243,234,.28)}
+.note:last-child{border-bottom:1px solid rgba(251,243,234,.28)}
+.note b{display:block;font-weight:400;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.note span{font-family:var(--serif);font-size:clamp(16px,1.35vw,21px)}
+.chapter .go{left:50%;bottom:clamp(28px,6vh,64px);transform:translateX(-50%);pointer-events:auto}
+.rail{z-index:12;left:var(--gut);bottom:clamp(28px,6vh,64px);display:flex;gap:22px;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.rail button{all:unset;cursor:pointer;color:var(--ivory-dim);display:flex;flex-direction:column;gap:8px;min-width:64px}
+.rail i{display:block;height:1px;background:rgba(251,243,234,.3);position:relative;overflow:hidden}
+.rail i::after{content:"";position:absolute;inset:0;background:var(--ivory);transform:scaleX(var(--fill,0));transform-origin:left}
+.rail button[aria-current="true"]{color:var(--ivory)}
+.rail button:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
+
+/* 前景的花:Blender 渲染的透明循环影片,放在左右下角,每一株自己被风吹 */
+.fg{position:absolute;bottom:0;height:80vh;height:80dvh;width:auto;aspect-ratio:720/1008;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s linear}
+/* 只淡化靠画面中间的那一边和最上缘,花头要看得到 */
+.fg.left{left:-3vw;
+  -webkit-mask-image:linear-gradient(to right,#000 62%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 10%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,#000 62%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 10%);mask-composite:intersect}
+.fg.right{right:-3vw;
+  -webkit-mask-image:linear-gradient(to left,#000 62%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 10%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to left,#000 62%,transparent 98%),linear-gradient(to bottom,transparent 0,#000 10%);mask-composite:intersect}
+.stage .fg{height:64vh;height:64dvh}            /* 第二屏:矮一点,别盖到香调文字 */
+.stage .fg.right{right:-9vw}
+@media (max-width:760px){ .fg{height:46vh;height:46dvh} .fg.left{left:-14vw} .fg.right{right:-14vw} }
+@media (max-width:760px){ .stage .fg{height:38vh;height:38dvh} }   /* 手机:花在文字后面、暗罩下面 */
+/* 一直飘在最上面的花瓣、叶子、光尘 */
+#air{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+
+.end{position:relative;z-index:2;height:30vh;display:flex;align-items:center;justify-content:center;background:var(--ink);
+  font-family:var(--serif);letter-spacing:.32em;font-size:14px;color:var(--ivory-dim)}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+
+@media (max-width:760px){
+  .links{display:none}
+  .copy{right:16px;max-width:none;bottom:112px}
+  .copy p{display:none}
+  .buy{left:16px;right:16px;bottom:28px;text-align:center}
+  .buy .cta{width:100%;justify-content:center}
+  .size,.scroll{display:none}
+  .stage .veil{background:
+    linear-gradient(to bottom, rgba(20,12,5,.5) 0%, rgba(20,12,5,0) 14%),
+    linear-gradient(to top, rgba(20,12,5,.85) 0%, rgba(20,12,5,.55) 30%, rgba(20,12,5,0) 50%);}
+  .chapter .who{left:16px;right:16px;top:auto;bottom:206px;width:auto;transform:none}
+  .num{display:none}
+  .chapter h2{font-size:40px;margin-bottom:8px}
+  .tag{font-size:15px}
+  .chapter .notes{left:16px;right:16px;top:auto;bottom:92px;width:auto;transform:none;display:flex;gap:12px}
+  .notes h3{display:none}
+  .note{flex:1;padding:10px 0 0;border-bottom:0!important}
+  .note span{font-size:13px;line-height:1.35;display:block}
+  .chapter .go{left:16px;right:16px;bottom:24px;transform:none}
+  .chapter .go .cta{width:100%;justify-content:center}
+  .rail{left:16px;right:16px;bottom:auto;top:84px;gap:10px}
+  .rail button{flex:1;min-width:0;font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01s!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<nav class="fade">
+  <a class="logo" href="#" aria-label="FLOWN home">FLOWN</a>
+  <div class="links"><a href="#">Shop</a><a href="#scents">The scents</a><a href="#">Story</a><a href="#">Journal</a></div>
+  <a class="bag" href="#">Bag <b>0</b></a>
+</nav>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="fallback" role="img" aria-label="A FLOWN perfume bottle shaped like a frangipani flower, frosted glass with a blush-pink heart and a walnut cap, standing on grass in a field of pink and white cosmos at golden hour"></div>
+    <canvas id="heroGL" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="copy fade">
+      <div class="eyebrow">No. 01 &nbsp;/&nbsp; Frangipani</div>
+      <h1>Carried in<br>on the wind.</h1>
+      <p>Frangipani, pink pepper and sun-warmed grass, held in frosted glass shaped like the flower itself.</p>
+    </div>
+    <div class="buy fade">
+      <div class="size">Eau de parfum · 50 ml</div>
+      <a class="cta" href="#scents">Discover the scent <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="scroll fade" aria-hidden="true">Scroll</div>
+  </section>
+
+  <section class="scents" id="scents" aria-label="The three FLOWN scents">
+    <div class="stage">
+      <canvas id="stageGL" aria-hidden="true"></canvas>
+      <div class="veil" aria-hidden="true"></div>
+      <!-- 三款香水的文字由下面的 SCENTS 生成 -->
+      <div class="rail" role="tablist" aria-label="Choose a scent"></div>
+    </div>
+  </section>
+  <footer class="end">FLOWN</footer>
+</main>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<script>
+/* ================= 内容:三款香水 ================= */
+// 图片里瓶子的位置(原图坐标 0–1):body = 瓶身椭圆 [中心x, 中心y, 半宽, 半高],cap = 瓶盖方块 [中心x, 中心y, 半宽, 半高]
+// air = 这一款飘在空中的东西和比例
+const SCENTS=[
+  {num:'01',fam:'Floral',name:'Frangipani',tag:'Sunlit petals on warm skin.',accent:'#f6b3c2',
+   notes:[['Top','Pink pepper · Pear'],['Heart','Frangipani · Jasmine sambac'],['Base','White musk · Sun-warmed grass']],
+   wide:{src:'img/scent1.webp',body:[0.5,0.555,0.134,0.185],cap:[0.5,0.335,0.038,0.058]},
+   tall:{src:'img/scent1-tall.webp',body:[0.5,0.525,0.176,0.11],cap:[0.5,0.392,0.048,0.044]},
+   air:{pink:.62,leaf:.38}},
+  {num:'02',fam:'Woody',name:'Driftwood',tag:'Salt-bleached wood at golden hour.',accent:'#e9c793',
+   notes:[['Top','Bergamot · Cardamom'],['Heart','White hibiscus · Iris'],['Base','Cedar · Sandalwood · Vetiver']],
+   wide:{src:'img/scent2.webp',body:[0.497,0.627,0.094,0.19],cap:[0.5,0.405,0.034,0.054]},
+   tall:{src:'img/scent2-tall.webp',body:[0.5,0.575,0.14,0.127],cap:[0.5,0.425,0.048,0.046]},
+   air:{white:.42,mote:.58}},
+  {num:'03',fam:'Green',name:'Verdant',tag:'A secret garden after the rain.',accent:'#c9dd8f',
+   notes:[['Top','Green leaf · Lime'],['Heart','Green tea · Jasmine'],['Base','Oakmoss · Wet stone']],
+   wide:{src:'img/scent3.webp',body:[0.503,0.58,0.09,0.168],cap:[0.502,0.38,0.035,0.053]},
+   tall:{src:'img/scent3-tall.webp',body:[0.5,0.528,0.12,0.101],cap:[0.5,0.407,0.048,0.041]},
+   air:{leaf:.55,jasmine:.27,mote:.18}},
+];
+const HERO={wide:{src:'img/hero.webp',body:[.5,.592,.128,.208],cap:[.5005,.33,.040,.078]},
+            tall:{src:'img/hero-mobile.webp',body:[.501,.465,.198,.128],cap:[.502,.304,.059,.044]},
+            air:{pink:.62,leaf:.38}};
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DEBUG_MASK=location.hash==='#mask';       // 网址加 #mask 可以看瓶子保护区
+let W=1,H=1,DPR=1,ADPR=1;
+const isTall=()=>innerWidth/innerHeight<.8;
+
+/* ================= 风 ================= */
+// 慢慢起伏的阵风 + 鼠标划过、换香水时额外吹一阵;所有东西读同一个风
+const wind={v:.4,push:0};
+function hash(n){const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+function noise1(x){const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hash(i)*(1-u)+hash(i+1)*u}
+function stepWind(t){
+  const base=.35+.2*Math.sin(t*.00019), gust=Math.max(0,noise1(t*.0004)*1.5-.55);
+  wind.push*=.97; wind.v=base+gust+wind.push;
+}
+let mouseX=.5,mouseY=.5,lastMX=null;
+addEventListener('pointermove',e=>{
+  const x=e.clientX/innerWidth;
+  if(lastMX!==null) wind.push=Math.min(1.4,wind.push+Math.abs(x-lastMX)*4);
+  lastMX=x; mouseX=x; mouseY=e.clientY/innerHeight;
+},{passive:true});
+
+/* ================= 画面:WebGL 风吹 + 换景 ================= */
+// 一个 Plate 管一块画布和几张图。花跟风摆,瓶子那块不动;换景时旧景被风从左往右吹走,新景落进来,瓶子原地淡入淡出。
+const FS=`precision highp float;varying vec2 uv;
+uniform sampler2D tA,tB,mA,mB;uniform vec4 bodyA,capA,bodyB,capB;
+uniform float aspA,aspB,aspScr,t,w,mixv,zoom,dim,dbg;
+const float motion=0.;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float bottle(vec2 q,vec4 body,vec4 cap){
+  float b=1.-smoothstep(.92,1.22,length((q-body.xy)/body.zw));
+  vec2 c=abs(q-cap.xy)-cap.zw;
+  return max(b,1.-smoothstep(.0,.03,length(max(c,0.))+min(max(c.x,c.y),0.)));
+}
+vec2 toImg(vec2 u,float asp){vec2 s=u-.5;if(aspScr>asp)s.y*=asp/aspScr;else s.x*=aspScr/asp;return s+.5;}
+vec2 cam(vec2 q,vec4 body){return (q-body.xy)*zoom+body.xy;}   // 只有往下滑时的推近,平时画面不动
+// 一阵阵的风:风带从左往右扫过画面,每阵强弱不同;风过去后花往回弹一点
+float gustAt(vec2 q){
+  float ph=q.x*.8-q.y*.12-t*.00034;
+  float k=floor(ph),f=fract(ph);
+  float s=.3+.9*h(vec2(k,3.7));
+  float front=exp(-pow((f-.5)/.15,2.));
+  float back=exp(-pow((f-.34)/.11,2.));
+  return s*(front-.38*back);
+}
+// 用编号选图(0 = A,1 = B);直接把 sampler 当参数传,在有些显卡上会一直取到第一张
+vec3 img(float s,vec2 p){return s<.5?texture2D(tA,p).rgb:texture2D(tB,p).rgb;}
+float msk(float s,vec2 p){return s<.5?texture2D(mA,p).r:texture2D(mB,p).r;}
+vec3 shot(float sel,vec2 q,vec4 body,vec4 cap,vec2 extra,float calm){
+  q=cam(q,body);
+  float keep=bottle(q,body,cap);
+  float mv=msk(sel,clamp(q,0.,1.))*(1.-keep)*(1.-calm);      // 遮罩:只有花、叶、草能动
+  float tip=mix(1.,.55,smoothstep(.2,.95,q.y));                      // 越上面(花头)摆越大
+  float g=gustAt(q)*(1.+w*.9);
+  float ph=n(q*vec2(9.,7.))*6.283;
+  float flut=sin(t*.0045+ph)*(.06+.22*abs(g));                       // 花瓣在风里轻轻抖
+  float idle=sin(t*.0011+ph)*.08;                                     // 没风时几乎不动
+  vec2 off=vec2(-(g+flut+idle)*.0062*tip,(abs(g)*.22+flut*.25)*.003*tip)*mv*motion;   // motion=0:背景图本身不动,动的是前面 Blender 做的花
+  vec2 base=q+extra*(1.-keep);
+  vec2 sp=base+off;
+  sp=mix(base,sp,msk(sel,clamp(sp,0.,1.)));   // 取样点落在拱门、墙这些不动的地方,就不拉过来
+  sp=mix(sp,q,bottle(sp,body,cap));                    // 也不要拉到瓶子
+  vec3 col=img(sel,clamp(sp,0.,1.));
+  if(dbg>.5)col=mix(col,vec3(.15,.25,1.),(1.-mv)*.5);  // 调试:不动的地方染蓝
+  return col;
+}
+void main(){
+  vec2 qa=toImg(uv,aspA),qb=toImg(uv,aspB);
+  vec3 col;
+  if(mixv<.001){col=shot(0.,qa,bodyA,capA,vec2(0.),0.);}
+  else if(mixv>.999){col=shot(1.,qb,bodyB,capB,vec2(0.),0.);}
+  else{
+    // 换景:风扫过的前沿从左往右,把旧景吹走、新景落进来
+    float f=mixv*1.6-.3;
+    float e=uv.x*.9+(n(uv*vec2(3.,2.2)+t*.0002)-.5)*.38+(1.-uv.y)*.12;
+    float band=exp(-pow((e-f)/.14,2.));
+    float showB=1.-smoothstep(f-.1,f+.1,e);
+    vec3 ca=shot(0.,qa,bodyA,capA,vec2(-.08*band-.05*showB,.01*band),0.);
+    vec3 cb=shot(1.,qb,bodyB,capB,vec2(.05*band*(1.-showB),0.),0.);
+    vec3 sweep=mix(ca,cb,showB)+band*vec3(.07,.055,.04);
+    float kb=max(bottle(cam(qa,bodyA),bodyA,capA),bottle(cam(qb,bodyB),bodyB,capB));
+    float grain=n(uv*vec2(7.,5.)+3.)*.6+n(uv*vec2(23.,17.))*.3+n(uv*vec2(70.,50.))*.1;
+    float swap=smoothstep(grain-.12,grain+.12,smoothstep(.22,.78,mixv)*1.3-.15);
+    vec3 cross=mix(shot(0.,qa,bodyA,capA,vec2(0.),1.),shot(1.,qb,bodyB,capB,vec2(0.),1.),swap);
+    cross+=vec3(.06,.05,.04)*(1.-abs(swap*2.-1.))*step(.02,mixv);
+    col=mix(sweep,cross,kb);
+  }
+  gl_FragColor=vec4(col*dim,1.);
+}`;
+function Plate(canvas,shots){
+  const gl=canvas.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});
+  if(!gl) return null;
+  const sh=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,`attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}`));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U={};for(const k of ['tA','tB','mA','mB','bodyA','capA','bodyB','capB','aspA','aspB','aspScr','t','w','mixv','zoom','dim','dbg'])U[k]=gl.getUniformLocation(pr,k);
+  gl.uniform1i(U.tA,0);gl.uniform1i(U.tB,1);gl.uniform1i(U.mA,2);gl.uniform1i(U.mB,3);
+  const params=()=>{for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v)};
+  const slots=shots.map(()=>{
+    const mtex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,mtex);   // 遮罩没载到前:全部不动
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1,1,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array([0]));params();
+    return {tex:gl.createTexture(),mtex,asp:1,ok:false,info:null};
+  });
+  const loadImg=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
+  let orient='';
+  function load(){
+    const o=isTall()?'tall':'wide'; if(o===orient) return Promise.resolve(); orient=o;
+    return Promise.all(shots.map(async(s,i)=>{
+      let info=s[o], im=await loadImg(info.src);
+      if(!im && o==='tall'){info=s.wide; im=await loadImg(info.src);}      // 没有竖图就用横图
+      if(!im) return;
+      const sl=slots[i];
+      gl.bindTexture(gl.TEXTURE_2D,sl.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);params();
+      sl.asp=im.width/im.height;sl.info=info;sl.ok=true;
+      // 背景图现在完全不动(动的是前景影片),所以不再载入 -mask.png。要恢复背景摆动:把 FS 里的 motion 改回 1,并载入遮罩:
+      // const mk=await loadImg(info.src.replace('.webp','-mask.png')); if(mk){gl.bindTexture(gl.TEXTURE_2D,sl.mtex);gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,mk);params();}
+    }));
+  }
+  return {
+    ready:load(), reload:load, slots,
+    resize(){const s=Math.min(DPR,1.25,2000/W);canvas.width=Math.round(W*s);canvas.height=Math.round(H*s);gl.viewport(0,0,canvas.width,canvas.height);this.dirty=true},
+    draw(t,a,b,mixv,zoom=1,dim=1){
+      const A=slots[a],B=slots[b]; if(!A.ok||!B.ok) return;
+      // 背景图本身不动:画面参数没变、也不在换景中间,就不用重画
+      const key=`${a},${b},${mixv.toFixed(4)},${zoom.toFixed(4)},${dim.toFixed(4)},${A.info.src},${B.info.src}`;
+      if(key===this.lastKey && !this.dirty && (mixv<.001||mixv>.999)) return;
+      this.lastKey=key; this.dirty=false;
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A.tex);
+      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,B.tex);
+      gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,A.mtex);
+      gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,B.mtex);
+      gl.uniform4f(U.bodyA,...A.info.body);gl.uniform4f(U.capA,...A.info.cap);
+      gl.uniform4f(U.bodyB,...B.info.body);gl.uniform4f(U.capB,...B.info.cap);
+      gl.uniform1f(U.aspA,A.asp);gl.uniform1f(U.aspB,B.asp);gl.uniform1f(U.aspScr,W/H);
+      gl.uniform1f(U.t,t);gl.uniform1f(U.w,reduce?0:wind.push);gl.uniform1f(U.mixv,mixv);   // w:平时只有固定的阵风,鼠标划过、换款时再加强
+      gl.uniform1f(U.zoom,zoom);gl.uniform1f(U.dim,dim);gl.uniform1f(U.dbg,DEBUG_MASK?1:0);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+  };
+}
+
+/* ================= 空中飘的东西 ================= */
+const air=document.getElementById('air'), ac=air.getContext('2d');
+const P=[];
+const PINK=[['#f7c6d0','#ec8fa6'],['#fff4ec','#f3d2c8'],['#f9b8a2','#ef7f63'],['#f5a9bd','#e06f8e']];
+const LEAF=[['#b9c96a','#6f8a2e'],['#93ad4c','#4e6a22'],['#d9c26a','#9a8a35'],['#7f9a3e','#3f5718']];
+const CREAM=[['#fff8ee','#eedcc4'],['#fbf0e2','#e3cba9']];
+function rnd(a,b){return a+Math.random()*(b-a)}
+function pickKind(mix){let r=Math.random(),s=0;for(const k in mix){s+=mix[k];if(r<=s)return k}return Object.keys(mix)[0]}
+function spawn(mix,opts={}){
+  const kind=pickKind(mix), z=Math.random();
+  const p={kind,z,x:opts.x??-rnd(30,140),y:opts.y??rnd(.02,.75)*H,
+    size:(12+z*z*52)*Math.min(W,1700)/1400*(kind==='mote'?.35:kind==='jasmine'?.7:1),
+    vx:(opts.vx??rnd(.5,1))*(.45+z), vy:rnd(-.1,.3), rot:rnd(0,6.28), vr:rnd(-.025,.025),
+    flip:rnd(0,6.28), vf:rnd(.012,.04), ph:rnd(0,6.28), life:1, ti:Math.random()*4|0};
+  if(kind==='mote'){p.vx*=.35;p.vy=rnd(-.15,.05)}
+  P.push(p); return p;
+}
+// 花瓣、叶子先画成小图(连模糊一起)存起来,之后每帧只是贴图、转角度。
+// 以前每帧对每片花瓣做模糊,一帧要几百毫秒,翻页就卡。
+const SPR=160, SR=48;                         // 小图边长、图里花瓣的「半径」
+const BLURS=[0,1.5,3,6,10];                   // 预先做好的几级模糊(小图里的像素)
+const sprites=new Map();
+function paintShape(c,kind,ti,front){
+  const r=SR;
+  if(kind==='jasmine'){
+    c.fillStyle='#fffaf2';
+    for(let i=0;i<5;i++){c.rotate(1.2566);c.beginPath();c.ellipse(r*.32,0,r*.3,r*.12,0,0,6.283);c.fill()}
+    c.fillStyle='#f2d36b';c.beginPath();c.arc(0,0,r*.08,0,6.283);c.fill();return;
+  }
+  if(kind==='leaf'){
+    const t=LEAF[ti%LEAF.length], rr=r*1.15, g=c.createLinearGradient(0,-rr*.3,0,rr*.3);
+    g.addColorStop(0,front?t[0]:t[1]);g.addColorStop(1,front?t[1]:t[0]);
+    c.fillStyle=g;c.beginPath();c.moveTo(-rr*.55,0);
+    c.bezierCurveTo(-rr*.2,-rr*.34,rr*.3,-rr*.3,rr*.6,0);c.bezierCurveTo(rr*.3,rr*.3,-rr*.2,rr*.34,-rr*.55,0);c.fill();
+    c.globalAlpha=.5;c.strokeStyle=t[1];c.lineWidth=Math.max(.6,rr*.03);
+    c.beginPath();c.moveTo(-rr*.62,0);c.quadraticCurveTo(0,-rr*.03,rr*.55,0);c.stroke();return;
+  }
+  if(kind==='white'){                // 木质款:奶油色宽花瓣(木槿)
+    const t=CREAM[ti%CREAM.length], g=c.createLinearGradient(-r*.5,0,r*.6,0);
+    g.addColorStop(0,'#f1d79a');g.addColorStop(.35,t[0]);g.addColorStop(1,front?t[0]:t[1]);
+    c.fillStyle=g;c.beginPath();c.moveTo(-r*.5,0);
+    c.bezierCurveTo(-r*.15,-r*.5,r*.6,-r*.55,r*.6,0);c.bezierCurveTo(r*.6,r*.4,-r*.1,r*.35,-r*.5,0);c.fill();return;
+  }
+  const t=PINK[ti%PINK.length], g=c.createLinearGradient(-r*.5,0,r*.55,0);   // 波斯菊花瓣:窄根宽头,三个小齿
+  g.addColorStop(0,t[1]);g.addColorStop(.55,t[0]);g.addColorStop(1,front?t[0]:t[1]);
+  c.fillStyle=g;c.beginPath();c.moveTo(-r*.5,0);
+  c.bezierCurveTo(-r*.2,-r*.12,r*.25,-r*.34,r*.5,-r*.3);
+  c.lineTo(r*.56,-r*.14);c.lineTo(r*.5,-r*.06);c.lineTo(r*.58,r*.04);c.lineTo(r*.5,r*.12);c.lineTo(r*.54,r*.24);
+  c.bezierCurveTo(r*.25,r*.3,-r*.2,r*.12,-r*.5,0);c.fill();
+}
+function sprite(kind,ti,front,bl){
+  const key=kind+ti+front+bl; let cv=sprites.get(key);
+  if(!cv){
+    cv=document.createElement('canvas');cv.width=cv.height=SPR;
+    const c=cv.getContext('2d');c.translate(SPR/2,SPR/2);
+    if(BLURS[bl]) c.filter=`blur(${BLURS[bl]}px)`;
+    paintShape(c,kind,ti,front);sprites.set(key,cv);
+  }
+  return cv;
+}
+function blurPx(z){return z>.72?(z-.72)*18:(z<.25?1.2:0)}
+function drawP(p,t){
+  if(p.kind==='mote'){       // 光尘:一闪一闪的暖色小光点(本来就便宜,照旧)
+    ac.save();ac.translate(p.x,p.y);
+    const tw=.5+.5*Math.sin(t*.003+p.ph), r=p.size*(1.5+tw);
+    const g=ac.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(255,226,170,${.55*tw+.15})`);g.addColorStop(1,'rgba(255,226,170,0)');
+    ac.fillStyle=g;ac.beginPath();ac.arc(0,0,r,0,6.283);ac.fill();ac.restore();return;
+  }
+  const fl=Math.cos(p.flip), k=p.size/SR;
+  const want=blurPx(p.z)/k;                   // 换算成小图里要的模糊
+  let bl=0;for(let i=1;i<BLURS.length;i++) if(Math.abs(BLURS[i]-want)<Math.abs(BLURS[bl]-want)) bl=i;
+  const img=sprite(p.kind,p.ti,fl>0,bl);
+  ac.save();ac.translate(p.x,p.y);ac.rotate(p.rot);
+  ac.scale(k,k*Math.max(p.kind==='jasmine'?.3:.1,Math.abs(fl)));
+  ac.globalAlpha=(.45+.5*p.z)*p.life;
+  ac.drawImage(img,-SPR/2,-SPR/2);
+  ac.restore();
+}
+let airMix=HERO.air, fallV=0;
+function stepAir(dt,t){
+  const want=W<760?11:20;
+  while(P.length<want) spawn(airMix,{x:t<1500?rnd(-.1,1.05)*W:undefined});
+  ac.setTransform(ADPR,0,0,ADPR,0,0);ac.clearRect(0,0,W,H);
+  for(let i=P.length-1;i>=0;i--){
+    const p=P[i],k=dt*.06, heavy=p.kind==='leaf'?.8:1;
+    p.x+=p.vx*(.5+wind.v*1.7)*k*heavy;
+    p.y+=(p.vy+(p.kind==='leaf'?.18:0)+Math.sin(t*.0012+p.ph)*.35)*k + fallV*(.4+p.z*.9)*dt;  // 往下滑时一起往下落
+    p.rot+=p.vr*(1+wind.v)*k; p.flip+=p.vf*(1+wind.v)*k;
+    if(p.x>W+140||p.y>H+90||p.y<-160){P.splice(i,1);continue}
+    drawP(p,t);
+  }
+}
+function gust(mix,n){              // 换香水时,新香水的东西被一阵风吹进来
+  for(let i=0;i<n;i++) spawn(mix,{x:-rnd(20,W*.35),y:rnd(.05,.9)*H,vx:rnd(1.6,2.8)});
+  wind.push=Math.min(1.6,wind.push+.9);
+}
+
+/* ================= 第二屏:文字 ================= */
+const stage=document.querySelector('.stage'), scentsEl=document.getElementById('scents'), rail=document.querySelector('.rail');
+const chapters=SCENTS.map((s,i)=>{
+  const el=document.createElement('article');el.className='chapter';el.setAttribute('aria-label',`No. ${s.num} ${s.name}`);
+  el.innerHTML=`<div class="who"><div class="num" aria-hidden="true">${s.num}</div><div class="fam">No. ${s.num} &nbsp;/&nbsp; ${s.fam}</div>
+    <h2>${s.name}</h2><p class="tag">${s.tag}</p></div>
+    <div class="notes"><h3>The notes</h3>${s.notes.map(([k,v])=>`<div class="note"><b>${k}</b><span>${v}</span></div>`).join('')}</div>
+    <div class="go"><a class="cta" href="#">Discover ${s.name} <span aria-hidden="true">→</span></a></div>`;
+  stage.insertBefore(el,rail);
+  const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<span>${s.num} ${s.name}</span><i></i>`;
+  b.addEventListener('click',()=>goTo(i));rail.appendChild(b);
+  return {el,who:el.querySelector('.who'),notes:[...el.querySelectorAll('.note')],head:el.querySelector('.notes h3'),go:el.querySelector('.go'),btn:b};
+});
+// 滑动位置 → 第几款(带小数):每款停一段,中间一段换景
+const STOPS=[[0,.20,0],[.20,.40,1],[.40,.60,1],[.60,.80,2],[.80,1,2]];
+function chapterAt(p){
+  if(p<=.20) return 0;
+  if(p<.40) return smooth((p-.20)/.20);
+  if(p<=.60) return 1;
+  if(p<.80) return 1+smooth((p-.60)/.20);
+  return 2;
+}
+function smooth(x){return x*x*(3-2*x)}
+// 第二屏的滑动范围:先用一屏的距离淡入,剩下的距离换三款
+function range(){const start=scentsEl.offsetTop+H, len=scentsEl.offsetHeight-2*H; return {start,len}}
+function sectionProgress(){
+  const {start,len}=range(), r=scentsEl.getBoundingClientRect();
+  const enter=Math.min(1,Math.max(0,(scrollY-scentsEl.offsetTop)/H));
+  return {p:Math.min(1,Math.max(0,(scrollY-start)/len)), enter, top:r.top, bottom:r.bottom};
+}
+const AT=[.10,.50,.90];                       // 三款各自停的位置(在换款那段距离里的比例)
+function chapterY(i){const {start,len}=range();return start+len*AT[i]}
+// 自己做的平滑滑动:知道什么时候滑完,滑的时候吃掉多余的滚动
+let gliding=false, glideRaf=null;
+function glideTo(y,dur=800){
+  cancelAnimationFrame(glideRaf);
+  if(reduce){scrollTo(0,y);return}
+  const y0=scrollY,t0=performance.now(); gliding=true;
+  const step=now=>{
+    const k=Math.min(1,(now-t0)/dur), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+    scrollTo(0,y0+(y-y0)*e);
+    if(k<1) glideRaf=requestAnimationFrame(step);
+    else {gliding=false; glideEnd=performance.now();}
+  };
+  glideRaf=requestAnimationFrame(step);
+}
+function goTo(i){glideTo(chapterY(i))}
+// 现在在哪一区:'enter' = 第一屏到第一款之间;'stage' = 三款之间;null = 其他地方(正常滚动)
+function zone(){
+  const y=scrollY, y0=chapterY(0), y2=chapterY(2);
+  if(y>=scentsEl.offsetTop-2 && y<y0-2) return 'enter';
+  if(y>=y0-2 && y<=y2+2) return 'stage';
+  return null;
+}
+function nearest(){return Math.round(chapterAt(sectionProgress().p))}
+// 往 dir 方向走一步(一次只换一款);回传 false 表示让浏览器正常滚动
+function stepScroll(dir){
+  const z=zone(); if(!z) return false;
+  if(z==='enter'){ if(dir>0) goTo(0); else glideTo(scentsEl.offsetTop); return true; }
+  const i=nearest(), t=i+dir;
+  if(t>2) return false;                               // 第三款再往下:正常滚到页尾
+  if(t<0){ glideTo(scentsEl.offsetTop); return true; } // 第一款再往上:回到第一屏
+  goTo(t); return true;
+}
+// 滚轮 / 触控板:在三款这一段,滚动完全由页面接管(浏览器自己不挪页面,就不会被拉回来、一弹一弹)。
+// 一次手势只换一款:连续的滚动事件(含惯性)算同一次;停 200ms 以上,或惯性中突然又加速,才算新的一次。
+let lastWheel=0, lastAbs=0, used=false, acc=0, glideEnd=0, lastInput=0;
+addEventListener('wheel',e=>{
+  const now=performance.now(), gap=now-lastWheel, a=Math.abs(e.deltaY);
+  lastWheel=now; lastInput=now;
+  if(gap>200 || (!gliding && used && now-glideEnd>150 && a>lastAbs*1.8+8)){ used=false; acc=0; }
+  lastAbs=a;
+  const z=zone(); if(!z) return;                     // 不在三款这一段:正常滚动
+  const dir=Math.sign(e.deltaY); if(!dir) return;
+  if(z==='stage' && !gliding && !used && nearest()===2 && dir>0) return;   // 第三款再往下:放手给浏览器,滚到页尾
+  e.preventDefault();
+  if(gliding || used) return;
+  acc+=e.deltaY;
+  if(Math.abs(acc)>=24){ used=true; acc=0; stepScroll(Math.sign(e.deltaY)); }
+},{passive:false});
+// 手机:手指往上或往下划一次,换一款
+let touchY=null, touchDir=0;
+addEventListener('touchstart',e=>{touchY=e.touches[0].clientY;touchDir=0;lastInput=performance.now()},{passive:true});
+addEventListener('touchmove',e=>{
+  if(touchY===null) return;
+  const dy=touchY-e.touches[0].clientY; touchDir=Math.sign(dy)||touchDir; lastInput=performance.now();
+  const z=zone(); if(!z) return;
+  if(z==='stage' && nearest()===2 && dy>0 && !gliding) return;   // 最后一款往下:让它正常滚
+  e.preventDefault();
+},{passive:false});
+addEventListener('touchend',e=>{
+  if(touchY===null) return;
+  const dy=touchY-(e.changedTouches[0]?.clientY??touchY); touchY=null;
+  if(gliding||Math.abs(dy)<36) return;
+  stepScroll(Math.sign(dy));
+},{passive:true});
+// 「Discover the scent」「The scents」:直接滑到第一款
+document.querySelectorAll('a[href="#scents"]').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();goTo(0)}));
+// 键盘:↓ / PageDown / 空白键 往下一款,↑ / PageUp 往上一款
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea,select')) return;
+  const dir={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1}[e.key]; if(!dir) return;
+  if(gliding){ if(zone()) e.preventDefault(); return; }
+  if(stepScroll(e.shiftKey&&e.key===' '?-1:dir)) e.preventDefault();
+});
+let cur=0, lastChapter=0;
+function updateText(c,enter=1){
+  const inK=Math.max(0,Math.min(1,(enter-.55)/.45));           // 第二屏淡入后段才出字
+  chapters.forEach((ch,i)=>{
+    const d=c-i, pres=Math.max(0,1-Math.abs(d)*2.4)*inK;      // 1 = 正在这一款
+    const dir=d>0?-1:1;                                          // 往上离开 / 从下面进来
+    ch.el.style.visibility=pres<=0?'hidden':'visible';
+    ch.who.style.opacity=pres; ch.who.style.translate=`0 ${(1-pres)*30*dir}px`;
+    ch.head.style.opacity=pres;
+    ch.notes.forEach((n,j)=>{const q=Math.max(0,Math.min(1,pres*1.6-j*.25));n.style.opacity=q;n.style.translate=`${(1-q)*24}px 0`;});
+    ch.go.style.opacity=pres; ch.go.style.pointerEvents=pres>.6?'auto':'none';
+    const fill=Math.max(0,Math.min(1,1-Math.abs(d)));
+    ch.btn.querySelector('i').style.setProperty('--fill',fill.toFixed(3));
+    ch.btn.setAttribute('aria-current',Math.round(c)===i?'true':'false');
+  });
+  const k=Math.round(c);
+  if(k!==lastChapter){ document.documentElement.style.setProperty('--accent',SCENTS[k].accent); lastChapter=k; }
+}
+
+/* ================= 前景的花(影片) ================= */
+// Safari 播 HEVC 透明影片,其他浏览器播 WebM 透明影片;看不到的影片暂停,省电
+const isSafari=/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+function makeFG(set,side,parent,eager=true){
+  const v=document.createElement('video');
+  v.className=`fg ${side}`; v.muted=true; v.loop=true; v.playsInline=true; v.preload=eager?'auto':'none';   // 第二屏的影片等快看到才下载
+  v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
+  v.src=`video/${set}-${side}.${isSafari?'mp4':'webm'}`;
+  parent.appendChild(v); return v;
+}
+function fgShow(v,o){
+  o=Math.max(0,Math.min(1,o));
+  if(Math.abs((+v.style.opacity||0)-o)>.004) v.style.opacity=o.toFixed(3);
+  if(o>.01 && v.paused && !reduce) v.play().catch(()=>{});
+  if(o<=.01 && !v.paused) v.pause();
+}
+const heroFG=['left','right'].map(sd=>makeFG('cosmos',sd,document.getElementById('hero')));
+const FG_SETS=['cosmos','drift','verdant'];
+const stageFG=FG_SETS.map((set,i)=>['left','right'].map(sd=>makeFG(set,sd,document.querySelector('.stage'),i===0)));
+// 进到第二屏后,把下一款的影片先载好
+function prefetchFG(i){ if(stageFG[i]) for(const v of stageFG[i]) if(v.preload!=='auto'){v.preload='auto';v.load();} }
+// 第一屏的花放在暗罩下面,跟画面同一层光
+for(const v of heroFG) v.style.zIndex=2;
+
+/* ================= 版面、滑动、主循环 ================= */
+const heroEl=document.getElementById('hero');
+const heroPlate=Plate(document.getElementById('heroGL'),[HERO]);
+const stagePlate=Plate(document.getElementById('stageGL'),SCENTS);
+function setFallback(){document.querySelector('.fallback').style.backgroundImage=`url(${(isTall()?HERO.tall:HERO.wide).src})`}
+function layout(){
+  W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);DPR=Math.min(devicePixelRatio||1,2);
+  ADPR=Math.min(DPR,1.5); air.width=Math.round(W*ADPR);air.height=Math.round(H*ADPR);   // 花瓣画布不用到 2 倍
+  for(const pl of [heroPlate,stagePlate]) if(pl){pl.resize();pl.reload();}
+  setFallback();
+}
+let lastY=scrollY, scrollV=0, idle=null, snapping=false;
+addEventListener('scroll',()=>{
+  const d=scrollY-lastY;lastY=scrollY;scrollV+=d;
+  clearTimeout(idle);
+  idle=setTimeout(()=>{                       // 停下 220ms 还在换景中间,就滑到最近的一款(拖滚动条的时候)
+    if(gliding || performance.now()-lastInput<450) return;   // 用滚轮、触控板、手指时不插手;只在拖滚动条后对齐
+    const {p,enter}=sectionProgress();
+    if(enter>0&&enter<1){ if(enter<.5) glideTo(scentsEl.offsetTop); else goTo(0); return; }   // 停在两屏交接:滑到近的那一屏
+    if(p<=0||p>=1) return;
+    const inTrans=(p>.20&&p<.40)||(p>.60&&p<.80); if(!inTrans) return;
+    const c=chapterAt(p); goTo(Math.round(c));
+  },220);
+},{passive:true});
+let last=performance.now(), wasIn='hero';
+function frame(t){
+  const dt=Math.min(50,Math.max(0,t-last)); last=t;
+  stepWind(t);
+  // 往下滑的速度 → 花瓣下落速度(慢慢回到 0)
+  fallV+=(Math.max(-.6,Math.min(2.2,scrollV/Math.max(dt,1)))-fallV)*.18; scrollV=0;
+  const sp=sectionProgress();
+  const target=chapterAt(sp.p);
+  cur+=(target-cur)*(reduce?1:.12);
+  if(Math.abs(target-cur)<.0005) cur=target;
+  try{
+    // 第一屏:还看得到才画;往下滑时慢慢推近、变暗
+    const hp=sp.enter, ease=smooth(hp);
+    if(heroPlate && hp<1) heroPlate.draw(t,0,0,0,1-hp*.08,1-hp*.35);
+    stage.style.opacity=ease.toFixed(3);
+    stage.style.visibility=hp>0?'visible':'hidden';
+    // 第二屏:进到画面才画
+    if(stagePlate && hp>0 && sp.bottom>0){
+      const a=Math.min(1,Math.floor(cur)), m=Math.min(1,Math.max(0,cur-a));
+      stagePlate.draw(t,a,Math.min(2,a+1),m);
+    }
+    updateText(cur,hp);
+    for(const v of heroFG) fgShow(v,1-hp);
+    stageFG.forEach((pair,i)=>{const pres=Math.max(0,1-Math.abs(cur-i)*1.7)*Math.min(1,hp*1.4); for(const v of pair) fgShow(v,pres);});
+    if(hp>.3){ prefetchFG(Math.min(2,Math.round(cur)+1)); }
+    heroEl.style.setProperty('--out',Math.max(0,1-hp*2.5).toFixed(3));
+    // 空中飘的东西跟着现在看的地方换
+    const where=sp.enter<.5?'hero':String(Math.round(cur));
+    if(where!==wasIn){
+      airMix=where==='hero'?HERO.air:SCENTS[+where].air;
+      if(where!=='hero' && wasIn!=='hero') gust(airMix,W<760?8:14);
+      wasIn=where;
+    }
+    if(!reduce) stepAir(dt,t);
+  }catch(e){console.error(e)}
+  if(!reduce) requestAnimationFrame(frame);
+}
+layout();
+Promise.all([heroPlate?heroPlate.ready:0]).then(()=>{
+  frame(performance.now());
+  setTimeout(()=>document.body.classList.add('ready'),60);
+});
+if(reduce) addEventListener('scroll',()=>frame(performance.now()),{passive:true});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();if(reduce)frame(performance.now())},120)});
+</script>
+<a href="/#work" aria-label="返回 Studio Inkwell" title="Studio Inkwell" style="position:fixed;left:0;top:44%;z-index:99999;display:flex;align-items:center;justify-content:center;width:30px;height:44px;border-radius:0 22px 22px 0;background:rgba(255,253,251,.85);color:#2a1519;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">←</a>
+</body>
+</html>

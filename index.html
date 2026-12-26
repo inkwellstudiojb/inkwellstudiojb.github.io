@@ -318,6 +318,11 @@ html.lb-open,html.anim:not(.go){overflow:hidden}
 #lb .lbc{display:flex;align-items:baseline;gap:14px;color:var(--paper);text-align:center;flex-wrap:wrap;justify-content:center}
 #lb .lbc h3{margin:0;font:400 clamp(1.2rem,2vw,1.8rem)/1.1 "ZCOOL KuaiLe","PingFang SC",sans-serif;font-synthesis:none}
 html[lang=en] #lb .lbc h3{font:600 clamp(1.1rem,1.8vw,1.6rem)/1.1 Outfit,sans-serif}
+#lb .lbplay,.wcard .wplay{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#FFFDFB;font:600 .95rem/1 Outfit,"PingFang SC",sans-serif;text-decoration:none}
+#lb .lbplay{background:#FFFDFB;color:var(--ink)}
+#lb .lbplay[hidden]{display:none}
+.wcard .wplay{margin-top:10px;align-self:flex-start}
+.wcard.uicard{position:relative;z-index:60}
 #lb .lbc p{margin:0;font:400 clamp(.85rem,1.1vw,1rem)/1.4 Outfit,"PingFang SC",sans-serif;opacity:.85}
 #lb .lbn{font:600 .85rem/1 Outfit,sans-serif;opacity:.75}
 #lb button{position:absolute;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font:600 20px/1 Outfit,sans-serif;cursor:pointer}
@@ -439,11 +444,12 @@ footer.foot a{color:inherit}
   <div class="whead">
     <h2 data-zh="我们做过的&#10;东西。" data-en="Things we've&#10;made.">我们做过的
 东西。</h2>
-    <p data-zh="后台、网站都有；营销的案例还没有，有成绩再放。" data-en="Back offices and websites so far. Marketing cases come once there are results.">后台、网站都有；营销的案例还没有，有成绩再放。</p>
+    <p data-zh="后台、网站、UI 都有；网站和 UI 可以直接上手玩。营销的案例还没有，有成绩再放。" data-en="Back offices, websites and UI so far; the websites and UI are playable. Marketing cases come once there are results.">后台、网站、UI 都有；网站和 UI 可以直接上手玩。营销的案例还没有，有成绩再放。</p>
   </div>
   <div class="tabs" role="tablist">
     <button class="tab on" type="button" role="tab" data-cat="back" data-zh="后台" data-en="Back office">后台</button>
     <button class="tab" type="button" role="tab" data-cat="web" data-zh="网站" data-en="Websites">网站</button>
+    <button class="tab" type="button" role="tab" data-cat="ui" data-zh="UI 设计" data-en="UI design">UI 设计</button>
     <button class="tab soon" type="button" role="tab" data-cat="mkt" data-zh="营销" data-en="Marketing">营销</button>
   </div>
   <div class="wgrid" id="wgrid"><article class="wcard" data-cat="back" style="--r:-1.2deg"><i class="tape"></i><span class="stamp" data-zh="真实案例" data-en="Real project">真实案例</span><img src="assets-work/cw.webp" width="880" height="550" loading="lazy" decoding="async" alt="CreamWorks — Marketing agency back office"><h3 data-zh="CreamWorks" data-en="CreamWorks">CreamWorks</h3><p data-zh="营销公司后台" data-en="Marketing agency back office">营销公司后台</p></article><article class="wcard" data-cat="back" style="--r:.9deg"><i class="tape"></i><span class="stamp" data-zh="真实案例" data-en="Real project">真实案例</span><img src="assets-work/ink.webp" width="880" height="550" loading="lazy" decoding="async" alt="Inkwell Admin — Our own client intake back office"><h3 data-zh="Inkwell 后台" data-en="Inkwell Admin">Inkwell 后台</h3><p data-zh="我们自己的接案后台" data-en="Our own client intake back office">我们自己的接案后台</p></article><article class="wcard" data-cat="back" style="--r:-.7deg"><i class="tape"></i><span class="stamp" data-zh="真实案例" data-en="Real project">真实案例</span><img src="assets-work/inred.webp" width="880" height="550" loading="lazy" decoding="async" alt="In-Red — Back office for a salon chain"><h3 data-zh="In-Red" data-en="In-Red">In-Red</h3><p data-zh="多间分店的美发院后台" data-en="Back office for a salon chain">多间分店的美发院后台</p></article><article class="wcard" data-cat="back" style="--r:1.1deg"><i class="tape"></i><img src="assets-work/selat.webp" width="880" height="550" loading="lazy" decoding="async" alt="Wholesale back office — Food packaging wholesale"><h3 data-zh="批发贸易后台" data-en="Wholesale back office">批发贸易后台</h3><p data-zh="餐饮包装批发" data-en="Food packaging wholesale">餐饮包装批发</p></article><article class="wcard" data-cat="back" style="--r:-.9deg"><i class="tape"></i><img src="assets-work/tepian.webp" width="880" height="550" loading="lazy" decoding="async" alt="Holiday-home back office — Holiday-home management"><h3 data-zh="民宿代管后台" data-en="Holiday-home back office">民宿代管后台</h3><p data-zh="民宿代管" data-en="Holiday-home management">民宿代管</p></article><article class="wcard" data-cat="web" style="--r:1deg"><i class="tape"></i><img src="assets-work/flown.webp" width="880" height="550" loading="lazy" decoding="async" alt="FLOWN — Perfume brand website"><h3 data-zh="FLOWN" data-en="FLOWN">FLOWN</h3><p data-zh="香水品牌网站" data-en="Perfume brand website">香水品牌网站</p></article><article class="wcard" data-cat="web" style="--r:1deg"><i class="tape"></i><img src="assets-work/coincide.webp" width="880" height="550" loading="lazy" decoding="async" alt="Coincide — Used camera shop website"><h3 data-zh="Coincide" data-en="Coincide">Coincide</h3><p data-zh="二手相机店网站" data-en="Used camera shop website">二手相机店网站</p></article><article class="wcard" data-cat="web" style="--r:-1deg"><i class="tape"></i><img src="assets-work/mudroom.webp" width="880" height="550" loading="lazy" decoding="async" alt="Mudroom — Dog supply shop website"><h3 data-zh="Mudroom" data-en="Mudroom">Mudroom</h3><p data-zh="宠物用品店网站" data-en="Dog supply shop website">宠物用品店网站</p></article><article class="wcard" data-cat="web" style="--r:0.8deg"><i class="tape"></i><img src="assets-work/underfoot.webp" width="880" height="550" loading="lazy" decoding="async" alt="Underfoot Farm — Farm produce box website"><h3 data-zh="Underfoot Farm" data-en="Underfoot Farm">Underfoot Farm</h3><p data-zh="农场订菜网站" data-en="Farm produce box website">农场订菜网站</p></article><article class="wcard" data-cat="web" style="--r:-0.9deg"><i class="tape"></i><img src="assets-work/inkflower.webp" width="880" height="550" loading="lazy" decoding="async" alt="Inkwell Flower — Flower workshop website"><h3 data-zh="Inkwell Flower" data-en="Inkwell Flower">Inkwell Flower</h3><p data-zh="花艺工作坊网站" data-en="Flower workshop website">花艺工作坊网站</p></article><article class="wcard empty" data-cat="mkt" hidden><p data-zh="还没有营销案例。有成绩了再放在这里。" data-en="No marketing cases yet. We'll add them here once there are results.">还没有营销案例。有成绩了再放在这里。</p></article></div>
@@ -480,7 +486,7 @@ footer.foot a{color:inherit}
   <button class="lbp" type="button" aria-label="上一张 / Previous">←</button>
   <button class="lbnx" type="button" aria-label="下一张 / Next">→</button>
   <div class="lbf"><img alt=""></div>
-  <div class="lbc"><h3 data-zh="" data-en=""></h3><p data-zh="" data-en=""></p><span class="lbn"></span></div>
+  <div class="lbc"><h3 data-zh="" data-en=""></h3><p data-zh="" data-en=""></p><span class="lbn"></span><a class="lbplay" data-zh="上手玩 ↗" data-en="Play with it ↗" target="_blank" rel="noopener" hidden>上手玩 ↗</a></div>
 </div>
 <script>
 (() => {
@@ -500,6 +506,12 @@ const WORKS = [
 const grid = document.getElementById('wgrid');
 grid.innerHTML = WORKS.map(w => `<article class="wcard" data-cat="${w.cat}" style="--r:${w.r}deg"><i class="tape"></i>${w.stamp ? '<span class="stamp" data-zh="真实案例" data-en="Real project">真实案例</span>' : ''}<img src="assets-work/${w.id}.webp" width="880" height="550" loading="lazy" decoding="async" alt="${w.n[1]} — ${w.k[1]}"><h3 data-zh="${w.n[0]}" data-en="${w.n[1]}">${w.n[0]}</h3><p data-zh="${w.k[0]}" data-en="${w.k[1]}">${w.k[0]}</p></article>`).join('') +
   `<article class="wcard empty" data-cat="mkt" hidden><p data-zh="还没有营销案例。有成绩了再放在这里。" data-en="No marketing cases yet. We'll add them here once there are results.">还没有营销案例。有成绩了再放在这里。</p></article>`;
+grid.querySelectorAll('.wcard[data-cat="web"]').forEach((c, i) => {
+  const a = document.createElement('a'); a.className = 'wplay'; a.dataset.zh = '上手玩 ↗'; a.dataset.en = 'Play with it ↗'; a.textContent = a.dataset[document.documentElement.lang === 'en' ? 'en' : 'zh'];
+  a.href = `play/${WORKS.filter(w => w.cat === 'web')[i].id}/`; a.target = '_blank'; a.rel = 'noopener';
+  a.addEventListener('click', e => e.stopPropagation()); a.addEventListener('keydown', e => e.stopPropagation()); c.appendChild(a);
+});
+grid.insertAdjacentHTML('beforeend', '<article class="wcard uicard" data-cat="ui" style="--r:-.8deg" hidden><i class="tape"></i><img src="assets-work/ui.webp" width="880" height="550" loading="lazy" decoding="async" alt="UI design — slide buttons"><h3 data-zh="实物滑动按钮" data-en="Tactile slide buttons">实物滑动按钮</h3><p data-zh="拉链、投币、橡皮、火柴、撕票、露珠" data-en="Zip, coin, eraser, match, ticket, dewdrop">拉链、投币、橡皮、火柴、撕票、露珠</p><a class="wplay" href="ui/" data-zh="上手玩 ↗" data-en="Play with it ↗">上手玩 ↗</a></article>');
 const cards = [...grid.children], tabs = [...document.querySelectorAll('.tab')];
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 }) : null;
 const show = cat => {
@@ -515,11 +527,12 @@ const openLb = (id, card) => {
   cur = id; ci = 0; opener = card; const w = WORKS.find(x => x.id === id);
   lbH.dataset.zh = w.n[0]; lbH.dataset.en = w.n[1]; lbP.dataset.zh = w.k[0]; lbP.dataset.en = w.k[1];
   const en = document.documentElement.lang === 'en'; lbH.textContent = lbH.dataset[en ? 'en' : 'zh']; lbP.textContent = lbP.dataset[en ? 'en' : 'zh'];
+  const play = lb.querySelector('.lbplay'); play.hidden = w.cat !== 'web'; if (w.cat === 'web') play.href = `play/${id}/`; play.textContent = play.dataset[en ? 'en' : 'zh'];
   lbImg.alt = lbH.textContent; setImg(); lb.classList.add('open'); document.documentElement.classList.add('lb-open'); lb.querySelector('.lbx').focus();
 };
 const closeLb = () => { lb.classList.remove('open'); document.documentElement.classList.remove('lb-open'); lbImg.removeAttribute('src'); if (opener) opener.focus(); };
 const stepLb = d => { ci = (ci + d + 4) % 4; setImg(); };
-cards.forEach(c => { if (c.classList.contains('empty')) return; const id = WORKS[cards.indexOf(c)].id; c.tabIndex = 0; c.setAttribute('role', 'button'); c.addEventListener('click', () => openLb(id, c)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(id, c); } }); });
+cards.forEach(c => { if (c.classList.contains('empty') || c.classList.contains('uicard')) return; const id = WORKS[cards.indexOf(c)].id; c.tabIndex = 0; c.setAttribute('role', 'button'); c.addEventListener('click', () => openLb(id, c)); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(id, c); } }); });
 lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
 lb.querySelector('.lbx').onclick = closeLb; lb.querySelector('.lbp').onclick = () => stepLb(-1); lb.querySelector('.lbnx').onclick = () => stepLb(1);
 addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') stepLb(-1); else if (e.key === 'ArrowRight') stepLb(1); });

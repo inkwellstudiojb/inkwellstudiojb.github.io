@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Underfoot Farm — root vegetables, pulled this morning (concept)</title>
+<meta name="description" content="Concept website for a made-up vegetable farm: pull a carrot, watch it grow, fill a crate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 12h14l-7 19z' fill='%23A33E1E'/%3E%3Cpath d='M16 13C8 8 9 3 11 2c3 2 5 6 5 11 0-5 2-9 5-11 2 1 3 6-5 11z' fill='%233F4E1C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="VegFarm-style.css?v=12">
+<link rel="preload" as="image" href="img/bed.webp?v=2">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#bed">Underfoot<span>Farm</span></a>
+  <p class="concept">Concept site. Not a real shop.</p>
+  <a class="crate-link" href="#box">Your crate <b id="count" aria-live="polite">0</b></a>
+</header>
+
+<main>
+<section id="bed" aria-labelledby="h1">
+  <img class="land" src="img/land.webp?v=2" alt="" width="2560" height="900" fetchpriority="high">
+  <h1 id="h1"><span>This morning’s</span> <span>pull</span></h1>
+  <div id="patch"></div>
+  <div class="soil-foot">
+    <p class="lede"><strong>Grab the leaves and pull.</strong> Root vegetables from a small hill farm, on your doorstep by 8am.</p>
+    <p id="pulled" aria-live="polite" hidden></p>
+    <button type="button" id="replant" hidden>Plant the bed again</button>
+    <a class="btn" href="#box">Fill your crate</a>
+  </div>
+</section>
+
+<section id="inside" aria-labelledby="h5">
+  <h2 id="h5">Cut one open</h2>
+  <div class="slicer" id="slicer">
+    <div class="pair" id="pair">
+      <img class="whole" id="whole" src="img/whole_carrot.webp" alt="">
+      <img class="cut" id="cut" src="img/cut_carrot.webp" alt="A carrot sliced lengthways, showing the pale core and deep orange flesh">
+      <i class="blade" aria-hidden="true"></i>
+      <input type="range" id="slice" min="0" max="100" value="50" aria-label="Slice the vegetable open">
+    </div>
+  </div>
+  <div class="good">
+    <p class="figure"><b id="pct">93</b><span>%</span></p>
+    <p class="nutrient" id="nutrient"></p>
+    <p id="why"></p>
+    <p class="eat" id="eat"></p>
+    <button type="button" class="btn" id="add-cut">Add to crate</button>
+    <p class="source">Per 100 g raw, share of the US Daily Value. USDA FoodData Central figures.</p>
+  </div>
+  <div class="pick" id="pick" role="group" aria-label="Choose a vegetable"></div>
+</section>
+
+<section id="days" aria-labelledby="h2">
+  <div class="days-copy">
+    <h2 id="h2">Day <output id="day">62</output></h2>
+    <p id="stage"></p>
+    <label class="ruler">
+      <span>Drag through the season</span>
+      <input type="range" id="scrub" min="0" max="13" step="1" value="8">
+      <span class="ticks" aria-hidden="true"><i>Sown</i><i>Thinned</i><i>Sweet</i><i>Pulled</i></span>
+    </label>
+    <dl>
+      <div><dt>Radish</dt><dd>30 days</dd></div>
+      <div><dt>Spring onion</dt><dd>60 days</dd></div>
+      <div><dt>Daikon</dt><dd>65 days</dd></div>
+      <div><dt>Beetroot</dt><dd>70 days</dd></div>
+      <div><dt>Carrot</dt><dd>96 days</dd></div>
+    </dl>
+  </div>
+  <figure class="window">
+    <canvas id="grow" width="640" height="1115" role="img" aria-label="A carrot growing in a cut-away box of soil"></canvas>
+    <figcaption>Root window, bed 4</figcaption>
+  </figure>
+</section>
+
+<section id="box" aria-labelledby="h3">
+  <h2 id="h3">Your crate</h2>
+  <div class="stage3d">
+    <canvas id="crate3d" role="img" aria-label="3D wooden crate holding your vegetables. Drag to turn it."></canvas>
+    <p class="hint" id="hint3d">Drag to turn the crate</p>
+  </div>
+  <div class="ledger">
+    <ul id="rows"></ul>
+    <p class="total"><span>Crate, delivery included</span><output id="total">RM 8.00</output></p>
+    <button type="button" class="btn" id="fill">Let the farm choose</button>
+    <a class="btn ghost" href="#door">Pick a morning</a>
+  </div>
+</section>
+
+<section id="door" aria-labelledby="h4">
+  <picture><img src="img/door.webp?v=5" alt="A wooden crate of carrots, radishes, beetroot and spring onions on a doorstep in morning light" loading="lazy" width="1600" height="1200"></picture>
+  <div class="door-copy">
+    <h2 id="h4">On your step by&nbsp;8</h2>
+    <p>We pull at 5:40, rinse lightly and drive down the hill. Leave the empty crate out next time.</p>
+    <fieldset class="mornings"><legend>Which morning?</legend><div id="days-pick"></div></fieldset>
+    <div class="docket" id="docket">
+      <p class="docket-head">Crate tag</p>
+      <ul id="docket-list"></ul>
+      <p class="docket-total"><span id="docket-day"></span><b id="docket-sum"></b></p>
+      <button type="button" class="btn" id="tie">Tie on the tag</button>
+      <p class="stamp" id="stamp" role="status" hidden>Concept only.<br>Nothing was sent.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Underfoot Farm is a made-up farm, built by Studio Inkwell as a design concept. Vegetables, fields and crate are 3D renders. Soil textures scanned by Poly Haven (CC0).</p>
+</footer>
+
+<script type="module" src="VegFarm-app.js?v=12"></script>
+<script type="module" src="VegFarm-box.js?v=12"></script>
+<script type="module" src="VegFarm-inside.js?v=2"></script>
+<a href="/#work" aria-label="返回 Studio Inkwell" title="Studio Inkwell" style="position:fixed;left:0;top:44%;z-index:99999;display:flex;align-items:center;justify-content:center;width:30px;height:44px;border-radius:0 22px 22px 0;background:rgba(255,253,251,.85);color:#2a1519;font:600 16px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">←</a>
+</body>
+</html>
