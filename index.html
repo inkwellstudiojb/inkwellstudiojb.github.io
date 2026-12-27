@@ -184,7 +184,12 @@
 <script>
 // ?still=1 或系统「减少动态效果」→ 不加 anim 类，直接是终态
 if (matchMedia('(max-width:759px)').matches) document.documentElement.classList.add('mob');   // 手机版：第二页用普通滚动
-if (!(location.search.includes('still=1') || matchMedia('(prefers-reduced-motion: reduce)').matches)) { document.documentElement.classList.add('anim'); history.scrollRestoration = 'manual'; scrollTo(0, 0); }   // 刷新时不要恢复到上次的滚动位置，开场动画必须从最顶上开始
+if (!(location.search.includes('still=1') || matchMedia('(prefers-reduced-motion: reduce)').matches)) { document.documentElement.classList.add('anim'); history.scrollRestoration = 'manual'; scrollTo(0, 0);
+  // 网址带 #work 这类：先从网址拿掉，不让浏览器在开场时自己滚下去。刷新 → 照样从头播开场；从别的页面点进来 → 不播开场，直接到那一区
+  if (/^#(work|services|about|contact)$/.test(location.hash)) {
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') { window.goTo = location.hash; document.documentElement.classList.add('deep'); }
+    history.replaceState(null, '', location.pathname + location.search);
+  } }   // 刷新时不要恢复到上次的滚动位置，开场动画必须从最顶上开始
 </script>
 <style>
 :root{--paper:#FAF8F6;--ink:#2A1519;--wine:#6D1E2E;--teal:#13717D;--ochre:#D29E33;
@@ -192,6 +197,7 @@ if (!(location.search.includes('still=1') || matchMedia('(prefers-reduced-motion
 @media(max-width:699px){:root{--ty:80vh}}
 *{box-sizing:border-box}
 html,body{margin:0;color:var(--ink)}
+html.deep:not(.go) #stage,html.deep #skip{visibility:hidden}
 html.anim:not(.go){overflow:hidden}
 html{background-color:var(--paper);
   /* 记录本方格：浅浅的墨线 */
@@ -225,14 +231,19 @@ h1{margin:0;font:600 var(--fs)/1 Outfit,"PingFang SC",sans-serif;letter-spacing:
 html.mob #method{height:auto}
 html.mob .msticky{position:relative;overflow:visible}
 /* 手机有两只机器人，都贴在页面上，由浏览器带着滚，不靠 JS 追滚动位置（惯性滑动时 JS 会慢一拍，机器人就像被拖着走）：
-   #bot 只属于第一页；#bot2 只属于第二页，用 sticky：起点等着 → 停在屏幕 55% 高处 → 终点留下 */
+   #bot 只属于第一页；#bot2 只属于第二页，站在虚线上跟着页面滚，JS 只管它从一站走到下一站 */
 html.mob #bot,html.mob.deskon #ink{position:absolute}
 html.mob.go #bot::before{opacity:1}
 html.mob.deskoff #bot{visibility:hidden}
-#ptrack{position:absolute;z-index:3;left:0;top:var(--p0);height:var(--plen);width:0;pointer-events:none}
-#bot2{position:sticky;top:var(--pstick);width:0;height:0;transform-origin:0 0;will-change:transform}
+#ptrack{position:absolute;z-index:3;left:0;top:var(--p0);width:0;height:0;pointer-events:none}
+#bot2{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
 #bot2>div{position:absolute;background-repeat:no-repeat}
 html.mob .mtitle{top:calc(max(8vh,52px) + 3vh)}
+/* 手机一站一停：用浏览器自带的滚动吸附，一次滑动停一站（snap-stop: always）。不用 JS 拉页面，不会跟惯性抢滚动而弹跳。
+   #rest 包住作品集到页尾：比屏幕高的吸附区里面可以自由滚动，从里面往上甩会先停在作品集顶部 */
+html.mob.go{scroll-snap-type:y mandatory}
+html.mob.go #stage,html.mob.go .snap,html.mob.go #rest{scroll-snap-align:start;scroll-snap-stop:always}
+.snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 html.mob #work{padding-top:calc(max(8vh,52px) + 2vh)}
 @media(max-width:759px){html{overflow-anchor:none}}
 @media(max-width:759px){.hero{top:calc(max(8vh,52px) + 1vh)}}   /* 手机：标题和副标题抬高，开场时机器人的帽子不再压到字 */
@@ -611,19 +622,24 @@ const PATHS = { mob: [[0.814,0.009,0,0.868,-0.06528198269878618,0.752,-0.0012819
 function layoutMobile() {   // 手机：竖向蜿蜒路径（y 一路向下），三张卡片左右交错；机器人固定在屏幕 55% 高处
   const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100svh;visibility:hidden'; document.body.appendChild(probe);
   const SV = probe.offsetHeight || innerHeight; probe.remove();
-  const box = $('.msticky'), Wd = document.documentElement.clientWidth, y0 = .55 * SV, Pd = .8 * SV, y1 = y0 + 1.5 * Pd, trackH = Math.round(y1 + .24 * SV);
-  box.style.height = trackH + 'px'; box.style.setProperty('--p0', y0 + 'px'); box.style.setProperty('--plen', y1 - y0 + 'px'); box.style.setProperty('--pstick', .55 * SV + 'px');
-  const xAt = y => Wd * (.5 + .3 * Math.sin(2 * Math.PI * (y - y0) / Pd));
+  const box = $('.msticky'), Wd = document.documentElement.clientWidth, y0 = .55 * SV, D0 = .65 * SV, D1 = .75 * SV, D2 = .3 * SV, y1 = y0 + D0 + 2 * D1 + D2, trackH = Math.round(y1 + .15 * SV);   // 起点到第一站 / 站与站 / 最后一站到终点：要比一次滑动的手指距离长，不然会跳站
+  box.style.height = trackH + 'px'; box.style.setProperty('--p0', y0 + 'px');
+  const turns = y => { const d = y - y0; return d < D0 ? .25 * d / D0 : d < D0 + 2 * D1 ? .25 + .5 * (d - D0) / D1 : 1.25 + .25 * (d - D0 - 2 * D1) / D2; };   // 走了几个弯
+  const xAt = y => Wd * (.5 + .3 * Math.sin(2 * Math.PI * turns(y)));
   const ys = [], xs = [], cum = [0];
   for (let y = y0; y <= y1 + .01; y += 5) { ys.push(y); xs.push(xAt(y)); }
   for (let i = 1; i < ys.length; i++) cum.push(cum[i - 1] + Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]));
-  const total = cum[cum.length - 1], stY = [0, 1, 2].map(k => y0 + (.25 + .5 * k) * Pd);
+  const total = cum[cum.length - 1], stY = [0, 1, 2].map(k => y0 + D0 + k * D1);
   const arcAt = y => { let lo = 0, hi = ys.length - 1; while (hi - lo > 1) { const m = lo + hi >> 1; ys[m] <= y ? lo = m : hi = m; } return cum[lo] + (cum[hi] - cum[lo]) * ((y - ys[lo]) / ((ys[hi] - ys[lo]) || 1)); };
   Object.assign(R, { total, st: stY.map(arcAt), y1: y0, Hs: .3 * SV, pin: 0, SV, ys, xs, cum, trackTop: $('#method').offsetTop, mobY1: y1,
     sp: Math.min(Math.max(.11 * SV, 64), .085 * SV) / STAND });
   R.at = L => { L = clamp01(L / total) * total; let lo = 0, hi = cum.length - 1; while (hi - lo > 1) { const m = lo + hi >> 1; cum[m] <= L ? lo = m : hi = m; } const u = (L - cum[lo]) / ((cum[hi] - cum[lo]) || 1); return { x: xs[lo] + (xs[hi] - xs[lo]) * u, y: ys[lo] + (ys[hi] - ys[lo]) * u }; };
   const svg = $('#route'); svg.setAttribute('viewBox', `0 0 ${Wd} ${trackH}`);
   svg.innerHTML = '<path d="M' + ys.map((y, i) => xs[i].toFixed(1) + ' ' + y.toFixed(1)).join('L') + '"/>' + [y0, ...stY].map((y, i) => `<circle cx="${xAt(y).toFixed(1)}" cy="${y.toFixed(1)}" r="${i ? 6 : 4.5}"/>`).join('');
+  // 停靠位：起点（第二页页顶）、三个站点。站点停在机器人所在的 55% 高处
+  [y0, ...stY].forEach((y, i) => { let e = box.querySelectorAll('.snap')[i]; if (!e) { e = document.createElement('i'); e.className = 'snap'; e.setAttribute('aria-hidden', 'true'); box.appendChild(e); } e.style.top = y - y0 + 'px'; });
+  R.stops = [y0, ...stY].map(y => ({ y, s: $('#method').offsetTop + y - y0 })).concat({ y: y1, s: $('#method').offsetTop + trackH });   // 每个停靠位：路径高度、页面滚到哪里
+  if (!$('#rest')) { const d = document.createElement('div'); d.id = 'rest'; $('#work').before(d); d.append($('#work'), $('#about'), $('#contact'), $('.foot'), $('#bigmark')); }
   const w = Math.round(.46 * Wd);
   [...document.querySelectorAll('.stn')].forEach((n, i) => {
     n.style.width = w + 'px'; const h = n.offsetHeight, right = xAt(stY[i]) > Wd / 2;
@@ -711,9 +727,9 @@ const trackX = p => W() * (TRACK_L + p * TRACK_W / 100);
 const petS = () => Math.max(PET_H * VH(), 64) / STAND;
 const stageS = () => Math.min(STAGE_H * H() / STAND, .85 * W() / 355);   // 站高占屏高 90%，且整台（含两轮，宽约 355）不超过屏宽 90%
 const stageO = () => [W() / 2, H() * (W() < 760 ? .54 : .5) + STAND * stageS() / 2];   // 手机：机器人整体低 4%，帽子离开场的字远一点     // 机器人在屏幕正中，接地点在其下方
-let X = 0, Y = 0, S = 1;
-const sy = () => MOB ? (mode === 'path' ? 0 : Y) : Y - (mode === 'hero' ? scrollY : 0);      // 首页模式下机器人跟着页面一起上移
-const place = () => { bot.style.transform = `translate(${X}px,${sy()}px) scale(${S})`; };
+let X = 0, Y = 0, S = 1, yc = 0;   // yc：手机第二页那只走到路径的哪个高度
+const sy = () => MOB ? Y : Y - (mode === 'hero' ? scrollY : 0);      // 首页模式下机器人跟着页面一起上移
+const place = () => { bot.style.transform = `translate(${X}px,${MOB && mode === 'path' ? yc - R.ys[0] : sy()}px) scale(${S})`; };
 
 // 帧显示：#spr 的盒子 = 该图集一帧的裁切框（512 画布单位），接地点仍在 #bot 原点
 function applyAtlas(el, at) {
@@ -729,7 +745,7 @@ function show(name, i) {
 }
 let faceRight = false;
 const face = r => { faceRight = r; spr.style.transform = r ? 'scaleX(-1)' : ''; };   // 图集里机器人面朝左，向右时水平镜像
-let skipped = false;   // 访客按了「跳过」：开场剩下的动作一帧走完
+let skipped = !!window.goTo;   // 访客按了「跳过」：开场剩下的动作一帧走完
 const sleep = ms => new Promise(r => setTimeout(r, skipped && mode === 'intro' ? 0 : ms));
 const raf = () => new Promise(r => requestAnimationFrame(r));
 // 播放一个片段（按 fps 步进），reverse 为倒放
@@ -817,7 +833,7 @@ async function draw() {
   const t0 = performance.now();
   await Promise.all(strokes.map((p, i) => A(p, [{ strokeDashoffset: lens[i] }, { strokeDashoffset: 0 }], { duration: durs[i], delay: T.drawStart + i * step })));
   await sleep(Math.max(0, T.drawEnd - (performance.now() - t0)));
-  await ready;
+  if (!window.goTo) await ready;
 }
 // ───── 2. 现形 → 眨眼 → 往前倒 → 爬起 → 转身 ─────
 async function reveal() {
@@ -831,7 +847,7 @@ async function reveal() {
 }
 // ───── 3. 向左滚回轨道起点，边滚边缩小；标题/导航/便利贴登场 ─────
 async function goStart() {
-  await readyRest;
+  if (!window.goTo) await readyRest;
   document.documentElement.classList.add('desk-in');   // 桌子和机器人缩小同步显现
   const x0 = X, y0 = Y, s0 = S, x1 = trackX(START), y1 = trackY(), s1 = petS();
   const lines = [...document.querySelectorAll('.ln>span')];
@@ -879,7 +895,7 @@ function tick(now) {
   requestAnimationFrame(tick);
   { const c = document.documentElement.classList, on = mode === 'hero'; if (c.contains('deskon') !== on) c.toggle('deskon', on); const off = scrollY > innerHeight * 1.05; if (c.contains('deskoff') !== off) c.toggle('deskoff', off); }   // 桌子只在整块滚出屏幕之后才不画，避免翻页途中闪一下
   const dt = Math.min(.05, (now - lastT2) / 1000); lastT2 = now;
-  if (mode === 'intro') return;
+  if (mode === 'intro') { if (scrollY > 0) scrollTo(0, 0); return; }   // iPhone 刷新后会自己滚回旧位置，开场时一直按在最上面
   const s = scrollY, inPath = s >= R.Hs;
   if (mode === 'hero') {
     if (!inPath) {
@@ -888,14 +904,14 @@ function tick(now) {
       place(); return;
     }
     heroX = X; patrolId++; mode = 'path'; pS = 0; pLast = 0; frm = 0; lastSX = null; P.length = 0;
-    if (MOB) { show('roll', 0); useBot(bot2); } else face(true), show('roll', 0);
+    if (MOB) { show('roll', 0); useBot(bot2); stand(R.ys[0]); goal = 0; dirS = 1; edgeS = lastS = s; } else face(true), show('roll', 0);
     pX = R.at(0).x;
   } else if (!inPath) {                                  // 滚回首页：等着的机器人重新出现，首页的机器人回到轨道继续巡逻
-    if (MOB) { stand(R.xs[0]); useBot(bot1); }
+    if (MOB) { stand(R.ys[0]); useBot(bot1); }
     mode = 'hero'; P.length = 0; lastSX = null; pS = 0; front = false; turning = false;
     X = heroX; Y = trackY(); S = petS(); face(faceRight); place(); show('roll', 0); setStn(0); patrol(pFromX(heroX)); return;
   }
-  if (MOB) { mobStep(s, now); return; }
+  if (MOB) { mobStep(s, now, dt); return; }
   const pT = clamp01((s - R.Hs) / (1.8 * R.Hs));
   if (snapping || offY(s) < 2 - R.Hs) pS = pT; else {   // 第二页整块在屏幕外（点导航跳到作品 / 联系）：直接站到终点，不要等回来时才从起点跑过去
     const d0 = (pT - pS) * (1 - Math.exp(-dt * 6)), cap = 1.0 * W() / R.total * dt; pS += Math.max(-cap, Math.min(cap, d0)); if (Math.abs(pT - pS) < 1e-4) pS = pT; }
@@ -917,9 +933,9 @@ const inZone = s => s >= 0 && s <= stopS(4) + 1;
 // 到站转正面 / 出发转侧面：用大图集里「转身」那段（正面 ⇄ 侧面），到站倒着放，出发正着放
 let front = false, turning = false;
 let turnId = 0;
-async function playP(name, reverse) {
+async function playP(name, reverse, speed = 1) {
   const [, , n, fps] = CLIP[name], t0 = performance.now(), id = turnId;
-  for (;;) { await raf(); if (id !== turnId) return; const k = Math.min(n - 1, Math.floor((performance.now() - t0) / 1000 * fps)); show(name, reverse ? n - 1 - k : k); if (k >= n - 1) break; }
+  for (;;) { await raf(); if (id !== turnId) return; const k = Math.min(n - 1, Math.floor((performance.now() - t0) / 1000 * fps * speed)); show(name, reverse ? n - 1 - k : k); if (k >= n - 1) break; }
 }
 function release() { snapping = false; lastAbove = 0; prevS = scrollY; }
 async function go(k) {
@@ -993,22 +1009,40 @@ function mkBot2() {
   const tr = document.createElement('div'), b = document.createElement('div'), s2 = document.createElement('div');
   tr.id = 'ptrack'; b.id = 'bot2'; tr.setAttribute('aria-hidden', 'true'); b.appendChild(s2); tr.appendChild(b); $('.msticky').appendChild(tr);
   bot2 = { bot: b, spr: s2, atlas: null, faceRight: false };
-  const m = mode, [X1, Y1, S1] = [X, Y, S]; useBot(bot2); mode = 'path'; stand(R.xs[0]); mode = m; useBot(bot1); [X, Y, S] = [X1, Y1, S1];
+  const m = mode, [X1, Y1, S1] = [X, Y, S]; useBot(bot2); mode = 'path'; stand(R.ys[0]); mode = m; useBot(bot1); [X, Y, S] = [X1, Y1, S1];
 }
-function stand(px) {   // 第二页那只：直接面向前站好，不播动画
-  turnId++; turning = false; front = true; X = px; S = R.sp; face(false); show('turn', 0); place();
+let goal = 0, dirS = 1, edgeS = 0, lastS = 0, vy = 0, pose = 'front';   // 要去的停靠点 / 滑动方向 / 这个方向上滑到过的边 / 上一帧滚动位置 / 走路速度 / 姿势
+function stand(y) {   // 第二页那只：直接面向前站在路径的这个高度，不播动画
+  turnId++; pose = 'front'; vy = 0; yc = y; X = onPath(y).x; pLast = onPath(y).L; S = R.sp; face(false); show('turn', 0); place();
 }
-function mobStep(s, now) {   // 手机第二页：上下位置由 sticky 负责，这里只读 scrollY 算左右位置和动作
-  const SV = R.SV, ROB = .55, yy = s + ROB * SV - R.trackTop, ys = R.ys, xs = R.xs, cum = R.cum, n = ys.length - 1; let L, px;
-  if (yy <= ys[0]) { L = 0; px = xs[0]; } else if (yy >= ys[n]) { L = R.total; px = xs[n]; }
-  else { let lo = 0, hi = n; while (hi - lo > 1) { const m = lo + hi >> 1; ys[m] <= yy ? lo = m : hi = m; } const u = (yy - ys[lo]) / (ys[hi] - ys[lo]); L = cum[lo] + (cum[hi] - cum[lo]) * u; px = xs[lo] + (xs[hi] - xs[lo]) * u; }
-  const dx = px - pX, dist = Math.abs(L - pLast), over = yy < ys[0] ? yy - ys[0] : Math.max(0, yy - ys[n]);   // over：离开起点 / 终点多远
-  pX = px; pLast = L; Y = ROB * SV - over; setStn(L);
-  if (Math.abs(over) > .6 * SV || dist > .8 * SV) { stand(px); lastSX = null; return; }   // 在屏幕外，或点导航一下子跳过来：直接站好
-  X = px; S = R.sp; if (Math.abs(dx) > .08) face(dx > 0);
-  if (dist > .3 && !turning) { front = false; frm += dist / (TRAVEL * S); show('roll', Math.floor(frm) % 12); }
-  place(); if (dist > .3) addInk(); else lastSX = null;
-  if (!front && !turning && (over || now - lastScrollT > 220 && [0, ...R.st, R.total].some(a => Math.abs(a - L) < 40))) { turning = true; playP('turn', true).then(() => { front = true; turning = false; }); }
+function turnBot(out) {   // 出发：正面 → 侧面（快一点）；到站：侧面 → 正面
+  const id = ++turnId; pose = out ? 'out' : 'in'; playP('turn', !out, out ? 2 : 1.4).then(() => { if (id === turnId) pose = out ? 'roll' : 'front'; });
+}
+function onPath(y) {   // 路径上某个高度 → 走了多长、左右位置
+  const { ys, xs, cum } = R, n = ys.length - 1; if (y <= ys[0]) return { L: 0, x: xs[0] }; if (y >= ys[n]) return { L: R.total, x: xs[n] };
+  let lo = 0, hi = n; while (hi - lo > 1) { const m = lo + hi >> 1; ys[m] <= y ? lo = m : hi = m; }
+  const u = (y - ys[lo]) / (ys[hi] - ys[lo]); return { L: cum[lo] + (cum[hi] - cum[lo]) * u, x: xs[lo] + (xs[hi] - xs[lo]) * u };
+}
+// 手机第二页：页面由浏览器一站一停；机器人贴在页面的路径上，朝要去的那一站走过去（平滑加速、减速）。不逐帧追滚动位置，所以不抖
+function mobStep(s, now, dt) {
+  const SV = R.SV, stops = R.stops, n = stops.length - 1, jump = Math.abs(s - lastS) > .8 * SV; lastS = s;
+  if ((s - edgeS) * dirS > 0) edgeS = s; else if (Math.abs(s - edgeS) > 12) { dirS = -dirS; edgeS = s; }   // 往回滑超过 12px 才算换方向
+  let k = 0;   // 离开一站 8% 就算要去下一站
+  if (dirS > 0) { while (k < n && s > stops[k].s + .08 * (stops[k + 1].s - stops[k].s)) k++; }
+  else { k = n; while (k > 0 && s < stops[k].s - .08 * (stops[k].s - stops[k - 1].s)) k--; }
+  goal = k; const yT = stops[k].y, off = y => { const v = y + R.trackTop - s; return v < 0 || v > 1.13 * SV; };
+  setStn(onPath(yT).L);
+  if (jump || off(yc) && off(yT)) { if (yc !== yT || pose !== 'front') stand(yT); return; }   // 点导航跳过来，或都在屏幕外：直接站好
+  if (off(yc) && Math.abs(yT - yc) > .62 * SV) { const y = yT - Math.sign(yT - yc) * .62 * SV; if (off(y)) yc = y; }   // 落后很远：从屏幕边上走进来
+  // 平滑追到目标（临界阻尼），最高每秒 2 屏
+  const w = 2 / .2, x = w * dt, ex = 1 / (1 + x + .48 * x * x + .235 * x * x * x), m = 2 * SV * .2, g = Math.max(-m, Math.min(m, yc - yT)), to = yc - g, tmp = (vy + w * g) * dt;
+  vy = (vy - w * tmp) * ex; let y = to + (g + tmp) * ex;
+  if (Math.abs(yT - y) < .3 && Math.abs(vy) < 8) { y = yT; vy = 0; }
+  yc = y; const q = onPath(yc), left = Math.abs(yT - yc), dist = Math.abs(q.L - pLast), dx = q.x - X; X = q.x; S = R.sp; pLast = q.L;
+  if (left > .05 * SV && (pose === 'front' || pose === 'in')) { face(onPath(yT).x > X); turnBot(true); }
+  else if (left < .03 * SV && pose === 'roll') turnBot(false);
+  if (pose === 'roll') { if (Math.abs(dx) > .15) face(dx > 0); if (dist > .05) { frm += dist / (TRAVEL * S); show('roll', Math.floor(frm) % 12); } }
+  place();
 }
 function offY(s) { const Hs = R.Hs; return s > Hs + R.pin ? -(s - Hs - R.pin) : 0; }
 // 静态终态（减少动态效果 / ?still=1）：机器人站在轨道约 58% 处，不动
@@ -1024,7 +1058,9 @@ $('#skip').addEventListener('click', () => {
   skipped = true; $('#skip').hidden = true;
   document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} });   // 正在跑的也收尾（无限循环的会报错，略过）
 });
-draw().then(reveal).then(goStart).then(() => { document.documentElement.classList.add('go'); if (MOB) mkBot2(); mode = 'hero'; patrol(START); });
+draw().then(reveal).then(goStart).then(() => { document.documentElement.classList.add('go'); if (MOB) mkBot2(); mode = 'hero'; patrol(START);
+  if (window.goTo) { const to = () => document.querySelector(window.goTo).scrollIntoView(); to(); if (document.readyState !== 'complete') addEventListener('load', () => { if (!inputT) to(); }); }
+});
 requestAnimationFrame(tick);
 })();
 </script>
