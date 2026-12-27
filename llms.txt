@@ -4,11 +4,15 @@
 
 合伙人：Davy 和 Giselle。公司注册号 202603323957 (003915553-A)。网站支持中文和英文切换。
 
-## 服务
+## 服务和价钱
 
-- [系统 Systems](https://inkwellstudio.my/#services)：后台、预约、账务，让每天重复的事自己跑起来。
-- [网站 Websites](https://inkwellstudio.my/#services)：让新客人找得到你，一键联系你。
-- [营销 Marketing](https://inkwellstudio.my/#services)：让更多人知道你。营销案例有成绩后再公开。
+- [网站](https://inkwellstudio.my/websites/index.md)：新山网站设计工作室 Studio Inkwell：方案 A RM 1,100 起，方案 B RM 2,300 起，方案 C RM 4,150 起。查看各方案的内容、流程和收费。
+- [系统](https://inkwellstudio.my/systems/index.md)：Studio Inkwell 为新山的小店定制预约系统和后台。从核心流程开始，分阶段扩充，每个阶段独立报价、独立验收。
+- [常见问题](https://inkwellstudio.my/faq/index.md)：Studio Inkwell 网站与系统制作的常见问题：价钱、付款、制作时间、修改次数、域名归属、保修、SEO 和 GEO。
+- [Websites](https://inkwellstudio.my/en/websites/index.md)：Website design in Johor Bahru by Studio Inkwell: Plan A from RM 1,100, Plan B from RM 2,300, Plan C from RM 4,150. See what each plan includes, the process and the costs.
+- [Systems](https://inkwellstudio.my/en/systems/index.md)：Studio Inkwell builds custom booking systems and back offices for small businesses in Johor Bahru. Projects start with the core workflow and grow in stages, each quoted and approved separately.
+- [FAQ](https://inkwellstudio.my/en/faq/index.md)：Frequently asked questions about Studio Inkwell websites and systems: prices, payment, timeline, revisions, domain ownership, warranty, SEO and GEO.
+- 营销 Marketing：让更多人知道你。营销案例有成绩后再公开。
 
 ## 案例
 
