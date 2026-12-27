@@ -124,7 +124,24 @@ html[lang=en] .hand h3{font:600 1.2rem/1.2 Outfit,sans-serif}
 .num .btn{padding:.55em 1em;font-size:.82rem}
 .again{margin-top:10px;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
 
+/* 价目表：给人看，也给 Google 和 AI 读。价钱只在这张表改，对话会自己读过去 */
+.opts.tiers{grid-template-columns:1fr}
+.tiers .opt b{display:flex;justify-content:space-between;gap:12px}
+.tiers .opt b span{white-space:nowrap}
+.prices{margin-top:clamp(40px,7vh,64px)}
+.prices h2{margin:0 0 10px;font:600 1.4rem/1.25 Outfit,"PingFang SC","Heiti SC",sans-serif;color:var(--wine)}
+.prices table{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--ink)}
+.prices th,.prices td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px dashed rgba(42,21,25,.35)}
+.prices thead th{border-top:0;font-size:.8rem;font-weight:600;color:var(--teal)}
+.prices tbody th{font-weight:600}
+.prices th small{display:block;margin-top:.2em;font-weight:500;font-size:.86rem;line-height:1.5;color:rgba(42,21,25,.72)}
+.prices td,.prices thead th:last-child{text-align:right;white-space:nowrap}
+.prices td{font-weight:600}
+.prices ul{margin:14px 0 0;padding-left:1.2em;font-size:.86rem;color:rgba(42,21,25,.75)}
+.prices li+li{margin-top:.3em}
+
 @media(max-width:560px){
+  .prices th,.prices td{padding:12px 11px}
   .opts{grid-template-columns:1fr}
   .av{width:30px;height:39px}
   .receipt,.fine,.acts,details,.hand{margin-left:0}
@@ -147,12 +164,32 @@ html[lang=en] .hand h3{font:600 1.2rem/1.2 Outfit,sans-serif}
     <div class="log" id="log"></div>
     <div class="ask" id="ask"></div>
   </section>
+  <section class="prices">
+    <h2 data-zh="网站价钱" data-en="Website prices">网站价钱</h2>
+    <table>
+      <thead><tr><th scope="col" data-zh="方案" data-en="Plan">方案</th><th scope="col" data-zh="价钱" data-en="Price">价钱</th></tr></thead>
+      <tbody>
+      <tr data-tier="web1"><th scope="row"><span data-zh="简单网页" data-en="Simple page">简单网页</span><small data-zh="1 页，现成版型换上你的品牌颜色。手机版、WhatsApp 按钮、基本 SEO。改 1 次。" data-en="1 page, a ready layout in your brand colours. Mobile version, WhatsApp button, basic SEO. 1 round of changes.">1 页，现成版型换上你的品牌颜色。手机版、WhatsApp 按钮、基本 SEO。改 1 次。</small></th><td data-zh="RM 1,100 起" data-en="From RM 1,100">RM 1,100 起</td></tr>
+      <tr data-tier="web2"><th scope="row"><span data-zh="找得到的网站" data-en="Search-ready website">找得到的网站</span><small data-zh="3–5 页，每个主要服务讲清楚。加上完整的 SEO 和 GEO 设置。改 3 次。" data-en="3–5 pages that explain each main service. Full SEO and GEO setup. 3 rounds of changes.">3–5 页，每个主要服务讲清楚。加上完整的 SEO 和 GEO 设置。改 3 次。</small></th><td data-zh="RM 2,300 起" data-en="From RM 2,300">RM 2,300 起</td></tr>
+      <tr data-tier="web3"><th scope="row"><span data-zh="精美定制网站" data-en="Custom-designed website">精美定制网站</span><small data-zh="5 页左右，独立设计和动效。包括完整的 SEO 和 GEO 设置。改 5 次。" data-en="Around 5 pages, designed from scratch with motion. Full SEO and GEO setup included. 5 rounds of changes.">5 页左右，独立设计和动效。包括完整的 SEO 和 GEO 设置。改 5 次。</small></th><td data-zh="RM 4,150 起" data-en="From RM 4,150">RM 4,150 起</td></tr>
+      <tr><th scope="row"><span data-zh="系统 / 后台" data-en="Systems / back-office">系统 / 后台</span><small data-zh="每家的流程不一样，聊过再报价。" data-en="Every workflow is different, so we quote after we talk.">每家的流程不一样，聊过再报价。</small></th><td data-zh="按需报价" data-en="On request">按需报价</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li data-zh="SEO 让 Google 看得懂你的网站；GEO 让 ChatGPT 这类 AI 读得懂。两样都是上线时做好设置，不保证排名，也不保证 AI 会推荐。" data-en="SEO helps Google understand your site; GEO helps AI tools such as ChatGPT read it. Both are set up at launch. We can’t promise rankings or AI recommendations.">SEO 让 Google 看得懂你的网站；GEO 让 ChatGPT 这类 AI 读得懂。两样都是上线时做好设置，不保证排名，也不保证 AI 会推荐。</li>
+      <li data-zh="域名、主机这些第三方费用另计，由你直接付给服务商。" data-en="Domain, hosting and other third-party costs are separate, and you pay the providers directly.">域名、主机这些第三方费用另计，由你直接付给服务商。</li>
+      <li data-zh="加页、多一种语言、代写文案、网店和线上预约，另外报价。" data-en="Extra pages, another language, copywriting, online stores and online booking are quoted separately.">加页、多一种语言、代写文案、网店和线上预约，另外报价。</li>
+    </ul>
+  </section>
   <noscript><p>这页需要 JavaScript。也可以直接 WhatsApp 我们：<a href="https://wa.me/60185742374">+60 18-574 2374</a></p></noscript>
 </main>
 <script>
 /* ───── Davy 要改的设定 ───── */
 const WA_NUMBER = '60185742374', WA_SHOW = '+60 18-574 2374', EMAIL = 'inkwellstudiojb@gmail.com';
-const PRICES = {};   // 例：{ core: 3000, staff: 1500, web: 2500 }；没有填的一律显示「待报价」，不乱写价钱
+const PRICES = {};   // 系统各圈，例：{ core: 3000, staff: 1500 }；没有填的一律显示「待报价」，不乱写价钱
+// 网站三档的名字、内容、价钱都从上面的价目表读，要改就改那张表
+const TIERS = [...document.querySelectorAll('[data-tier]')].map(tr => ({ id: tr.dataset.tier, name: tr.querySelector('th span').dataset, sub: tr.querySelector('small').dataset, price: tr.querySelector('td').dataset }));
+TIERS.forEach(x => (PRICES[x.id] = +x.price.zh.replace(/\D/g, '')));
 
 /* ───── 内容（中 / 英） ───── */
 const C = {
@@ -188,11 +225,12 @@ const C = {
     ringN: n => `第 ${n} 圈`, autoTag: '自动加入',
     autoNote: (pick, list) => `「${pick}」要用到${list}的资料，所以这几圈我一起加进来了。我们从中间往外做，不跳圈。`,
     onlyCore: '只做中心，下一步', coreOnlyAns: c => `先只做「${c}」`,
+    qTier: '网站想做到哪一种？',
     qSize: '店有多大？大概就好。', team: '员工人数', branch: '分店数量',
     TEAM: ['1–5 人', '6–15 人', '16 人以上'], BRANCH: ['1 间', '2–3 间', '4 间以上'],
     plan: n => `这是你的方案，分 ${n} 个阶段。\n一个做好、用顺了，才开始下一个。`,
     gSys: '系统', gWeb: '网站', gMkt: '营销',
-    webRow: ['网站', '让新客人找得到你，一键联系你'], mktRow: ['营销', '让更多人知道你'],
+    mktRow: ['营销', '让更多人知道你'],
     pending: '待报价', total: n => `共 ${n} 个阶段`, later: '聊过需求后报价', approx: x => '约 RM ' + x,
     fine: '每个阶段单独报价、单独验收。上一个用顺了，我们再一起决定要不要做下一个，你随时可以停。',
     wa: '用 WhatsApp 发给我们', mail: '用 Email 发给我们', copy: '复制清单', copied: '已复制',
@@ -235,11 +273,12 @@ const C = {
     ringN: n => `Ring ${n}`, autoTag: 'Added for you',
     autoNote: (pick, list) => `${pick} uses data from ${list}, so I've added those too. We build from the middle outwards and never skip a ring.`,
     onlyCore: 'Just the centre, next', coreOnlyAns: c => `Just ${c} for now`,
+    qTier: 'Which kind of website?',
     qSize: 'How big is the business? Rough is fine.', team: 'Staff', branch: 'Branches',
     TEAM: ['1–5', '6–15', '16+'], BRANCH: ['1', '2–3', '4+'],
     plan: n => `Here's your plan: ${n} ${n === 1 ? 'stage' : 'stages'}.\nEach one is built and running smoothly before the next begins.`,
     gSys: 'Systems', gWeb: 'Website', gMkt: 'Marketing',
-    webRow: ['Website', 'Easy to find, one tap to reach you'], mktRow: ['Marketing', 'Help more people get to know you'],
+    mktRow: ['Marketing', 'Help more people get to know you'],
     pending: 'To be quoted', total: n => `${n} ${n === 1 ? 'stage' : 'stages'} in total`, later: 'Quoted after we talk', approx: x => 'About RM ' + x,
     fine: 'Each stage is quoted and signed off on its own. Once one runs smoothly, we decide together whether to do the next. You can stop any time.',
     wa: 'Send it to us on WhatsApp', mail: 'Send it by email', copy: 'Copy the list', copied: 'Copied',
@@ -260,12 +299,14 @@ const CHK = '✓';
 const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>';
 
 /* ───── 状态：对话全部由答案推出来，所以「上一步」只要拿掉最后一个答案 ───── */
-const fresh = () => ({ ind: null, want: null, upto: null, team: null, branch: null, sent: false });
+const fresh = () => ({ ind: null, want: null, upto: null, tier: null, team: null, branch: null, sent: false });
 let S = fresh(), draftWant = new Set(), draftUpto = 0, draftSize = {}, shown = 0;
 const ind = () => T().IND.find(i => i.id === S.ind);
 const hasSys = () => S.want && S.want.includes('sys');
-// 问题的顺序：行业 → 想做什么 → （选了系统才问）圈 → 规模 → 方案
-const QS = () => ['ind', 'want', ...(S.want === null || hasSys() ? ['upto'] : []), 'size'];
+const hasWeb = () => S.want && S.want.includes('web');
+const tier = () => TIERS.find(x => x.id === S.tier);
+// 问题的顺序：行业 → 想做什么 → （选了系统才问）圈 → （选了网站才问）哪一档 → 规模 → 方案
+const QS = () => ['ind', 'want', ...(S.want === null || hasSys() ? ['upto'] : []), ...(hasWeb() ? ['tier'] : []), 'size'];
 const current = () => QS().find(q => q === 'size' ? S.branch === null : S[q] === null) || 'plan';
 const ringD = r => r.d[S.ind] || r.d._;
 
@@ -275,7 +316,7 @@ function rows() {
     out.push({ g: t.gSys, name: t.coreOf(ind().core), sub: ind().flow, k: 'core' });
     t.RINGS.slice(0, S.upto).forEach(r => out.push({ name: r.name, sub: ringD(r), k: r.id }));
   }
-  if (S.want.includes('web')) out.push({ name: t.webRow[0], sub: t.webRow[1], k: 'web' });
+  if (hasWeb()) out.push({ name: t.gWeb + ' · ' + tier().name[L], sub: tier().sub[L], k: S.tier, label: tier().price[L] });
   if (S.want.includes('mkt')) out.push({ name: t.mktRow[0], sub: t.mktRow[1], k: 'mkt' });
   return out;
 }
@@ -283,7 +324,7 @@ function message() {
   const t = T(), rs = rows();
   const sep = L === 'zh' ? '、' : ', ', want = [];
   if (hasSys()) want.push(t.gSys + (L === 'zh' ? '（' : ' (') + [ind().core, ...t.RINGS.slice(0, S.upto).map(r => r.name)].join(' → ') + (L === 'zh' ? '）' : ')'));
-  if (S.want.includes('web')) want.push(t.gWeb);
+  if (hasWeb()) want.push(t.gWeb + (L === 'zh' ? `（${tier().name.zh}，${tier().price.zh}）` : ` (${tier().name.en}, ${tier().price.en})`));
   if (S.want.includes('mkt')) want.push(t.gMkt);
   return [t.msgHead, t.mInd + ind().name, t.mWant + want.join(sep),
     t.mSize + t.team + ' ' + t.TEAM[S.team] + (L === 'zh' ? '，' : ', ') + t.branch + ' ' + t.BRANCH[S.branch], t.mFoot].join('\n');
@@ -302,6 +343,11 @@ function transcript() {
     L1.push(['bot', esc(t.qRings(ind().core))]);
     if (S.upto === null) return L1;
     L1.push(['me', esc(S.upto ? t.RINGS.slice(0, S.upto).map(r => r.name).join(L === 'zh' ? '、' : ', ') : t.coreOnlyAns(ind().core))]);
+  }
+  if (hasWeb()) {
+    L1.push(['bot', esc(t.qTier)]);
+    if (S.tier === null) return L1;
+    L1.push(['me', esc(tier().name[L])]);
   }
   L1.push(['bot', esc(t.qSize)]);
   if (S.branch === null) return L1;
@@ -328,6 +374,7 @@ function askHTML() {
     ${autoList.length ? `<div class="row bot new" style="margin-top:12px"><span class="av" aria-hidden="true"></span><div class="bub note"><b>${t.autoTag}</b>${esc(t.autoNote(t.RINGS[draftUpto - 1].name, autoList.map(r => r.name).join(L === 'zh' ? '、' : ', ')))}</div></div>` : ''}
     <div class="go"><button type="button" class="btn main" id="ok">${draftUpto ? t.next : t.onlyCore}</button></div>`;
   }
+  if (q === 'tier') return `<div class="opts tiers">${TIERS.map(x => `<button type="button" class="opt" data-pick="${x.id}"><b>${esc(x.name[L])}<span>${esc(x.price[L])}</span></b><small>${esc(x.sub[L])}</small></button>`).join('')}</div>`;
   if (q === 'size') {
     const seg = (arr, key) => `<div class="seg">${arr.map((x, k) => `<button type="button" class="opt" data-${key}="${k}" aria-pressed="${draftSize[key] === k}">${x}</button>`).join('')}</div>`;
     return `<div class="seglbl">${t.team}</div>${seg(t.TEAM, 'team')}<div class="seglbl">${t.branch}</div>${seg(t.BRANCH, 'branch')}`;
@@ -336,9 +383,9 @@ function askHTML() {
   const rs = rows(), all = rs.every(r => PRICES[r.k] != null), sum = all ? rs.reduce((a, r) => a + PRICES[r.k], 0) : null;
   let lastG = null;
   const lis = rs.map((r, k) => { const g = r.g && r.g !== lastG ? `<li class="grp">${r.g}</li>` : ''; if (r.g) lastG = r.g;
-    return g + `<li><span class="n">${String(k + 1).padStart(2, '0')}</span><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="pr">${PRICES[r.k] != null ? 'RM ' + PRICES[r.k].toLocaleString('en-MY') : t.pending}</span></li>`; }).join('');
+    return g + `<li><span class="n">${String(k + 1).padStart(2, '0')}</span><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="pr">${r.label || (PRICES[r.k] != null ? 'RM ' + PRICES[r.k].toLocaleString('en-MY') : t.pending)}</span></li>`; }).join('');
   return `<div class="receipt"><div class="meta">${esc(ind().name)} · ${t.team} ${t.TEAM[S.team]} · ${t.branch} ${t.BRANCH[S.branch]}</div><ol>${lis}</ol>
-      <div class="sum"><span>${t.total(rs.length)}</span><span>${sum == null ? t.later : t.approx(sum.toLocaleString('en-MY'))}</span></div></div>
+      <div class="sum"><span>${t.total(rs.length)}</span><span>${sum == null ? t.later : rs.length === 1 && rs[0].label || t.approx(sum.toLocaleString('en-MY'))}</span></div></div>
     <p class="fine">${t.fine}</p>
     <div class="acts"><a class="btn wa" id="wa" href="${waHref(message())}" target="_blank" rel="noopener">${WA_ICON}${t.wa}</a>
       <a class="btn" id="mail" href="${mailHref(message())}">${t.mail}</a>
@@ -394,6 +441,7 @@ function follow() {
 
 function wire() {
   document.querySelectorAll('[data-ind]').forEach(b => b.onclick = () => { S.ind = b.dataset.ind; render(); });
+  document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { S.tier = b.dataset.pick; render(); });
   document.querySelectorAll('[data-want]').forEach(b => b.onclick = () => {
     const id = b.dataset.want; draftWant.has(id) ? draftWant.delete(id) : draftWant.add(id);
     $('ask').innerHTML = askHTML(); wire();
@@ -429,7 +477,8 @@ function copy(text, okEl, btn) {
 function goBack() {
   const q = current();
   if (q === 'plan') { draftSize = { team: S.team, branch: S.branch }; S.branch = null; S.team = null; }
-  else if (q === 'size') { if (hasSys()) { draftUpto = S.upto; S.upto = null; } else { S.want = null; S.upto = null; } draftSize = {}; }
+  else if (q === 'size') { if (hasWeb()) S.tier = null; else if (hasSys()) { draftUpto = S.upto; S.upto = null; } else { S.want = null; S.upto = null; } draftSize = {}; }
+  else if (q === 'tier') { if (hasSys()) { draftUpto = S.upto; S.upto = null; } else { S.want = null; S.upto = null; } }
   else if (q === 'upto') { S.want = null; }
   else if (q === 'want') { S.ind = null; draftWant.clear(); }
   S.sent = false; shown = 0; render(false);
@@ -441,6 +490,7 @@ function applyLang() {
   document.documentElement.lang = L === 'en' ? 'en' : 'zh-Hans';
   document.title = T().title;
   document.querySelectorAll('[data-t]').forEach(e => (e.textContent = T()[e.dataset.t]));
+  document.querySelectorAll('.prices [data-zh]').forEach(e => (e.textContent = e.dataset[L]));
   $('lang').textContent = L === 'en' ? '中文' : 'EN';
 }
 $('lang').onclick = () => { L = L === 'en' ? 'zh' : 'en'; try { localStorage.setItem('lang', L); } catch (e) {} applyLang(); render(false); };
