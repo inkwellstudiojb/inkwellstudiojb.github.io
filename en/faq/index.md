@@ -44,6 +44,14 @@ No. SEO helps Google understand your website. Rankings also depend on content qu
 
 GEO (generative engine optimization) makes your website easier for tools such as ChatGPT and Google’s AI Overviews to read. It covers technical setup and content structure, and does not guarantee AI recommendations.
 
+## How do I get my domain and website back if my web designer disappears?
+
+Check whose name the domain is registered under. If it is yours, ask the registrar to reset your account. If it is the designer’s, request a transfer in writing and keep your payment records and messages. If they do not cooperate, ask the registrar about its transfer and dispute process; .my domains are managed by MYNIC. If the website itself cannot be recovered, it can be rebuilt using your own text and photos from the public pages.
+
+## I post often but get no customers. What is wrong?
+
+Find the step where people drop off. If few people see your posts, look at the content and where you publish it. If people look but do not ask, your prices, location or booking steps may be unclear. If they ask but do not buy, check your reply time and prices. Each case needs a different fix, so posting more is not always the answer.
+
 ## Which areas do you serve?
 
 Studio Inkwell is based in Johor Bahru and works with small businesses in Johor Bahru and Singapore.

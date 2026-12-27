@@ -14,6 +14,27 @@
 - [FAQ](https://inkwellstudio.my/en/faq/index.md)：Frequently asked questions about Studio Inkwell websites and systems: prices, payment, timeline, revisions, domain ownership, warranty, SEO and GEO.
 - 营销 Marketing：让更多人知道你。营销案例有成绩后再公开。
 
+## 指南
+
+- [在马来西亚，小店做一个网站要多少钱？](https://inkwellstudio.my/guides/website-price/index.md)：在马来西亚做小店网站的价钱、影响报价的因素、上线后每年的费用，以及比较报价时要问的 5 件事。
+- [只有 Facebook 和 IG，还需要网站吗？](https://inkwellstudio.my/guides/need-a-website/index.md)：社交平台和网站的分别，以及用 3 个问题判断小店现在需不需要网站。
+- [怎么自己做网站？会很难吗？](https://inkwellstudio.my/guides/make-your-own-website/index.md)：自己做网站的 6 个步骤、自己做和请人做的比较，以及请人做之前要准备的资料。
+- [客人用 WhatsApp 预约，常漏单、撞期怎么办？](https://inkwellstudio.my/guides/whatsapp-bookings/index.md)：整理 WhatsApp 预约的 4 个免费做法、可以直接使用的确认讯息，以及什么时候需要预约系统。
+- [客人预约了没来（no-show），怎么减少？](https://inkwellstudio.my/guides/reduce-no-shows/index.md)：减少客人预约没来的 5 个步骤、提醒讯息例子，以及收订金之前要先说明的规则。
+- [店里的系统怎么做比较好？买现成的还是定制？](https://inkwellstudio.my/guides/ready-made-or-custom-system/index.md)：现成系统和定制系统的比较、怎样做出每天用得上的系统，以及什么情况还不需要系统。
+- [后台很乱，怎么整理？](https://inkwellstudio.my/guides/organise-your-back-office/index.md)：整理客人、预约和收款资料的步骤，以及搬旧资料、员工离职和每日对账的处理方法。
+- [为什么在 Google 搜不到我的店？](https://inkwellstudio.my/guides/shop-not-on-google/index.md)：用 3 个搜索找出原因，并说明 Google 商家资料要填什么、怎样请客人写评价。
+- [SEO 和 GEO 怎么做？](https://inkwellstudio.my/guides/seo-and-geo/index.md)：小店可以自己做的 6 件 SEO 和 GEO 工作、需要技术设置的部分，以及不值得花钱的做法。
+- [How much does a small business website cost in Malaysia?](https://inkwellstudio.my/en/guides/website-price/index.md)：What a small shop website costs in Malaysia, what changes the price, the yearly fees after launch and five questions to ask before you accept a quote.
+- [Do I need a website if I already have Facebook and Instagram?](https://inkwellstudio.my/en/guides/need-a-website/index.md)：How social media and a website do different jobs for a small shop, with three questions to help you decide whether you need a website now.
+- [How do I make my own website, and is it hard?](https://inkwellstudio.my/en/guides/make-your-own-website/index.md)：Six steps to make a simple website yourself, how it compares with hiring someone, and what to prepare before you ask for a quote.
+- [How do I stop missing or double-booking WhatsApp appointments?](https://inkwellstudio.my/en/guides/whatsapp-bookings/index.md)：Four free ways to keep WhatsApp bookings in order, a confirmation message you can copy, and the signs that a shop needs a booking system.
+- [How do I reduce no-shows?](https://inkwellstudio.my/en/guides/reduce-no-shows/index.md)：Five steps to reduce no-shows for appointment-based shops, a reminder message you can copy, and what to explain before you collect a deposit.
+- [Should my shop use a ready-made system or build its own?](https://inkwellstudio.my/en/guides/ready-made-or-custom-system/index.md)：How ready-made and custom systems compare for small shops, how to build one people will use, and when you do not need a system yet.
+- [My back office is a mess. Where do I start?](https://inkwellstudio.my/en/guides/organise-your-back-office/index.md)：How to organise scattered customer, booking and payment records, move old data safely, keep customer details when staff leave and speed up daily checks.
+- [Why can’t I find my shop on Google?](https://inkwellstudio.my/en/guides/shop-not-on-google/index.md)：Three searches that show why your shop is missing from Google, what to complete in your Business Profile and how to ask customers for reviews.
+- [How do I do SEO and GEO?](https://inkwellstudio.my/en/guides/seo-and-geo/index.md)：Six SEO and GEO steps a small shop can do without a specialist, what needs technical setup, what is not worth paying for and whether ChatGPT can recommend you.
+
 ## 案例
 
 - [CreamWorks](https://inkwellstudio.my/#work)：营销公司后台（真实项目）
