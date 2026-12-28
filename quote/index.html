@@ -201,9 +201,9 @@ const C = {
     hi: '你好！我是 Inkwell 的小机器人。\n先问你几个问题，帮你拼一张方案单。',
     qInd: '你做什么生意？选最接近的一个。',
     IND: [
-      { id: 'salon', name: '理发院 / 美容', core: '预约', flow: '约时间 → 确认 → 改期 / 取消 → 到店 → 完成' },
-      { id: 'food', name: '餐厅 / 饮食', core: '点单', flow: '点单 → 厨房 → 上菜 → 结账' },
-      { id: 'repair', name: '维修 / 物业', core: '工单', flow: '报修 → 派人 → 完成 → 收款' },
+      { id: 'salon', name: '理发院 / 美容', core: '预约', flow: '按实际流程定制，分阶段进行' },
+      { id: 'food', name: '餐厅 / 饮食', core: '点单', flow: '按实际流程定制，分阶段进行' },
+      { id: 'repair', name: '维修 / 物业', core: '工单', flow: '按实际流程定制，分阶段进行' },
       { id: 'other', name: '其他行业', core: '你的主线', flow: '第一次聊的时候，一起找出每天重复最多、停了就做不了生意的那件事' }
     ],
     coreOf: c => '中心：' + c, otherSub: '我们一起找出你的主线',
@@ -249,9 +249,9 @@ const C = {
     hi: "Hi! I'm the little Inkwell robot.\nA few questions and I'll put a plan together for you.",
     qInd: 'What kind of business do you run? Pick the closest one.',
     IND: [
-      { id: 'salon', name: 'Salon / beauty', core: 'Bookings', flow: 'Book → confirm → reschedule / cancel → arrive → done' },
-      { id: 'food', name: 'Restaurant / F&B', core: 'Orders', flow: 'Order → kitchen → serve → bill' },
-      { id: 'repair', name: 'Repair / property', core: 'Job cards', flow: 'Report → assign → fix → collect payment' },
+      { id: 'salon', name: 'Salon / beauty', core: 'Bookings', flow: 'Built around your workflow, in stages' },
+      { id: 'food', name: 'Restaurant / F&B', core: 'Orders', flow: 'Built around your workflow, in stages' },
+      { id: 'repair', name: 'Repair / property', core: 'Job cards', flow: 'Built around your workflow, in stages' },
       { id: 'other', name: 'Something else', core: 'Your main line', flow: "On our first chat we find the one thing you repeat most every day, the one the business can't run without" }
     ],
     coreOf: c => 'Centre: ' + c, otherSub: "We'll find your main line together",
