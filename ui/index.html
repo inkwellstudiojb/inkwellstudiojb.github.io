@@ -1551,7 +1551,7 @@ $$(".savebtn").forEach((b) => b.addEventListener("click", async () => {
 (() => {
   const box = $("#empty");
   const emptyView = () => { box.innerHTML = `<div class="in" style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><b>还没有收藏</b><small>看到喜欢的发型，点一下就会存在这里</small><button class="btn sm" id="goBrowse" style="margin-top:8px">去看作品</button></div>`;
-    $("#goBrowse").addEventListener("click", () => { box.innerHTML = `<ul class="saved-list">${["韩系短发 · 示范发廊", "奶茶色挑染 · In-Red", "复古油头 · 示范发廊"].map((t, i) => `<li style="animation-delay:${i * 80}ms"><span>${t}</span><span>♥</span></li>`).join("")}</ul>`; }); };
+    $("#goBrowse").addEventListener("click", () => { box.innerHTML = `<ul class="saved-list">${["韩系短发 · 示范发廊", "奶茶色挑染 · 示范发廊", "复古油头 · 示范发廊"].map((t, i) => `<li style="animation-delay:${i * 80}ms"><span>${t}</span><span>♥</span></li>`).join("")}</ul>`; }); };
   emptyView(); resets.empty = emptyView;
 })();
 

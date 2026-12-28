@@ -39,7 +39,6 @@
 
 - [CreamWorks](https://inkwellstudio.my/#work)：营销公司后台（真实项目）
 - [Inkwell 后台](https://inkwellstudio.my/#work)：我们自己的接案后台（真实项目）
-- [In-Red](https://inkwellstudio.my/#work)：多间分店的美发院后台（真实项目）
 - [批发贸易后台](https://inkwellstudio.my/#work)：餐饮包装批发
 - [民宿代管后台](https://inkwellstudio.my/#work)：民宿代管
 - [FLOWN](https://inkwellstudio.my/#work)：香水品牌网站
